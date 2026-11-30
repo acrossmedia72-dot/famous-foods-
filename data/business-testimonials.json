@@ -1,0 +1,5 @@
+[
+  { "name": "Sample Chef", "role": "Head Chef", "place": "Sample Biryani House, Mira Road", "quote": "SAMPLE — Same colour, same crunch, every single batch. That consistency is why we stay.", "sample": true },
+  { "name": "Sample Owner", "role": "Owner", "place": "Sample Wedding Caterers, Mumbai", "quote": "SAMPLE — 200 kg of birista for a wedding season, delivered on time with GST bills. No drama.", "sample": true },
+  { "name": "Sample Manager", "role": "Purchase Manager", "place": "Sample Banquet & Lawns, Thane", "quote": "SAMPLE — Their ginger garlic paste doesn't turn green or sour. Our chefs noticed immediately.", "sample": true }
+]

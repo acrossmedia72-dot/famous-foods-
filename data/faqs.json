@@ -1,0 +1,74 @@
+[
+  {
+    "group": "Orders",
+    "q": "How do I place an order?",
+    "a": "Add products to your cart, tap Checkout, enter your name, mobile number and address, and pay with UPI, card or net banking. No account needed — it takes under a minute.",
+    "home": false
+  },
+  {
+    "group": "Orders",
+    "q": "Can I change or cancel my order?",
+    "a": "Yes, until it is dispatched (usually within 24 hours). Message us on WhatsApp with your Order ID and we will help.",
+    "home": false
+  },
+  {
+    "group": "Orders",
+    "q": "How do I track my order?",
+    "a": "Message us on WhatsApp with your Order ID (it starts with FF-) and we will share the courier tracking link.",
+    "home": false
+  },
+  {
+    "group": "Delivery",
+    "q": "How long does delivery take?",
+    "a": "We dispatch within 24 hours. Mumbai & Thane: 1–2 days. Metro cities: 3–5 days. Rest of India: 5–7 days.",
+    "home": true
+  },
+  {
+    "group": "Delivery",
+    "q": "Is delivery free?",
+    "a": "Delivery is free on orders above ₹799. Below that, a flat delivery fee applies and is shown at checkout.",
+    "home": false
+  },
+  {
+    "group": "Products & Storage",
+    "q": "What is the shelf life of your products?",
+    "a": "Ginger garlic paste: 3 months unopened. Birista: 4 months. Masalas: 9 months. Ghee: 9 months. Pickles: 12 months. Chai patti: 18 months. Exact dates are printed on every pack.",
+    "home": true
+  },
+  {
+    "group": "Products & Storage",
+    "q": "How should I store them?",
+    "a": "Refrigerate ginger garlic paste after opening. Keep birista airtight (refrigerate in humid weather). Store masalas, chai and pickles in a cool, dry place. Always use a dry spoon.",
+    "home": true
+  },
+  {
+    "group": "Products & Storage",
+    "q": "What do the green and red dots mean?",
+    "a": "The green dot marks our Veg range. The red dot marks our Non-Veg range — spice blends made for cooking chicken, mutton and fish. (Owner: confirm the correct FSSAI marking for each pack before launch.)",
+    "home": false
+  },
+  {
+    "group": "Payments",
+    "q": "Which payment methods do you accept?",
+    "a": "UPI (GPay, PhonePe, Paytm), all major cards (Visa, Mastercard, RuPay), net banking and wallets — all through Razorpay's secure checkout.",
+    "home": false
+  },
+  {
+    "group": "Payments",
+    "q": "My payment failed but money was debited. What now?",
+    "a": "Your money is safe. Failed payments are auto-refunded by your bank in 5–7 working days. Message us on WhatsApp if you need help.",
+    "home": false
+  },
+  {
+    "group": "Wholesale",
+    "q": "Do you supply in bulk to restaurants and shops?",
+    "a": "Yes — half our business is wholesale. We supply 1kg, 5kg, 10kg and 25kg packs with GST invoices. Fill the form on the Wholesale page and we will call you within 24 hours.",
+    "home": true
+  },
+  {
+    "group": "Wholesale",
+    "q": "Can I get a free sample?",
+    "a": "Yes, for restaurants, caterers and retailers. Tick 'Request a free sample' on the wholesale enquiry form.",
+    "home": false
+  }
+]

@@ -1,0 +1,11 @@
+[
+  { "name": "Sample Biryani House", "city": "Mumbai", "area": "Mira Road", "type": "Restaurant", "image": "/images/clients/client-1.svg", "productsSupplied": ["Birista", "Biryani Masala"], "since": 2020, "placeholder": true },
+  { "name": "Sample Banquet & Lawns", "city": "Thane", "area": "Ghodbunder Road", "type": "Hotel", "image": "/images/clients/client-2.svg", "productsSupplied": ["Ginger Garlic Paste", "Desi Ghee"], "since": 2021, "placeholder": true },
+  { "name": "Sample Wedding Caterers", "city": "Mumbai", "area": "Bhendi Bazaar", "type": "Caterer", "image": "/images/clients/client-3.svg", "productsSupplied": ["Birista", "Mutton Korma Masala"], "since": 2021, "placeholder": true },
+  { "name": "Sample Cloud Kitchen", "city": "Pune", "area": "Kondhwa", "type": "Cloud Kitchen", "image": "/images/clients/client-4.svg", "productsSupplied": ["Butter Chicken Masala", "Ginger Garlic Paste"], "since": 2022, "placeholder": true },
+  { "name": "Sample Supermarket", "city": "Mumbai", "area": "Bhayandar", "type": "Retailer", "image": "/images/clients/client-5.svg", "productsSupplied": ["Pickles", "Chai Patti"], "since": 2022, "placeholder": true },
+  { "name": "Sample Darbar Restaurant", "city": "Hyderabad", "area": "Tolichowki", "type": "Restaurant", "image": "/images/clients/client-6.svg", "productsSupplied": ["Birista"], "since": 2023, "placeholder": true },
+  { "name": "Sample Grand Hotel", "city": "Bengaluru", "area": "Frazer Town", "type": "Hotel", "image": "/images/clients/client-7.svg", "productsSupplied": ["Desi Ghee", "Chai Patti"], "since": 2023, "placeholder": true },
+  { "name": "Sample Kebab Corner", "city": "Delhi", "area": "Jama Masjid", "type": "Restaurant", "image": "/images/clients/client-8.svg", "productsSupplied": ["Tikka / Kebab Masala", "Ginger Garlic Paste"], "since": 2024, "placeholder": true },
+  { "name": "Sample Event Kitchens", "city": "Ahmedabad", "area": "Juhapura", "type": "Caterer", "image": "/images/clients/client-9.svg", "productsSupplied": ["Veg Biryani Masala", "Birista"], "since": 2024, "placeholder": true }
+]

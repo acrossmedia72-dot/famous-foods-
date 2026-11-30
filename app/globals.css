@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ─────────────────────────  Famous Foods design tokens  ───────────────────────── */
+:root {
+  --brand-blue: #048ecf;
+  --brand-blue-deep: #035c88;
+  --brand-red: #af2620;
+  --brand-red-deep: #7e1a16;
+  --ink: #14181f;
+  --ivory: #fbf7f0;
+  --sand: #f1e8da;
+  --turmeric: #e0a526;
+  --veg-green: #2e7d32;
+  --ink-soft: #4a4f57; /* secondary text on ivory, AA */
+  --shadow-soft: 0 1px 2px rgb(20 24 31 / 0.04), 0 8px 24px -8px rgb(20 24 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(20 24 31 / 0.06), 0 24px 48px -16px rgb(20 24 31 / 0.25);
+}
+
+@theme inline {
+  --color-blue: var(--brand-blue);
+  --color-blue-deep: var(--brand-blue-deep);
+  --color-red: var(--brand-red);
+  --color-red-deep: var(--brand-red-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-turmeric: var(--turmeric);
+  --color-veg: var(--veg-green);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-deva: var(--font-tiro), serif;
+  --radius-card: 12px;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+  --text-h1: 3.5rem;
+  --text-display: 5rem;
+}
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+/* Paper grain overlay — 3% */
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.02em; line-height: 1.1; }
+::selection { background: var(--brand-blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; border-radius: 6px; }
+}
+
+/* ─────────────────────────  Signature motifs  ───────────────────────── */
+.diamond-mask { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.diamond-soft { clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); }
+.split-line { position: relative; display: inline-block; padding-bottom: 0.4em; }
+.split-line::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 72px;
+  background: linear-gradient(90deg, var(--brand-blue) 0 50%, var(--brand-red) 50% 100%);
+}
+.split-line.center::after { left: 50%; transform: translateX(-50%); }
+.diamond-bullet { list-style: none; padding-left: 0; }
+.diamond-bullet > li { position: relative; padding-left: 1.4em; }
+.diamond-bullet > li::before {
+  content: ""; position: absolute; left: 0.2em; top: 0.62em; width: 0.45em; height: 0.45em;
+  background: var(--brand-red); transform: rotate(45deg);
+}
+.diamond-divider { display: flex; align-items: center; gap: 12px; color: var(--turmeric); }
+.diamond-divider::before, .diamond-divider::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.5; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-speed, 40s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Steam */
+@keyframes steam {
+  0% { transform: translateY(10px) scaleX(1); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: translateY(-90px) scaleX(1.6); opacity: 0; }
+}
+.steam { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.steam span {
+  position: absolute; bottom: 35%; width: 40px; height: 120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), transparent);
+  filter: blur(8px); animation: steam 4.5s ease-out infinite;
+}
+.steam span:nth-child(2) { animation-delay: 1.4s; }
+.steam span:nth-child(3) { animation-delay: 2.8s; }
+
+/* WhatsApp pulse every 10s */
+@keyframes wa-pulse { 0%, 90% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); } 100% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); } }
+.wa-pulse { animation: wa-pulse 10s ease-out infinite; }
+
+/* Scroll cue */
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(8px) rotate(45deg); } }
+.bob { animation: bob 1.8s ease-in-out infinite; }
+
+/* Floating hero spices */
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); opacity: 0; }
+  10% { opacity: var(--o, 0.9); }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--r1, 180deg)); opacity: 0; }
+}
+.drift { animation: drift var(--dur, 14s) linear infinite; animation-delay: var(--delay, 0s); will-change: transform, opacity; }
+
+@keyframes cart-bounce { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.25); } 70% { transform: scale(0.92); } }
+.cart-bounce { animation: cart-bounce 0.5s ease; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body::before { display: none; }
+  body { background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none; }
+  .drift { display: none; }
+}

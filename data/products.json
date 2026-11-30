@@ -1,0 +1,1449 @@
+[
+  {
+    "id": "ginger-garlic-paste",
+    "slug": "ginger-garlic-paste",
+    "name": "Classic Ginger Garlic Paste",
+    "images": [
+      "/images/products/ginger-garlic-paste.svg",
+      "/images/products/ginger-garlic-paste-use.svg"
+    ],
+    "category": "ginger-garlic-paste",
+    "isVeg": true,
+    "tagline": "Ground fresh, the base of every tadka",
+    "description": "Fresh ginger and garlic, cleaned and ground in small batches the same morning they are packed. The exact paste our restaurant partners buy by the bucket — smooth, pungent and ready to hit hot oil.",
+    "ingredients": "Fresh ginger, fresh garlic, salt, edible vegetable oil, acidity regulator (owner to confirm)",
+    "howToUse": [
+      "Heat oil or ghee in a pan.",
+      "Add 1 tbsp paste per 500g of meat or vegetables after the onions turn golden.",
+      "Sauté for 1–2 minutes until the raw smell goes.",
+      "Continue with masala and your main ingredient."
+    ],
+    "shelfLife": "3 months unopened",
+    "storage": "Refrigerate after opening. Always use a dry spoon.",
+    "serves": "≈ 60 tadkas per kg",
+    "nutrition": "Per 100g (approx.): Energy 110 kcal · Carbs 18g · Protein 4g · Fat 2g",
+    "variants": [
+      {
+        "size": "500g",
+        "price": 120,
+        "mrp": 140,
+        "sku": "FF-GGP-500",
+        "inStock": true
+      },
+      {
+        "size": "1kg",
+        "price": 220,
+        "mrp": 260,
+        "sku": "FF-GGP-1K",
+        "inStock": true,
+        "lowStock": true
+      }
+    ],
+    "badges": [
+      "Bestseller"
+    ],
+    "rating": 4.8,
+    "reviewCount": 214,
+    "pairsWith": [
+      "golden-birista",
+      "chicken-dum-biryani-masala"
+    ],
+    "popularity": 98
+  },
+  {
+    "id": "golden-birista",
+    "slug": "golden-birista",
+    "name": "Golden Birista (Fresh Fried Onions)",
+    "images": [
+      "/images/products/golden-birista.svg",
+      "/images/products/golden-birista-use.svg"
+    ],
+    "category": "birista",
+    "isVeg": true,
+    "tagline": "Golden, crispy, ready to layer",
+    "description": "Thin-sliced onions fried slowly until deep gold and crisp — the birista that makes a dum biryani smell like a wedding kitchen. Saves you 45 minutes and a smoky kitchen.",
+    "ingredients": "Onion, edible vegetable oil",
+    "howToUse": [
+      "Layer generously between rice and gravy in biryani.",
+      "Crush into korma, nihari or haleem for body and sweetness.",
+      "Sprinkle on dal, raita or pulao to finish."
+    ],
+    "shelfLife": "4 months unopened",
+    "storage": "Keep airtight in a cool, dry place. Refrigerate in humid weather.",
+    "serves": "200g ≈ 3 biryanis",
+    "nutrition": "Per 100g (approx.): Energy 590 kcal · Carbs 45g · Protein 6g · Fat 42g",
+    "variants": [
+      {
+        "size": "200g",
+        "price": 140,
+        "mrp": 160,
+        "sku": "FF-BIR-200",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 260,
+        "mrp": 300,
+        "sku": "FF-BIR-500",
+        "inStock": true
+      },
+      {
+        "size": "1kg",
+        "price": 480,
+        "mrp": 560,
+        "sku": "FF-BIR-1K",
+        "inStock": true,
+        "lowStock": true
+      }
+    ],
+    "badges": [
+      "Bestseller"
+    ],
+    "rating": 4.9,
+    "reviewCount": 326,
+    "pairsWith": [
+      "chicken-dum-biryani-masala",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 100
+  },
+  {
+    "id": "paneer-butter-masala",
+    "slug": "paneer-butter-masala",
+    "name": "Paneer Butter Masala",
+    "images": [
+      "/images/products/paneer-butter-masala.svg",
+      "/images/products/paneer-butter-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Silky, buttery, restaurant-red",
+    "description": "A ready-to-cook paneer butter masala masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style paneer butter masala at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Paneer Butter Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-PANE-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.7,
+    "reviewCount": 122,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 82
+  },
+  {
+    "id": "kadai-paneer-masala",
+    "slug": "kadai-paneer-masala",
+    "name": "Kadai Paneer Masala",
+    "images": [
+      "/images/products/kadai-paneer-masala.svg",
+      "/images/products/kadai-paneer-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Smoky kadai heat, capsicum-ready",
+    "description": "A ready-to-cook kadai paneer masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style kadai paneer at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Kadai Paneer Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-KADA-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.5,
+    "reviewCount": 110,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 70
+  },
+  {
+    "id": "chole-masala",
+    "slug": "chole-masala",
+    "name": "Chole Masala",
+    "images": [
+      "/images/products/chole-masala.svg",
+      "/images/products/chole-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Dark, tangy Punjabi chole",
+    "description": "A ready-to-cook chole masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style chole at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Chole Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-CHOL-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.5,
+    "reviewCount": 120,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "rajma-masala",
+    "slug": "rajma-masala",
+    "name": "Rajma Masala",
+    "images": [
+      "/images/products/rajma-masala.svg",
+      "/images/products/rajma-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Sunday rajma-chawal, sorted",
+    "description": "A ready-to-cook rajma masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style rajma at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Rajma Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-RAJM-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.7,
+    "reviewCount": 112,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 72
+  },
+  {
+    "id": "pav-bhaji-masala",
+    "slug": "pav-bhaji-masala",
+    "name": "Pav Bhaji Masala",
+    "images": [
+      "/images/products/pav-bhaji-masala.svg",
+      "/images/products/pav-bhaji-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Mumbai street-cart swaad",
+    "description": "A ready-to-cook pav bhaji masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style pav bhaji at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Pav Bhaji Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-PAVB-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.5,
+    "reviewCount": 125,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "veg-biryani-masala",
+    "slug": "veg-biryani-masala",
+    "name": "Veg Biryani Masala",
+    "images": [
+      "/images/products/veg-biryani-masala.svg",
+      "/images/products/veg-biryani-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Fragrant dum for veg biryani",
+    "description": "A ready-to-cook veg biryani masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style veg biryani at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Veg Biryani Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-VEGB-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.9,
+    "reviewCount": 114,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 74
+  },
+  {
+    "id": "dal-tadka-masala",
+    "slug": "dal-tadka-masala",
+    "name": "Dal Tadka Masala",
+    "images": [
+      "/images/products/dal-tadka-masala.svg",
+      "/images/products/dal-tadka-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Dhaba-style tadka in a spoon",
+    "description": "A ready-to-cook dal tadka masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style dal tadka at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Dal Tadka Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-DALT-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.8,
+    "reviewCount": 108,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 68
+  },
+  {
+    "id": "sambhar-masala",
+    "slug": "sambhar-masala",
+    "name": "Sambhar Masala",
+    "images": [
+      "/images/products/sambhar-masala.svg",
+      "/images/products/sambhar-masala-use.svg"
+    ],
+    "category": "veg-masalas",
+    "isVeg": true,
+    "tagline": "Tangy, roasted South Indian blend",
+    "description": "A ready-to-cook sambhar masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style sambhar at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Sambhar Masala with a splash of water; cook 2–3 minutes.",
+      "Add vegetables/paneer/pulses and simmer until done."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-VM-SAMB-100",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "New"
+    ],
+    "rating": 4.5,
+    "reviewCount": 100,
+    "pairsWith": [
+      "ginger-garlic-paste",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 60
+  },
+  {
+    "id": "chicken-dum-biryani-masala",
+    "slug": "chicken-dum-biryani-masala",
+    "name": "Chicken Dum Biryani Masala",
+    "images": [
+      "/images/products/chicken-dum-biryani-masala.svg",
+      "/images/products/chicken-dum-biryani-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Hyderabadi dum, layered perfectly",
+    "description": "A ready-to-cook chicken dum biryani masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style chicken dum biryani at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Chicken Dum Biryani Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-CHIC-100",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Bestseller"
+    ],
+    "rating": 4.9,
+    "reviewCount": 139,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 99
+  },
+  {
+    "id": "mutton-biryani-masala",
+    "slug": "mutton-biryani-masala",
+    "name": "Mutton Biryani Masala",
+    "images": [
+      "/images/products/mutton-biryani-masala.svg",
+      "/images/products/mutton-biryani-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Slow-dum spice for tender mutton",
+    "description": "A ready-to-cook mutton biryani masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style mutton biryani at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Mutton Biryani Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-MUTT-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.9,
+    "reviewCount": 124,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 84
+  },
+  {
+    "id": "butter-chicken-masala",
+    "slug": "butter-chicken-masala",
+    "name": "Butter Chicken Masala",
+    "images": [
+      "/images/products/butter-chicken-masala.svg",
+      "/images/products/butter-chicken-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Creamy makhani, the real way",
+    "description": "A ready-to-cook butter chicken masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style butter chicken at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Butter Chicken Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-BUTT-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.5,
+    "reviewCount": 130,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 90
+  },
+  {
+    "id": "chicken-curry-masala",
+    "slug": "chicken-curry-masala",
+    "name": "Chicken Curry Masala",
+    "images": [
+      "/images/products/chicken-curry-masala.svg",
+      "/images/products/chicken-curry-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Ghar ka chicken curry, every time",
+    "description": "A ready-to-cook chicken curry masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style chicken curry at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Chicken Curry Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-CHIC-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.6,
+    "reviewCount": 126,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 86
+  },
+  {
+    "id": "mutton-korma-masala",
+    "slug": "mutton-korma-masala",
+    "name": "Mutton Korma Masala",
+    "images": [
+      "/images/products/mutton-korma-masala.svg",
+      "/images/products/mutton-korma-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Rich, royal, birista-friendly",
+    "description": "A ready-to-cook mutton korma masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style mutton korma at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Mutton Korma Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-MUTT-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.6,
+    "reviewCount": 116,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 76
+  },
+  {
+    "id": "chicken-65-masala",
+    "slug": "chicken-65-masala",
+    "name": "Chicken 65 Masala",
+    "images": [
+      "/images/products/chicken-65-masala.svg",
+      "/images/products/chicken-65-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Fiery, crisp, starter-ready",
+    "description": "A ready-to-cook chicken 65 masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style chicken 65 at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Chicken 65 Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-CHIC-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.8,
+    "reviewCount": 118,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 78
+  },
+  {
+    "id": "fish-curry-masala",
+    "slug": "fish-curry-masala",
+    "name": "Fish Curry Masala",
+    "images": [
+      "/images/products/fish-curry-masala.svg",
+      "/images/products/fish-curry-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Coastal tang, Konkan warmth",
+    "description": "A ready-to-cook fish curry masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style fish curry at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Fish Curry Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-FISH-100",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "New"
+    ],
+    "rating": 4.9,
+    "reviewCount": 104,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 64
+  },
+  {
+    "id": "tikka-kebab-masala",
+    "slug": "tikka-kebab-masala",
+    "name": "Tikka / Kebab Masala",
+    "images": [
+      "/images/products/tikka-kebab-masala.svg",
+      "/images/products/tikka-kebab-masala-use.svg"
+    ],
+    "category": "non-veg-masalas",
+    "isVeg": false,
+    "tagline": "Tandoor char without a tandoor",
+    "description": "A ready-to-cook tikka / kebab masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style tikka / kebab at home. Makes 4–5 servings.",
+    "ingredients": "Coriander, red chilli, cumin, turmeric, black pepper, cardamom, clove, cinnamon, bay leaf, dry ginger, salt (exact blend: owner to confirm)",
+    "howToUse": [
+      "Sauté onions (and tomatoes if using) until soft.",
+      "Add 1 tbsp ginger garlic paste, cook 1 minute.",
+      "Add the full pack of Tikka / Kebab Masala with a splash of water; cook 2–3 minutes.",
+      "Add 500g meat/fish and cook covered until tender."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. Close tightly after use.",
+    "serves": "Makes 4–5 servings",
+    "nutrition": "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    "variants": [
+      {
+        "size": "100g",
+        "price": 90,
+        "mrp": 100,
+        "sku": "FF-NM-TIKK-100",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.6,
+    "reviewCount": 121,
+    "pairsWith": [
+      "golden-birista",
+      "ginger-garlic-paste"
+    ],
+    "popularity": 81
+  },
+  {
+    "id": "mango-pickle",
+    "slug": "mango-pickle",
+    "name": "Mango Pickle",
+    "images": [
+      "/images/products/mango-pickle.svg",
+      "/images/products/mango-pickle-use.svg"
+    ],
+    "category": "pickles",
+    "isVeg": true,
+    "tagline": "Raw aam, mustard oil, ghar ka achaar",
+    "description": "Mango Pickle made the way our family has always made it — hand-cut, sun-cured and matured in mustard oil with freshly pounded spices. A spoonful turns plain dal-chawal into a meal.",
+    "ingredients": "Main ingredient, mustard oil, salt, red chilli, fenugreek, fennel, mustard seeds, turmeric, asafoetida (owner to confirm)",
+    "howToUse": [
+      "Serve a spoonful with dal-chawal, parathas or khichdi.",
+      "Always use a dry spoon; keep the pickle under a layer of oil."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Store away from sunlight. Use a dry spoon.",
+    "serves": "250g ≈ 40 servings",
+    "nutrition": "Per 100g (approx.): Energy 250 kcal · Carbs 10g · Protein 2g · Fat 22g",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 150,
+        "mrp": 170,
+        "sku": "FF-PKL-MANG-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 280,
+        "mrp": 320,
+        "sku": "FF-PKL-MANG-500",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Bestseller"
+    ],
+    "rating": 4.5,
+    "reviewCount": 108,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 88
+  },
+  {
+    "id": "lemon-pickle",
+    "slug": "lemon-pickle",
+    "name": "Lemon Pickle",
+    "images": [
+      "/images/products/lemon-pickle.svg",
+      "/images/products/lemon-pickle-use.svg"
+    ],
+    "category": "pickles",
+    "isVeg": true,
+    "tagline": "Sun-cured, tangy, slightly sweet",
+    "description": "Lemon Pickle made the way our family has always made it — hand-cut, sun-cured and matured in mustard oil with freshly pounded spices. A spoonful turns plain dal-chawal into a meal.",
+    "ingredients": "Main ingredient, mustard oil, salt, red chilli, fenugreek, fennel, mustard seeds, turmeric, asafoetida (owner to confirm)",
+    "howToUse": [
+      "Serve a spoonful with dal-chawal, parathas or khichdi.",
+      "Always use a dry spoon; keep the pickle under a layer of oil."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Store away from sunlight. Use a dry spoon.",
+    "serves": "250g ≈ 40 servings",
+    "nutrition": "Per 100g (approx.): Energy 250 kcal · Carbs 10g · Protein 2g · Fat 22g",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 150,
+        "mrp": 170,
+        "sku": "FF-PKL-LEMO-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 280,
+        "mrp": 320,
+        "sku": "FF-PKL-LEMO-500",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.5,
+    "reviewCount": 92,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 72
+  },
+  {
+    "id": "mixed-veg-pickle",
+    "slug": "mixed-veg-pickle",
+    "name": "Mixed Veg Pickle",
+    "images": [
+      "/images/products/mixed-veg-pickle.svg",
+      "/images/products/mixed-veg-pickle-use.svg"
+    ],
+    "category": "pickles",
+    "isVeg": true,
+    "tagline": "Carrot, gobhi, mirchi in one jar",
+    "description": "Mixed Veg Pickle made the way our family has always made it — hand-cut, sun-cured and matured in mustard oil with freshly pounded spices. A spoonful turns plain dal-chawal into a meal.",
+    "ingredients": "Main ingredient, mustard oil, salt, red chilli, fenugreek, fennel, mustard seeds, turmeric, asafoetida (owner to confirm)",
+    "howToUse": [
+      "Serve a spoonful with dal-chawal, parathas or khichdi.",
+      "Always use a dry spoon; keep the pickle under a layer of oil."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Store away from sunlight. Use a dry spoon.",
+    "serves": "250g ≈ 40 servings",
+    "nutrition": "Per 100g (approx.): Energy 250 kcal · Carbs 10g · Protein 2g · Fat 22g",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 150,
+        "mrp": 170,
+        "sku": "FF-PKL-MIXE-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 280,
+        "mrp": 320,
+        "sku": "FF-PKL-MIXE-500",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.7,
+    "reviewCount": 86,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 66
+  },
+  {
+    "id": "green-chilli-pickle",
+    "slug": "green-chilli-pickle",
+    "name": "Green Chilli Pickle",
+    "images": [
+      "/images/products/green-chilli-pickle.svg",
+      "/images/products/green-chilli-pickle-use.svg"
+    ],
+    "category": "pickles",
+    "isVeg": true,
+    "tagline": "For people who like it hot",
+    "description": "Green Chilli Pickle made the way our family has always made it — hand-cut, sun-cured and matured in mustard oil with freshly pounded spices. A spoonful turns plain dal-chawal into a meal.",
+    "ingredients": "Main ingredient, mustard oil, salt, red chilli, fenugreek, fennel, mustard seeds, turmeric, asafoetida (owner to confirm)",
+    "howToUse": [
+      "Serve a spoonful with dal-chawal, parathas or khichdi.",
+      "Always use a dry spoon; keep the pickle under a layer of oil."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Store away from sunlight. Use a dry spoon.",
+    "serves": "250g ≈ 40 servings",
+    "nutrition": "Per 100g (approx.): Energy 250 kcal · Carbs 10g · Protein 2g · Fat 22g",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 150,
+        "mrp": 170,
+        "sku": "FF-PKL-GREE-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 280,
+        "mrp": 320,
+        "sku": "FF-PKL-GREE-500",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.6,
+    "reviewCount": 89,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 69
+  },
+  {
+    "id": "garlic-pickle",
+    "slug": "garlic-pickle",
+    "name": "Garlic Pickle",
+    "images": [
+      "/images/products/garlic-pickle.svg",
+      "/images/products/garlic-pickle-use.svg"
+    ],
+    "category": "pickles",
+    "isVeg": true,
+    "tagline": "Whole cloves, bold and punchy",
+    "description": "Garlic Pickle made the way our family has always made it — hand-cut, sun-cured and matured in mustard oil with freshly pounded spices. A spoonful turns plain dal-chawal into a meal.",
+    "ingredients": "Main ingredient, mustard oil, salt, red chilli, fenugreek, fennel, mustard seeds, turmeric, asafoetida (owner to confirm)",
+    "howToUse": [
+      "Serve a spoonful with dal-chawal, parathas or khichdi.",
+      "Always use a dry spoon; keep the pickle under a layer of oil."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Store away from sunlight. Use a dry spoon.",
+    "serves": "250g ≈ 40 servings",
+    "nutrition": "Per 100g (approx.): Energy 250 kcal · Carbs 10g · Protein 2g · Fat 22g",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 150,
+        "mrp": 170,
+        "sku": "FF-PKL-GARL-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 280,
+        "mrp": 320,
+        "sku": "FF-PKL-GARL-500",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.8,
+    "reviewCount": 95,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 75
+  },
+  {
+    "id": "pure-desi-cow-ghee",
+    "slug": "pure-desi-cow-ghee",
+    "name": "Pure Desi Cow Ghee",
+    "images": [
+      "/images/products/pure-desi-cow-ghee.svg",
+      "/images/products/pure-desi-cow-ghee-use.svg"
+    ],
+    "category": "ghee",
+    "isVeg": true,
+    "tagline": "Danedar, golden, slow-cooked",
+    "description": "Slow-cooked desi cow ghee with the grainy (danedar) texture and nutty aroma you remember from your nani's kitchen. Packed in glass, never plastic.",
+    "ingredients": "Milk fat from cow's milk",
+    "howToUse": [
+      "Finish dal, khichdi and rotis with a spoonful.",
+      "Use for tadka — it has a high smoke point.",
+      "Brush over biryani before dum for aroma."
+    ],
+    "shelfLife": "9 months",
+    "storage": "Store in a cool, dry place. No refrigeration needed.",
+    "serves": "500ml ≈ 50 tadkas",
+    "nutrition": "Per 100g (approx.): Energy 897 kcal · Fat 99.7g",
+    "variants": [
+      {
+        "size": "250ml",
+        "price": 395,
+        "mrp": 450,
+        "sku": "FF-GHE-250",
+        "inStock": true
+      },
+      {
+        "size": "500ml",
+        "price": 745,
+        "mrp": 850,
+        "sku": "FF-GHE-500",
+        "inStock": true
+      },
+      {
+        "size": "1L",
+        "price": 1450,
+        "mrp": 1650,
+        "sku": "FF-GHE-1L",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Bestseller"
+    ],
+    "rating": 4.9,
+    "reviewCount": 188,
+    "pairsWith": [
+      "golden-birista",
+      "mango-pickle"
+    ],
+    "popularity": 95
+  },
+  {
+    "id": "strong-ctc-chai-patti",
+    "slug": "strong-ctc-chai-patti",
+    "name": "Strong CTC Chai Patti",
+    "images": [
+      "/images/products/strong-ctc-chai-patti.svg",
+      "/images/products/strong-ctc-chai-patti-use.svg"
+    ],
+    "category": "chai-patti",
+    "isVeg": true,
+    "tagline": "Kadak colour, kadak taste",
+    "description": "Assam CTC granules chosen for a deep colour and a strong, malty cup that stands up to milk and sugar. The tea our wholesale customers serve in hotels, now in your kitchen.",
+    "ingredients": "CTC black tea",
+    "howToUse": [
+      "Boil 1 cup water with 1 tsp chai patti for 2 minutes.",
+      "Add ½ cup milk and sugar to taste; bring to a boil twice.",
+      "Strain and serve hot."
+    ],
+    "shelfLife": "18 months",
+    "storage": "Airtight container, away from moisture and strong smells.",
+    "serves": "250g ≈ 125 cups",
+    "nutrition": "Negligible calories when brewed without milk and sugar",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 140,
+        "mrp": 160,
+        "sku": "FF-CHA-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 270,
+        "mrp": 300,
+        "sku": "FF-CHA-500",
+        "inStock": true
+      },
+      {
+        "size": "1kg",
+        "price": 520,
+        "mrp": 580,
+        "sku": "FF-CHA-1K",
+        "inStock": true
+      }
+    ],
+    "badges": [],
+    "rating": 4.7,
+    "reviewCount": 142,
+    "pairsWith": [
+      "masala-chai-blend",
+      "lemon-pickle"
+    ],
+    "popularity": 80
+  },
+  {
+    "id": "masala-chai-blend",
+    "slug": "masala-chai-blend",
+    "name": "Masala Chai Blend",
+    "images": [
+      "/images/products/masala-chai-blend.svg",
+      "/images/products/masala-chai-blend-use.svg"
+    ],
+    "category": "chai-patti",
+    "isVeg": true,
+    "tagline": "Elaichi, adrak, saunth — already in",
+    "description": "Our strong CTC chai patti blended with cardamom, dry ginger, cinnamon and black pepper. Monsoon-evening chai in one spoon. (Owner to confirm availability.)",
+    "ingredients": "CTC black tea, cardamom, dry ginger, cinnamon, black pepper, clove",
+    "howToUse": [
+      "Boil 1 cup water with 1 heaped tsp blend for 2–3 minutes.",
+      "Add milk and sugar; boil twice and strain."
+    ],
+    "shelfLife": "12 months",
+    "storage": "Airtight container, away from moisture.",
+    "serves": "250g ≈ 110 cups",
+    "nutrition": "Negligible calories when brewed without milk and sugar",
+    "variants": [
+      {
+        "size": "250g",
+        "price": 180,
+        "mrp": 200,
+        "sku": "FF-MCH-250",
+        "inStock": true
+      },
+      {
+        "size": "500g",
+        "price": 340,
+        "mrp": 380,
+        "sku": "FF-MCH-500",
+        "inStock": false
+      }
+    ],
+    "badges": [
+      "New"
+    ],
+    "rating": 4.8,
+    "reviewCount": 64,
+    "pairsWith": [
+      "strong-ctc-chai-patti",
+      "pure-desi-cow-ghee"
+    ],
+    "popularity": 77
+  },
+  {
+    "id": "the-biryani-kit",
+    "slug": "the-biryani-kit",
+    "name": "The Biryani Kit",
+    "images": [
+      "/images/products/the-biryani-kit.svg",
+      "/images/products/the-biryani-kit-use.svg"
+    ],
+    "category": "combos",
+    "isVeg": false,
+    "tagline": "Everything for a perfect dum biryani",
+    "description": "Everything for a perfect dum biryani in one box: Chicken Dum Biryani Masala + Golden Birista 200g + Ginger Garlic Paste 500g + Desi Cow Ghee 250ml. Save 15% versus buying separately.",
+    "ingredients": "See individual products",
+    "howToUse": [
+      "Follow our Hyderabadi Chicken Dum Biryani recipe on the Recipes page."
+    ],
+    "shelfLife": "See individual products",
+    "storage": "See individual products",
+    "serves": "1 biryani for 5–6 people (with spare paste, birista and ghee)",
+    "nutrition": "See individual products",
+    "combo": {
+      "discount": 0.15,
+      "fixed": [
+        {
+          "id": "chicken-dum-biryani-masala",
+          "size": "100g"
+        },
+        {
+          "id": "golden-birista",
+          "size": "200g"
+        },
+        {
+          "id": "ginger-garlic-paste",
+          "size": "500g"
+        },
+        {
+          "id": "pure-desi-cow-ghee",
+          "size": "250ml"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "size": "1 kit",
+        "price": 0,
+        "mrp": 0,
+        "sku": "FF-KIT-BIR",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Save 15%",
+      "Bestseller"
+    ],
+    "rating": 4.9,
+    "reviewCount": 97,
+    "pairsWith": [
+      "mango-pickle"
+    ],
+    "popularity": 99
+  },
+  {
+    "id": "curry-night-box",
+    "slug": "curry-night-box",
+    "name": "Curry Night Box",
+    "images": [
+      "/images/products/curry-night-box.svg",
+      "/images/products/curry-night-box-use.svg"
+    ],
+    "category": "combos",
+    "isVeg": true,
+    "tagline": "Any 4 masalas + Ginger Garlic Paste",
+    "description": "Pick any 4 ready-to-cook masalas and we add a 500g Ginger Garlic Paste. Four dinners, zero guesswork. 10% off the box.",
+    "ingredients": "See individual products",
+    "howToUse": [
+      "Pick your 4 masalas below and add the box to cart."
+    ],
+    "shelfLife": "See individual products",
+    "storage": "See individual products",
+    "serves": "4 meals for 4–5 people",
+    "nutrition": "See individual products",
+    "combo": {
+      "discount": 0.1,
+      "fixed": [
+        {
+          "id": "ginger-garlic-paste",
+          "size": "500g"
+        }
+      ],
+      "pick": {
+        "count": 4,
+        "categories": [
+          "veg-masalas",
+          "non-veg-masalas"
+        ],
+        "size": "100g"
+      }
+    },
+    "variants": [
+      {
+        "size": "1 box",
+        "price": 0,
+        "mrp": 0,
+        "sku": "FF-BOX-CUR",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Save 10%"
+    ],
+    "rating": 4.8,
+    "reviewCount": 41,
+    "pairsWith": [
+      "golden-birista"
+    ],
+    "popularity": 85
+  },
+  {
+    "id": "build-your-own-masala-box",
+    "slug": "build-your-own-masala-box",
+    "name": "Build Your Own Masala Box",
+    "images": [
+      "/images/products/build-your-own-masala-box.svg",
+      "/images/products/build-your-own-masala-box-use.svg"
+    ],
+    "category": "combos",
+    "isVeg": true,
+    "tagline": "Pick any 5 masalas, get 15% off",
+    "description": "Your kitchen, your rules. Choose any 5 ready-to-cook masalas — veg, non-veg or both — and 15% comes off automatically.",
+    "ingredients": "See individual products",
+    "howToUse": [
+      "Pick 5 masalas below — the discount applies automatically."
+    ],
+    "shelfLife": "See individual products",
+    "storage": "See individual products",
+    "serves": "5 meals for 4–5 people",
+    "nutrition": "See individual products",
+    "combo": {
+      "discount": 0.15,
+      "fixed": [],
+      "pick": {
+        "count": 5,
+        "categories": [
+          "veg-masalas",
+          "non-veg-masalas"
+        ],
+        "size": "100g"
+      }
+    },
+    "variants": [
+      {
+        "size": "5 × 100g",
+        "price": 0,
+        "mrp": 0,
+        "sku": "FF-BOX-BYO",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Save 15%"
+    ],
+    "rating": 4.9,
+    "reviewCount": 58,
+    "pairsWith": [
+      "ginger-garlic-paste"
+    ],
+    "popularity": 90
+  },
+  {
+    "id": "chai-and-achaar-gift-hamper",
+    "slug": "chai-and-achaar-gift-hamper",
+    "name": "Chai & Achaar Gift Hamper",
+    "images": [
+      "/images/products/chai-and-achaar-gift-hamper.svg",
+      "/images/products/chai-and-achaar-gift-hamper-use.svg"
+    ],
+    "category": "combos",
+    "isVeg": true,
+    "tagline": "A premium box for people you love",
+    "description": "Strong CTC Chai Patti 250g, Mango Pickle 250g, Lemon Pickle 250g and Desi Cow Ghee 250ml, packed in our premium gift box. Add a gift message at checkout.",
+    "ingredients": "See individual products",
+    "howToUse": [
+      "Gift it. Watch them smile."
+    ],
+    "shelfLife": "See individual products",
+    "storage": "See individual products",
+    "serves": "1 hamper",
+    "nutrition": "See individual products",
+    "gift": true,
+    "combo": {
+      "discount": 0.1,
+      "fixed": [
+        {
+          "id": "strong-ctc-chai-patti",
+          "size": "250g"
+        },
+        {
+          "id": "mango-pickle",
+          "size": "250g"
+        },
+        {
+          "id": "lemon-pickle",
+          "size": "250g"
+        },
+        {
+          "id": "pure-desi-cow-ghee",
+          "size": "250ml"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "size": "1 hamper",
+        "price": 0,
+        "mrp": 0,
+        "sku": "FF-HMP-CHA",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Gift"
+    ],
+    "rating": 4.9,
+    "reviewCount": 33,
+    "pairsWith": [],
+    "popularity": 82
+  },
+  {
+    "id": "festive-hamper",
+    "slug": "festive-hamper",
+    "name": "Festive Hamper",
+    "images": [
+      "/images/products/festive-hamper.svg",
+      "/images/products/festive-hamper-use.svg"
+    ],
+    "category": "combos",
+    "isVeg": true,
+    "festiveOnly": true,
+    "tagline": "Seasonal box for Diwali, Eid & Rakhi",
+    "description": "Our seasonal hamper: Desi Cow Ghee 500ml, Masala Chai Blend 250g, Garlic Pickle 250g and Paneer Butter Masala, in a festive box. Shown only when festive mode is on.",
+    "ingredients": "See individual products",
+    "howToUse": [
+      "Gift it, share it, celebrate."
+    ],
+    "shelfLife": "See individual products",
+    "storage": "See individual products",
+    "serves": "1 hamper",
+    "nutrition": "See individual products",
+    "gift": true,
+    "combo": {
+      "discount": 0.12,
+      "fixed": [
+        {
+          "id": "pure-desi-cow-ghee",
+          "size": "500ml"
+        },
+        {
+          "id": "masala-chai-blend",
+          "size": "250g"
+        },
+        {
+          "id": "garlic-pickle",
+          "size": "250g"
+        },
+        {
+          "id": "paneer-butter-masala",
+          "size": "100g"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "size": "1 hamper",
+        "price": 0,
+        "mrp": 0,
+        "sku": "FF-HMP-FES",
+        "inStock": true
+      }
+    ],
+    "badges": [
+      "Festive"
+    ],
+    "rating": 5,
+    "reviewCount": 12,
+    "pairsWith": [],
+    "popularity": 70
+  }
+]

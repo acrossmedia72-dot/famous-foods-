@@ -1,0 +1,9 @@
+[
+  { "city": "Mumbai", "lat": 19.08, "lng": 72.88 },
+  { "city": "Thane", "lat": 19.22, "lng": 72.98 },
+  { "city": "Pune", "lat": 18.52, "lng": 73.86 },
+  { "city": "Hyderabad", "lat": 17.39, "lng": 78.49 },
+  { "city": "Bengaluru", "lat": 12.97, "lng": 77.59 },
+  { "city": "Delhi", "lat": 28.61, "lng": 77.21 },
+  { "city": "Ahmedabad", "lat": 23.02, "lng": 72.57 }
+]

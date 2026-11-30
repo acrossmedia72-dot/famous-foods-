@@ -1,0 +1,4 @@
+{
+  "_note": "Phase 2 — Hindi translations. Fill the same keys as en.json.",
+  "nav": { "home": "होम", "shop": "दुकान", "combos": "कॉम्बो", "wholesale": "होलसेल", "recipes": "रेसिपी", "about": "हमारे बारे में", "contact": "संपर्क", "cart": "कार्ट" }
+}

@@ -19,7 +19,7 @@ export default async function CategoryPage(props: PageProps<"/shop/[category]">)
   if (!c) notFound();
   return (
     <>
-      <PageHero title={c.h1} eyebrow={c.name} intro={c.blurb + ". Freshly made in small batches, dispatched within 24 hours."} />
+      <PageHero title={c.h1} outline={c.short} eyebrow={c.name} count={`${products.filter((x) => x.category === c.id).length} items`} intro={c.blurb + ". Freshly made in small batches, dispatched within 24 hours."} />
       <Container className="pb-20"><ShopClient products={products} categories={categories} active={c.id} /></Container>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: c.name, path: `/shop/${c.id}` }])} />
     </>

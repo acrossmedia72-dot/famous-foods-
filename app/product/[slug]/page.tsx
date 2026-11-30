@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategory, getProduct, products, recipesUsing } from "@/lib/catalog";
@@ -13,6 +12,10 @@ import { ProductDetail, PerfectPair, RecentlyViewed } from "@/components/product
 import { ProductCard } from "@/components/product/ProductCard";
 import { RecipeCard } from "@/components/home/RecipeCard";
 import { JsonLd, abs, breadcrumbLd } from "@/components/JsonLd";
+import { MediaSlot } from "@/components/ui/MediaSlot";
+import { SectionLabel } from "@/components/fx/Text";
+import { media } from "@/data/media";
+import { productSlot } from "@/lib/mediaSlots";
 
 export function generateStaticParams() { return products.map((p) => ({ slug: p.slug })); }
 
@@ -40,17 +43,17 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: cat.short, path: `/shop/${cat.id}` }, { name: p.name, path: `/product/${p.slug}` }];
 
   const productLd = {
-    "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, image: p.images.map(abs), sku: p.variants[0].sku, brand: { "@type": "Brand", name: "Famous Foods" }, category: cat.name,
+    "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, image: [1, 2, 3].map((n) => media[productSlot(p.slug, n as 1 | 2 | 3)]).filter((v): v is string => typeof v === "string" && !!v).map(abs).concat(abs("/images/logo-mark.svg")).slice(0, 3), sku: p.variants[0].sku, brand: { "@type": "Brand", name: "Famous Foods" }, category: cat.name,
     aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviewCount },
     offers: p.variants.map((v) => ({ "@type": "Offer", sku: v.sku, name: `${p.name} ${v.size}`, price: unitPrice(p, v.size)?.price, priceCurrency: "INR", availability: v.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: abs(`/product/${p.slug}`), seller: { "@type": "Organization", name: "Famous Foods" } })),
   };
 
   return (
-    <Container className="pb-20 pt-6 sm:pt-10">
+    <Container className="pb-24 pt-32 sm:pt-36">
       <ProductDetail product={p}>
-        <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
+        <nav aria-label="Breadcrumb" className="mono-label text-[10.5px] text-dim">
           <ol className="flex flex-wrap items-center gap-1.5">
-            {crumbs.map((c, i) => <li key={c.path} className="flex items-center gap-1.5">{i > 0 && <span aria-hidden>/</span>}{i < crumbs.length - 1 ? <Link href={c.path} className="hover:text-blue-deep hover:underline">{c.name}</Link> : <span aria-current="page" className="text-ink">{c.name}</span>}</li>)}
+            {crumbs.map((c, i) => <li key={c.path} className="flex items-center gap-1.5">{i > 0 && <span aria-hidden>/</span>}{i < crumbs.length - 1 ? <Link href={c.path} className="hover:text-blue-glow hover:underline">{c.name}</Link> : <span aria-current="page" className="text-text">{c.name}</span>}</li>)}
           </ol>
         </nav>
       </ProductDetail>
@@ -62,47 +65,47 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
           { q: "How to use", a: <ol className="list-decimal space-y-1.5 pl-5">{p.howToUse.map((s) => <li key={s}>{s}</li>)}</ol> },
           { q: "Storage & shelf life", a: <p>{p.storage} Shelf life: {p.shelfLife}.</p> },
           { q: "Nutritional info", a: <p>{p.nutrition}</p> },
-          { q: "Shipping & returns", a: <p>Dispatched within 24 hours. Free delivery above ₹{siteConfig.freeShippingThreshold}. Food items can&apos;t be returned once opened; damaged or wrong items are replaced if reported within 48 hours with a photo. <Link href="/refund-policy" className="font-semibold text-blue-deep underline">Read the policy</Link>.</p> },
+          { q: "Shipping & returns", a: <p>Dispatched within 24 hours. Free delivery above ₹{siteConfig.freeShippingThreshold}. Food items can&apos;t be returned once opened; damaged or wrong items are replaced if reported within 48 hours with a photo. <Link href="/refund-policy" className="font-semibold text-text underline">Read the policy</Link>.</p> },
         ]} />
         <PerfectPair product={p} />
       </div>
 
       {recipe && (
         <section className="mt-16">
-          <h2 className="split-line mb-6 text-2xl font-bold text-blue-deep">Cook with {p.name.replace(/\s*\(.*\)/, "")}</h2>
+          <SectionLabel n={1} label="Cook with it" /><h2 className="mb-8 type-h3 uppercase text-text">Cook with {p.name.replace(/\s*\(.*\)/, "")}</h2>
           <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
             <div className="max-w-md"><RecipeCard r={recipe} /></div>
-            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[14px] md:block"><Image src={p.images[1]} alt={`${p.name} in use`} fill sizes="50vw" className="object-cover" /><div className="steam" aria-hidden><span style={{ left: "40%" }} /><span style={{ left: "50%" }} /><span style={{ left: "58%" }} /></div></div>
+            <div className="hidden overflow-hidden rounded-[24px] border border-line md:block"><MediaSlot id={productSlot(p.slug, 2)} ratio="4:3" label="In use / plated" sizes="50vw" /></div>
           </div>
         </section>
       )}
 
       <section id="reviews" className="mt-16 scroll-mt-28">
-        <h2 className="split-line mb-6 text-2xl font-bold text-blue-deep">Reviews</h2>
+        <SectionLabel n={2} label="Reviews" /><h2 className="mb-8 type-h3 uppercase text-text">Reviews</h2>
         <div className="grid gap-8 md:grid-cols-[280px_1fr]">
-          <div className="rounded-[14px] bg-white p-6 shadow-soft">
-            <p className="font-serif text-5xl font-extrabold text-blue-deep">{p.rating.toFixed(1)}</p>
+          <div className="rounded-[20px] glass p-6">
+            <p className="font-mono text-6xl text-text">{p.rating.toFixed(1)}</p>
             <Stars rating={p.rating} size={18} />
-            <p className="mt-1 text-sm text-ink-soft">{p.reviewCount} ratings</p>
+            <p className="mt-1 text-sm text-dim">{p.reviewCount} ratings</p>
             <ul className="mt-4 space-y-1.5">
-              {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-6">{d.s}★</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-sand"><span className="block h-full rounded-full bg-turmeric" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-ink-soft">{d.pct}%</span></li>)}
+              {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-7 font-mono text-dim">{d.s}★</span><span className="h-[3px] flex-1 overflow-hidden rounded-full bg-line-2"><span className="block h-full rounded-full bg-saffron shadow-[0_0_8px_var(--saffron)]" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-dim">{d.pct}%</span></li>)}
             </ul>
           </div>
           <div className="space-y-4">
             {prodReviews.length ? prodReviews.map((r, i) => (
-              <figure key={i} className="rounded-[14px] bg-white p-5 shadow-soft">
+              <figure key={i} className="rounded-[20px] glass p-5">
                 <Stars rating={r.rating} />
-                <blockquote className="mt-2 font-serif text-lg">“{r.quote.replace(/^SAMPLE REVIEW — /, "")}”</blockquote>
-                <figcaption className="mt-3 text-sm text-ink-soft"><b className="text-ink">{r.name}</b>, {r.city} · {r.sample ? "Sample review (placeholder)" : "Verified buyer"}</figcaption>
+                <blockquote className="font-accent mt-3 text-2xl italic leading-tight">“{r.quote.replace(/^SAMPLE REVIEW — /, "")}”</blockquote>
+                <figcaption className="mt-3 text-sm text-dim"><b className="text-text">{r.name}</b>, {r.city} · {r.sample ? "Sample review (placeholder)" : "Verified buyer"}</figcaption>
               </figure>
-            )) : <p className="rounded-[14px] bg-white p-6 text-ink-soft shadow-soft">Bought this? Send us a photo and your review on WhatsApp — we&apos;ll add it here.</p>}
+            )) : <p className="rounded-[20px] glass p-6 text-dim">Bought this? Send us a photo and your review on WhatsApp — we&apos;ll add it here.</p>}
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="split-line mb-6 text-2xl font-bold text-blue-deep">You may also like</h2>
+          <SectionLabel n={3} label="More from the kitchen" /><h2 className="mb-8 type-h3 uppercase text-text">You may also like</h2>
           <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
             {related.map((r) => <div key={r.id} className="w-[68vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"><ProductCard product={r} /></div>)}
           </div>

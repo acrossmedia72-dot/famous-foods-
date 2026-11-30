@@ -14,15 +14,15 @@ export function MobileBottomNav() {
   const count = useShop((s) => s.cart.reduce((n, c) => n + c.qty, 0));
   const setUI = useUI((s) => s.set);
   if (path === "/checkout") return null;
-  const item = "flex flex-1 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold min-h-[56px]";
-  const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h)) ? "text-blue-deep" : "text-ink-soft";
+  const item = "flex flex-1 flex-col items-center justify-center gap-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] min-h-[56px] rounded-full transition-colors";
+  const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h)) ? "text-blue-glow bg-blue/10" : "text-dim";
   return (
-    <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-[55] flex border-t border-ink/10 bg-ivory/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+    <nav aria-label="Quick navigation" className="glass-strong fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-[55] flex rounded-full p-1 shadow-[0_20px_50px_-10px_rgba(0,0,0,.9)] lg:hidden">
       <Link href="/" className={cx(item, active("/"))}><HomeIcon size={22} />{en.nav.home}</Link>
       <Link href="/shop" className={cx(item, active("/shop"))}><GridIcon size={22} />{en.nav.shop}</Link>
       <Link href="/wholesale" className={cx(item, active("/wholesale"))}><StoreIcon size={22} />{en.nav.wholesale}</Link>
-      <button type="button" data-cart-target onClick={() => setUI({ cartOpen: true })} className={cx(item, "relative text-ink-soft")} aria-label={`Cart, ${hydrated ? count : 0} items`}>
-        <span className="relative"><BagIcon size={22} />{hydrated && count > 0 && <span className="absolute -right-2.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red px-1 text-[0.62rem] font-bold text-white">{count}</span>}</span>
+      <button type="button" data-cart-target onClick={() => setUI({ cartOpen: true })} className={cx(item, "relative text-text")} aria-label={`Cart, ${hydrated ? count : 0} items`}>
+        <span className="relative"><BagIcon size={22} />{hydrated && count > 0 && <span className="btn btn-red absolute -right-2.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[0.62rem] font-semibold text-text shadow-[0_0_12px_rgba(255,74,61,.8)]">{count}</span>}</span>
         {en.nav.cart}
       </button>
     </nav>
@@ -34,8 +34,8 @@ export function WhatsAppFloat() {
   if (path === "/checkout") return null;
   return (
     <a href={waLink(en.wa.question, siteConfig.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label="Chat with Famous Foods on WhatsApp"
-      className="wa-pulse fixed bottom-[76px] right-4 z-[54] grid h-14 w-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lift transition hover:scale-105 lg:bottom-6 lg:right-6">
-      <WhatsAppIcon size={30} />
+      data-magnetic className="glass-strong wa-pulse fixed bottom-[88px] right-4 z-[54] grid h-14 w-14 place-items-center rounded-full text-[#3ddc84] transition hover:scale-105 lg:bottom-6 lg:right-6">
+      <WhatsAppIcon size={28} />
     </a>
   );
 }

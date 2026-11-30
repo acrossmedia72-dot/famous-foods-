@@ -1,15 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { categories, clients, getProduct, productsInCategory, products, recipes } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import { minPrice, unitPrice } from "@/lib/pricing";
 import { siteConfig } from "@/site.config";
 import faqs from "@/data/faqs.json";
-import { Container, DiamondMark, SectionHeading, VegDot } from "@/components/ui/brand";
-import { Accordion, Button, Counter, Marquee, Reveal } from "@/components/ui/motion";
-import { ArrowRight, InstagramIcon, LeafIcon, LockIcon, ShieldIcon, SparkIcon, TruckIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { Container, Price, SectionHeading } from "@/components/ui/brand";
+import { Accordion, Button, Reveal } from "@/components/ui/motion";
+import { MediaSlot } from "@/components/ui/MediaSlot";
+import { FlipCounter, SectionLabel, SplitReveal, VelocityMarquee } from "@/components/fx/Text";
+import { InstagramIcon, LeafIcon, LockIcon, ShieldIcon, SparkIcon, TruckIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Hero } from "@/components/home/Hero";
+import { CategoryRail } from "@/components/home/CategoryRail";
 import { Bestsellers } from "@/components/home/Bestsellers";
+import { WhyStack } from "@/components/home/WhyStack";
 import { MakingOf } from "@/components/home/MakingOf";
 import { VegSwitcher } from "@/components/home/VegSwitcher";
 import { Reviews } from "@/components/home/Reviews";
@@ -23,218 +26,213 @@ export default function Home() {
   const kit = getProduct("the-biryani-kit")!;
   const kitPrice = unitPrice(kit, kit.variants[0].size)!;
   const homeFaqs = faqs.filter((f) => f.home);
+  const cats = categories.filter((c) => c.id !== "combos").map((c) => ({ ...c, from: formatINR(Math.min(...productsInCategory(c.id).map(minPrice))) }));
+  const featuredRecipes = ["hyderabadi-chicken-dum-biryani", "paneer-butter-masala", "masala-chai"].map((s) => recipes.find((r) => r.slug === s)!);
   return (
     <>
-      <Hero />
+      <div data-tone="retail"><Hero /></div>
+
+      {/* 2. Velocity marquee */}
+      <section id="marquee" aria-label="Our products" className="relative border-y border-line py-6">
+        <VelocityMarquee className="font-display text-[clamp(48px,9vw,128px)] font-bold uppercase leading-none tracking-[-0.04em]" items={["Ginger Garlic", "Birista", "Masala", "Achaar", "Desi Ghee", "Chai"]} />
+      </section>
 
       {/* Trust strip */}
-      <section id="trust" aria-label="Our promises" className="border-b border-ink/5 bg-ivory">
+      <section aria-label="Our promises" className="relative z-[2] border-b border-line">
         <Container>
-          <ul className="flex snap-x gap-6 overflow-x-auto py-5 text-sm font-semibold no-scrollbar lg:justify-between">
+          <ul className="flex snap-x gap-3 overflow-x-auto py-5 no-scrollbar lg:justify-between">
             {[[LeafIcon, "No added preservatives*"], [SparkIcon, "Small-batch fresh"], [ShieldIcon, "Hygienically packed"], [TruckIcon, "Pan-India delivery"], [LockIcon, "Secure UPI & card payments"]].map(([I, t], i) => {
               const Icon = I as typeof LeafIcon;
-              return <li key={i} className="flex shrink-0 snap-start items-center gap-2"><span className="grid h-9 w-9 rotate-45 place-items-center rounded-[8px] bg-sand"><Icon size={18} className="-rotate-45 text-blue-deep" /></span>{t as string}</li>;
+              return <li key={i} className="mono-label flex shrink-0 snap-start items-center gap-2.5 text-[10.5px] text-dim"><Icon size={16} className="text-blue-glow" />{t as string}</li>;
             })}
           </ul>
         </Container>
       </section>
 
-      {/* Shop by category */}
-      <section className="py-16 sm:py-24">
-        <Container>
-          <SectionHeading hindi="खरीदें" eyebrow="Shop by category" title="Seven kitchen essentials, one trusted name." sub="Everything that makes Indian food taste like home — made fresh, packed honestly." />
-          <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-7">
-            {categories.filter((c) => c.id !== "combos").map((c, i) => {
-              const from = Math.min(...productsInCategory(c.id).map(minPrice));
-              return (
-                <Reveal key={c.id} delay={i * 0.05} className="w-[62vw] max-w-[240px] shrink-0 snap-start sm:w-auto sm:max-w-none">
-                  <Link href={`/shop/${c.id}`} className="group flex h-full flex-col items-center rounded-[12px] bg-sand px-3 pb-5 pt-6 text-center transition hover:bg-white hover:shadow-lift">
-                    <span className="diamond-mask relative aspect-square w-[85%] overflow-hidden"><Image src={c.image} alt={c.name} fill sizes="200px" className="object-cover transition duration-700 group-hover:scale-110" /></span>
-                    <span className="mt-4 flex items-center gap-1.5 font-serif text-lg font-semibold leading-tight text-blue-deep">{c.isVeg !== undefined && <VegDot veg={c.isVeg} size={13} />}{c.short}</span>
-                    <span className="mt-1 text-sm text-ink-soft">from <b className="text-red">{formatINR(from)}</b></span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
+      {/* 3. Shop by category — pinned horizontal */}
+      <div data-tone="retail"><CategoryRail items={cats} /></div>
 
-      {/* Bestsellers */}
-      <section className="bg-sand/60 py-16 sm:py-24">
+      {/* 4. Bestsellers */}
+      <section className="relative py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Bestsellers" title="What Mumbai's kitchens reorder most." />
+          <SectionHeading n={2} eyebrow="Bestsellers" title="What Mumbai's kitchens reorder most." />
           <Bestsellers products={products.filter((p) => p.category !== "combos")} />
         </Container>
       </section>
 
-      {/* Biryani Kit banner */}
-      <section className="py-16 sm:py-24">
+      {/* 5. Biryani Kit feature */}
+      <section className="relative overflow-hidden py-20 sm:py-28">
+        <p aria-hidden data-parallax="0.25" data-parallax-x className="outline-text pointer-events-none absolute left-[-5vw] top-1/2 -translate-y-1/2 select-none font-display text-[38vw] font-bold leading-none tracking-[-0.06em]">DUM</p>
         <Container>
-          <div className="relative isolate overflow-hidden rounded-[20px] bg-ink text-ivory">
-            <Image src="/images/banners/biryani-kit.svg" alt="Dum biryani with birista, ghee and ginger garlic paste in brass bowls" fill sizes="(max-width: 1280px) 100vw, 1280px" className="-z-10 object-cover" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/10" />
-            <div className="steam -z-10" aria-hidden><span style={{ left: "62%" }} /><span style={{ left: "68%" }} /><span style={{ left: "74%" }} /></div>
-            <div className="max-w-xl p-8 sm:p-12 lg:p-16">
-              <p lang="hi" className="font-deva text-xl text-turmeric">दम</p>
-              <h2 className="mt-1 text-[2rem] font-extrabold sm:text-[3.5rem]">The Biryani Kit</h2>
-              <p className="mt-4 text-lg text-ivory/85">Everything for a perfect dum biryani in one box: Biryani Masala + Birista + Ginger Garlic Paste + Desi Ghee. <b className="text-turmeric">Save 15%.</b></p>
-              <p className="mt-6 text-3xl font-extrabold">{formatINR(kitPrice.price)} <span className="text-lg font-normal text-ivory/60 line-through">{formatINR(kitPrice.mrp)}</span></p>
+          <SectionLabel n={3} label="The Biryani Kit" />
+          <div className="grid items-center gap-5 lg:grid-cols-[1.6fr_1fr]">
+            <Reveal className="overflow-hidden rounded-[28px] border border-line">
+              <MediaSlot id="KIT-BIRYANI" ratio="21:9" label="Dum biryani pot with steam" className="max-lg:!aspect-[4/3]" sizes="(max-width:1024px) 100vw, 60vw" />
+            </Reveal>
+            <Reveal delay={0.1} className="spotlight glass-strong rounded-[28px] p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <p lang="hi" className="font-deva text-xl text-saffron/90">दम</p>
+                <span className="mono-label rounded-full border border-red-glow/50 bg-red/25 px-3 py-1.5 text-[10px] shadow-[0_0_20px_-4px_rgba(255,74,61,.7)]">Save 15%</span>
+              </div>
+              <h2 className="mt-3 text-[clamp(34px,4vw,56px)] uppercase leading-[0.92]">The Biryani Kit</h2>
+              <p className="mt-4 text-dim">Everything for a perfect dum biryani in one box: Biryani Masala + Birista + Ginger Garlic Paste + Desi Ghee. <b className="text-text">Save 15%.</b></p>
+              <ol className="mt-5 space-y-2 border-t border-line pt-5">
+                {kit.combo!.fixed.map((f, i) => (
+                  <li key={f.id} className="flex items-baseline gap-3 text-sm"><span className="font-mono text-blue-glow">0{i + 1}</span><span className="flex-1">{getProduct(f.id)?.name}</span><span className="font-mono text-dim">{f.size}</span></li>
+                ))}
+              </ol>
+              <p className="mt-6 text-4xl leading-none"><Price value={formatINR(kitPrice.price)} /> <Price value={formatINR(kitPrice.mrp)} strike className="text-base text-dim" /></p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <AddAllButton items={[{ id: kit.id, size: kit.variants[0].size }]} label="Add kit to cart" />
-                <Button href={`/product/${kit.slug}`} variant="outline-light">What&apos;s inside</Button>
+                <Button href={`/product/${kit.slug}`} variant="ghost">What&apos;s inside</Button>
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      <Marquee className="border-y border-ink/10 bg-ivory py-4 font-serif text-2xl font-semibold text-blue-deep sm:text-3xl" items={["Birista", <span key="s" lang="hi" className="font-deva text-red">स्वाद</span>, "Ginger Garlic Paste", <span key="t" lang="hi" className="font-deva text-red">तड़का</span>, "Desi Cow Ghee", <span key="d" lang="hi" className="font-deva text-red">दम</span>, "Biryani Masala", <span key="g" lang="hi" className="font-deva text-red">घर का</span>, "Chai Patti", "Achaar"]} />
-
-      {/* Why Famous Foods */}
-      <section className="py-16 sm:py-24">
+      {/* 6. Why Famous Foods — sticky stacking cards */}
+      <section className="relative py-20 sm:py-28">
         <Container>
-          <SectionHeading center eyebrow="Why Famous Foods" title="Restaurant quality. Ghar ka dil." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Restaurant-grade quality", "Half our business supplies restaurants and caterers. You get the exact same batches."],
-              ["Made fresh, not stocked for months", "Small batches, made and packed in Mira Road, dispatched within 24 hours."],
-              [`Family recipes since ${siteConfig.since}`, "Blends perfected over years of feeding Mumbai's biggest dawats."],
-              ["Honest pricing, wholesale roots", "We price like the wholesalers we are — no fancy-brand markups."],
-            ].map(([t, d], i) => (
-              <Reveal key={t} delay={i * 0.07} className="h-full">
-                <div className="h-full rounded-[12px] bg-white p-6 shadow-soft">
-                  <span className="grid h-12 w-12 rotate-45 place-items-center rounded-[10px] bg-blue text-white"><span className="-rotate-45 font-serif text-xl font-bold">{i + 1}</span></span>
-                  <h3 className="mt-6 text-xl font-bold text-blue-deep">{t}</h3>
-                  <p className="mt-2 text-ink-soft">{d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <SectionHeading n={4} eyebrow="Why Famous Foods" title="Restaurant quality. Ghar ka dil." center />
+          <WhyStack items={[
+            ["Restaurant-grade quality", "Half our business supplies restaurants and caterers. You get the exact same batches."],
+            ["Made fresh, not stocked for months", "Small batches, made and packed in Mira Road, dispatched within 24 hours."],
+            [`Family recipes since ${siteConfig.since}`, "Blends perfected over years of feeding Mumbai's biggest dawats."],
+            ["Honest pricing, wholesale roots", "We price like the wholesalers we are — no fancy-brand markups."],
+          ]} />
         </Container>
       </section>
 
-      {/* Making-of */}
-      <section aria-label="How we make it" className="bg-ink">
+      {/* 7. Making-of story */}
+      <section aria-label="How we make it" className="relative">
         <MakingOf />
       </section>
 
-      {/* Veg vs Non-veg */}
-      <section className="bg-sand/60 py-16 sm:py-24">
+      {/* 8. Veg / Non-Veg */}
+      <section className="relative overflow-hidden py-20 sm:py-28">
+        <p aria-hidden data-parallax="0.2" data-parallax-x className="outline-text pointer-events-none absolute left-0 top-[42%] select-none whitespace-nowrap font-display text-[24vw] font-bold leading-none tracking-[-0.05em]">MASALA</p>
         <Container>
-          <SectionHeading center hindi="मसाले" eyebrow="Ready-to-cook masalas" title="Veg or non-veg tonight?" sub="Eight blends in each range. One pack, one pan, four to five happy plates." />
+          <SectionHeading n={6} center hindi="मसाले" eyebrow="Ready-to-cook masalas" title="Veg or non-veg tonight?" sub="Eight blends in each range. One pack, one pan, four to five happy plates." />
           <VegSwitcher veg={productsInCategory("veg-masalas")} nonVeg={productsInCategory("non-veg-masalas")} />
         </Container>
       </section>
 
-      {/* Stats */}
-      <section className="bg-blue-deep py-14 text-white">
+      {/* 9. Stats */}
+      <section className="relative overflow-hidden border-y border-line bg-elev/60 py-16 sm:py-20">
+        <div aria-hidden className="absolute left-1/2 top-1/2 h-[300px] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue/25 blur-[100px]" />
         <Container>
-          <dl className="grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
-            {siteConfig.stats.map((s) => (
-              <div key={s.label}>
+          <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+            {siteConfig.stats.map((s, i) => (
+              <div key={s.label} className="border-l border-line pl-5">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-[2.5rem] font-extrabold leading-none sm:text-[3.5rem]"><Counter to={s.value} suffix={s.suffix} /></dd>
-                <dd className="mt-2 text-sm font-semibold uppercase tracking-[0.15em] text-white/80">{s.label}</dd>
+                <dd className="mono-label text-dim">[ 0{i + 1} ]</dd>
+                <dd className="mt-3 text-[clamp(34px,4.4vw,68px)] leading-none text-text"><FlipCounter value={s.value} suffix={s.suffix} /></dd>
+                <dd className="mono-label mt-3 text-[10.5px] text-dim">{s.label}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </section>
 
-      {/* Trusted by */}
-      <section className="py-14">
-        <Container><p className="mb-6 text-center text-xs font-bold uppercase tracking-[0.25em] text-ink-soft">Trusted by restaurants, hotels & caterers</p></Container>
-        <div className="group">
-          <Marquee speed={50} className="font-serif text-2xl font-semibold text-ink/40 grayscale transition hover:text-blue-deep sm:text-3xl" items={clients.map((c) => c.name)} />
+      {/* 10. Trusted by */}
+      <section className="relative py-16" data-tone="wholesale">
+        <Container><SectionLabel n={7} label="Trusted by restaurants, hotels & caterers" /></Container>
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track items-center" style={{ ["--marquee-speed" as string]: "60s" }}>
+            {[...clients, ...clients].map((c, i) => (
+              <span key={i} className="flex items-center">
+                <span className="outline-text px-6 font-display text-[clamp(32px,5vw,64px)] font-bold uppercase leading-none tracking-[-0.03em] transition-[color] duration-500 hover:text-red-glow [-webkit-text-stroke-color:rgba(244,239,230,.25)]">{c.name}</span>
+                <span aria-hidden className="text-red-glow/70">◆</span>
+              </span>
+            ))}
+          </div>
         </div>
-        <p className="mt-6 text-center"><Link href="/wholesale#where" className="font-bold text-blue-deep hover:underline">See where our products go →</Link></p>
+        <p className="mt-8 text-center"><Link href="/wholesale#where" className="mono-label text-blue-glow hover:underline">See where our products go →</Link></p>
       </section>
 
-      {/* Reviews */}
-      <section className="bg-sand/60 py-16 sm:py-24">
+      {/* 11. Reviews */}
+      <section id="reviews" className="relative py-20 sm:py-28" data-tone="retail">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Reviews" title="Kitchens across India, in their words." className="mb-0" />
-            <div className="rounded-[12px] bg-white px-6 py-4 shadow-soft">
-              <p className="font-serif text-3xl font-extrabold text-blue-deep">{siteConfig.aggregateRating.value}<span className="text-lg text-ink-soft">/5</span></p>
-              <p className="text-sm text-ink-soft">from {siteConfig.aggregateRating.count.toLocaleString("en-IN")}+ reviews <span className="text-turmeric">★★★★★</span></p>
+            <SectionHeading n={8} eyebrow="Reviews" title="Kitchens across India, in their words." className="mb-0" />
+            <div className="glass-strong rounded-[20px] px-6 py-4">
+              <p className="font-mono text-4xl text-text">{siteConfig.aggregateRating.value}<span className="text-lg text-dim">/5</span></p>
+              <p className="mono-label mt-1 text-[10px] text-dim">from {siteConfig.aggregateRating.count.toLocaleString("en-IN")}+ reviews <span className="text-saffron">★★★★★</span></p>
             </div>
           </div>
-          <div className="mt-8"><Reviews /></div>
+          <div className="mt-10"><Reviews /></div>
         </Container>
       </section>
 
-      {/* Recipes */}
-      <section className="py-16 sm:py-24">
+      {/* 12. Recipes bento */}
+      <section id="recipes" className="relative py-20 sm:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading hindi="रसोई" eyebrow="Cook with us" title="Recipes that start with our packs." className="mb-0" />
-            <Link href="/recipes" className="mb-2 font-bold text-blue-deep hover:underline">All recipes →</Link>
+            <SectionHeading n={9} hindi="रसोई" eyebrow="Cook with us" title="Recipes that start with our packs." className="mb-0" />
+            <Link href="/recipes" className="mono-label mb-2 text-blue-glow hover:underline">All recipes →</Link>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {["hyderabadi-chicken-dum-biryani", "paneer-butter-masala", "masala-chai"].map((s) => recipes.find((r) => r.slug === s)!).map((r, i) => <Reveal key={r.slug} delay={i * 0.08} className="h-full"><RecipeCard r={r} /></Reveal>)}
+          <div className="mt-12 grid gap-4 lg:grid-cols-2 lg:grid-rows-2">
+            <Reveal className="lg:row-span-2"><RecipeCard r={featuredRecipes[0]} large /></Reveal>
+            <Reveal delay={0.08}><RecipeCard r={featuredRecipes[1]} /></Reveal>
+            <Reveal delay={0.16}><RecipeCard r={featuredRecipes[2]} /></Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Wholesale CTA */}
-      <section className="relative overflow-hidden bg-red-deep py-16 text-white sm:py-20">
-        <div aria-hidden className="absolute -right-20 -top-20 opacity-10"><DiamondMark size={420} mono="white" /></div>
+      {/* 13. Wholesale CTA */}
+      <section className="relative overflow-hidden py-24 sm:py-32" data-tone="wholesale">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_70%_50%,rgba(175,38,32,.45),transparent_70%)]" />
         <Container className="relative">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Wholesale & bulk</p>
-            <h2 className="mt-3 text-[2rem] font-extrabold sm:text-[2.75rem]">Run a restaurant, hotel or store?</h2>
-            <p className="mt-4 text-lg text-white/90">Get bulk prices, consistent quality and reliable supply — with GST invoices and free samples for your chef.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/wholesale#enquiry" variant="white" size="lg" magnetic>Get Wholesale Prices <ArrowRight size={20} /></Button>
-              <Button href={waLink("Hi Famous Foods, I'd like wholesale prices for my business.")} external variant="outline-light" size="lg"><WhatsAppIcon /> Chat on WhatsApp</Button>
-            </div>
+          <SectionLabel n={10} label="Wholesale & bulk" />
+          <SplitReveal className="h-section max-w-5xl uppercase text-text">Bulk supply for kitchens that can&apos;t compromise on taste.</SplitReveal>
+          <p className="mt-6 max-w-2xl text-lg text-dim"><span className="text-text">Run a restaurant, hotel or store?</span> Get bulk prices, consistent quality and reliable supply — with GST invoices and free samples for your chef.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button href="/wholesale#enquiry" variant="red" size="lg" magnetic label="Get Wholesale Prices">Get Wholesale Prices</Button>
+            <Button href={waLink("Hi Famous Foods, I'd like wholesale prices for my business.")} external variant="ghost" size="lg"><WhatsAppIcon /> Chat on WhatsApp</Button>
           </div>
         </Container>
       </section>
 
-      {/* Instagram */}
-      <section className="py-16">
+      {/* 14. Instagram */}
+      <section id="insta" className="relative py-20" data-tone="retail">
         <Container>
-          <div className="mb-6 flex items-center justify-between">
-            <h2 className="split-line text-2xl font-bold text-blue-deep sm:text-[2rem]">@famousfoods.in</h2>
-            <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-blue-deep hover:underline"><InstagramIcon size={20} /> Follow</a>
+          <div className="mb-8 flex items-center justify-between">
+            <SectionLabel n={11} label="@famousfoods.in" className="mb-0 flex-1" />
+            <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" data-magnetic className="mono-label ml-4 inline-flex items-center gap-2 text-blue-glow hover:underline"><InstagramIcon size={18} /> Follow</a>
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {["/images/story/birista.svg", "/images/products/pure-desi-cow-ghee-use.svg", "/images/recipes/hyderabadi-chicken-dum-biryani.svg", "/images/story/whole-spices.svg", "/images/products/mango-pickle-use.svg", "/images/recipes/masala-chai.svg"].map((src, i) => (
-              <a key={src} href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram post ${i + 1}`} className="group relative aspect-square overflow-hidden rounded-[10px]">
-                <Image src={src} alt="" fill sizes="(max-width:640px) 33vw, 16vw" className="object-cover transition duration-500 group-hover:scale-110" />
-                <span className="absolute inset-0 grid place-items-center bg-ink/0 text-white opacity-0 transition group-hover:bg-ink/40 group-hover:opacity-100"><InstagramIcon size={28} /></span>
+        </Container>
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track gap-3 pr-3" style={{ ["--marquee-speed" as string]: "50s" }}>
+            {[1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6].map((n, i) => (
+              <a key={i} href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram post ${n}`} aria-hidden={i >= 6} tabIndex={i >= 6 ? -1 : undefined} className="block w-[44vw] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-line sm:w-[260px]">
+                <MediaSlot id={`INSTA-0${n}`} ratio="1:1" label="Instagram post" sizes="260px" />
               </a>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* FAQ preview */}
-      <section className="bg-sand/60 py-16 sm:py-24">
+      {/* 15. FAQ preview */}
+      <section id="faq" className="relative py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <SectionHeading eyebrow="FAQs" title="Quick answers." sub="Shelf life, delivery, storage and bulk orders — the questions we hear most." className="mb-6" />
-            <Link href="/faqs" className="font-bold text-blue-deep hover:underline">See all FAQs →</Link>
+            <SectionHeading n={12} eyebrow="FAQs" title="Quick answers." sub="Shelf life, delivery, storage and bulk orders — the questions we hear most." className="mb-6" />
+            <Link href="/faqs" className="mono-label text-blue-glow hover:underline">See all FAQs →</Link>
           </div>
           <Accordion items={homeFaqs} defaultOpen={0} />
         </Container>
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       </section>
 
-      {/* Newsletter */}
-      <section className="py-16 sm:py-24">
-        <Container>
-          <div className="relative overflow-hidden rounded-[20px] bg-white p-8 text-center shadow-soft sm:p-14">
-            <div aria-hidden className="absolute -left-16 -top-16 h-48 w-48 rotate-45 rounded-[24px] bg-blue/10" />
-            <div aria-hidden className="absolute -bottom-16 -right-16 h-48 w-48 rotate-45 rounded-[24px] bg-red/10" />
-            <p lang="hi" className="font-deva text-xl text-red">परिवार</p>
-            <h2 className="mx-auto mt-1 max-w-2xl text-[1.75rem] font-bold text-blue-deep sm:text-[2.5rem]">Join the Famous Foods family.</h2>
-            <p className="mx-auto mt-3 max-w-xl text-ink-soft">Get 10% off your first order + one recipe a week.</p>
-            <div className="mx-auto mt-8 max-w-lg"><NewsletterForm /></div>
-          </div>
+      {/* 16. Newsletter */}
+      <section className="relative overflow-hidden py-24 sm:py-36">
+        <div aria-hidden className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[60px] border border-blue-glow/15 shadow-[0_0_120px_-30px_rgba(39,180,255,.5)]" />
+        <Container className="relative text-center">
+          <p lang="hi" className="font-deva text-xl text-saffron/90">परिवार</p>
+          <SplitReveal className="mx-auto mt-2 text-[clamp(52px,10vw,150px)] uppercase leading-[0.9] text-text">{"Join the "}<em className="font-accent text-grad pr-[0.05em] normal-case italic">family.</em></SplitReveal>
+          <p className="mx-auto mt-6 max-w-xl text-dim sm:text-lg">Join the Famous Foods family. Get 10% off your first order + one recipe a week.</p>
+          <div className="mx-auto mt-10 max-w-xl"><NewsletterForm /></div>
         </Container>
       </section>
     </>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { siteConfig } from "@/site.config";
 import faqs from "@/data/faqs.json";
 import { waLink } from "@/lib/whatsapp";
 import { Container, PageHero } from "@/components/ui/brand";
 import { Accordion } from "@/components/ui/motion";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { MediaSlot } from "@/components/ui/MediaSlot";
+import { SectionLabel } from "@/components/fx/Text";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
@@ -16,36 +17,44 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const q = encodeURIComponent(`Famous Foods, ${siteConfig.address.full}`);
+  const rows = [
+    { href: `tel:${siteConfig.phoneRaw}`, label: "Call", value: siteConfig.phone, Icon: PhoneIcon, ext: false },
+    { href: waLink("Hi Famous Foods!"), label: "WhatsApp", value: "Chat with us", Icon: WhatsAppIcon, ext: true },
+    { href: `mailto:${siteConfig.email}`, label: "Email", value: siteConfig.email, Icon: MailIcon, ext: false },
+    { href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, label: "Visit", value: siteConfig.address.full, Icon: PinIcon, ext: true },
+  ];
   return (
     <>
-      <PageHero title="Contact us" eyebrow="We're here to help" hindi="संपर्क" intro="Order help, product questions, wholesale or just a hello — we usually reply within a few hours." />
-      <Container className="grid gap-8 py-12 lg:grid-cols-[1.3fr_1fr]">
+      <PageHero title="Contact us" outline="Contact" eyebrow="We're here to help" hindi="संपर्क" intro="Order help, product questions, wholesale or just a hello — we usually reply within a few hours." />
+      <Container className="grid gap-6 pb-12 lg:grid-cols-[1.3fr_1fr]">
         <ContactForm />
         <aside className="space-y-4">
-          <div className="rounded-[16px] bg-ink p-6 text-ivory shadow-soft sm:p-8">
-            <h2 className="text-2xl font-bold">Famous Foods</h2>
-            <ul className="mt-5 space-y-4">
-              <li className="flex gap-3"><PinIcon className="mt-0.5 shrink-0 text-turmeric" /><address className="not-italic">{siteConfig.address.full}</address></li>
-              <li><a href={`tel:${siteConfig.phoneRaw}`} className="flex gap-3 hover:underline"><PhoneIcon className="shrink-0 text-turmeric" />{siteConfig.phone}</a></li>
-              <li><a href={`mailto:${siteConfig.email}`} className="flex gap-3 break-all hover:underline"><MailIcon className="shrink-0 text-turmeric" />{siteConfig.email}</a></li>
-              <li className="flex gap-3"><ClockIcon className="shrink-0 text-turmeric" />{siteConfig.hours}</li>
+          <div className="glass-strong overflow-hidden rounded-[28px]">
+            <div className="border-b border-line p-6"><p className="mono-label text-dim">[ Famous Foods ]</p><p className="mt-2 flex items-center gap-2 text-sm text-dim"><ClockIcon size={16} className="text-blue-glow" />{siteConfig.hours}</p></div>
+            <ul className="divide-y divide-line">
+              {rows.map(({ href, label, value, Icon, ext }) => (
+                <li key={label}>
+                  <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="spotlight group flex min-h-[76px] items-center gap-4 px-6 py-4 transition hover:bg-surface-2">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line-2 text-blue-glow transition group-hover:border-blue-glow/60 group-hover:shadow-[0_0_20px_-4px_var(--blue-glow)]"><Icon size={18} /></span>
+                    <span className="min-w-0 flex-1"><span className="mono-label block text-[10px] text-dim">{label}</span><span className="mt-0.5 block break-words text-text">{value}</span></span>
+                    <span aria-hidden className="text-dim transition group-hover:translate-x-1 group-hover:text-blue-glow">→</span>
+                  </a>
+                </li>
+              ))}
             </ul>
-            <div className="mt-6 grid grid-cols-2 gap-2">
-              <a href={waLink("Hi Famous Foods!")} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] font-bold text-white"><WhatsAppIcon /> WhatsApp</a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full bg-blue font-bold text-white">Get directions</a>
-            </div>
           </div>
-          <div className="overflow-hidden rounded-[16px] shadow-soft">
-            <iframe title="Map to Famous Foods, Mira Road" src={`https://maps.google.com/maps?q=${q}&z=16&output=embed`} className="h-72 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div className="relative overflow-hidden rounded-[28px] border border-line">
+            <iframe title="Map to Famous Foods, Mira Road" src={`https://maps.google.com/maps?q=${q}&z=16&output=embed`} className="map-dark h-72 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-[130%] rotate-45 bg-blue-glow shadow-[0_0_20px_var(--blue-glow)]" />
           </div>
         </aside>
       </Container>
-      <Container className="pb-16">
-        <h2 className="split-line mb-6 text-2xl font-bold text-blue-deep">Visit our shop</h2>
+      <Container className="pb-20 pt-8">
+        <SectionLabel n={1} label="Visit our shop" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {["/images/about/shop-counter.svg", "/images/story/whole-spices.svg", "/images/story/birista.svg", "/images/about/packing.svg"].map((s, i) => <div key={s} className="relative aspect-square overflow-hidden rounded-[12px]"><Image src={s} alt={`Inside the Famous Foods shop, photo ${i + 1} (placeholder)`} fill sizes="25vw" className="object-cover" /></div>)}
+          {[1, 2, 3, 4].map((n) => <div key={n} className="overflow-hidden rounded-[22px] border border-line"><MediaSlot id={`CONTACT-SHOP-0${n}`} ratio="1:1" label="Inside the shop" sizes="25vw" /></div>)}
         </div>
-        <div className="mt-12 max-w-3xl"><h2 className="split-line mb-6 text-2xl font-bold text-blue-deep">Quick questions</h2><Accordion items={faqs.filter((f) => ["Orders", "Delivery"].includes(f.group)).slice(0, 4)} /></div>
+        <div className="mt-16 max-w-3xl"><SectionLabel n={2} label="Quick questions" /><Accordion items={faqs.filter((f) => ["Orders", "Delivery"].includes(f.group)).slice(0, 4)} /></div>
       </Container>
     </>
   );

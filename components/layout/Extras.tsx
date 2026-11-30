@@ -32,35 +32,13 @@ export function ConsentAndAnalytics() {
       {granted && metaPixel && <Script id="fbq" strategy="afterInteractive">{`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixel}');fbq('track','PageView');`}</Script>}
       {granted && clarity && <Script id="clarity" strategy="lazyOnload">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarity}");`}</Script>}
       {consent === null && (
-        <div role="region" aria-label="Cookie consent" className="fixed inset-x-3 bottom-[76px] z-[70] mx-auto flex max-w-xl items-center gap-3 rounded-[14px] bg-ink p-3 pl-4 text-sm text-ivory shadow-lift lg:bottom-4">
+        <div role="region" aria-label="Cookie consent" className="glass-strong fixed inset-x-3 bottom-[90px] z-[70] mx-auto flex max-w-xl items-center gap-3 rounded-[22px] p-3 pl-4 text-sm text-text shadow-[0_30px_60px_-20px_rgba(0,0,0,.9)] lg:bottom-4">
           <p className="flex-1">We use cookies to remember your cart and improve the site. <a href="/privacy-policy" className="underline">Learn more</a></p>
-          <button onClick={() => { put("ff-consent", "no"); setConsent("no"); }} className="h-11 rounded-full px-3 text-ivory/80 hover:text-white">Decline</button>
-          <button onClick={() => { put("ff-consent", "yes"); setConsent("yes"); }} className="h-11 rounded-full bg-blue px-5 font-bold">Accept</button>
+          <button onClick={() => { put("ff-consent", "no"); setConsent("no"); }} className="h-11 rounded-full px-3 text-dim hover:text-text">Decline</button>
+          <button onClick={() => { put("ff-consent", "yes"); setConsent("yes"); }} className="btn btn-blue h-11 rounded-full px-5 font-semibold">Accept</button>
         </div>
       )}
     </>
-  );
-}
-
-/** First visit only, ≤1.2s: the two diamond halves slide in and lock together. */
-export function OpeningLoader() {
-  const [show, setShow] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  useEffect(() => {
-    if (get("ff-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    put("ff-loaded", "1"); setShow(true);
-    const a = setTimeout(() => setLeaving(true), 850), b = setTimeout(() => setShow(false), 1200);
-    return () => { clearTimeout(a); clearTimeout(b); };
-  }, []);
-  if (!show) return null;
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-ivory transition-opacity duration-300" style={{ opacity: leaving ? 0 : 1 }}>
-      <svg width="140" height="140" viewBox="0 0 100 100">
-        <g style={{ animation: "ff-in-a .6s cubic-bezier(.2,.9,.3,1) both" }}><rect x="20" y="20" width="42" height="42" rx="4" transform="rotate(45 41 41)" fill="#048ECF" /></g>
-        <g style={{ animation: "ff-in-b .6s cubic-bezier(.2,.9,.3,1) both" }}><rect x="38" y="38" width="42" height="42" rx="4" transform="rotate(45 59 59)" fill="#AF2620" /></g>
-      </svg>
-      <style>{`@keyframes ff-in-a{from{transform:translate(-60px,-60px);opacity:0}to{transform:none;opacity:1}}@keyframes ff-in-b{from{transform:translate(60px,60px);opacity:0}to{transform:none;opacity:1}}`}</style>
-    </div>
   );
 }
 
@@ -79,18 +57,18 @@ export function WelcomePopup() {
   }, [path]);
   const code = siteConfig.welcomeCoupon;
   return (
-    <Dialog open={open} onClose={() => setOpen(false)} label="Welcome offer" className="w-[min(460px,94vw)] overflow-hidden rounded-[18px] bg-ivory text-center">
-      <button onClick={() => setOpen(false)} aria-label="Close offer" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full hover:bg-sand"><CloseIcon /></button>
-      <div className="bg-blue-deep px-8 pb-8 pt-10 text-white">
-        <DiamondMark size={64} mono="white" className="mx-auto" />
-        <p lang="hi" className="font-deva mt-3 text-turmeric">स्वागत है</p>
-        <h2 className="mt-1 text-3xl font-bold">Your first order is on us — well, 10% of it.</h2>
+    <Dialog open={open} onClose={() => setOpen(false)} label="Welcome offer" className="glass-strong w-[min(460px,94vw)] overflow-hidden rounded-[28px] text-center">
+      <button onClick={() => setOpen(false)} aria-label="Close offer" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2"><CloseIcon /></button>
+      <div className="relative overflow-hidden border-b border-line px-8 pb-8 pt-10 text-text"><div aria-hidden className="absolute -top-20 left-1/2 h-60 w-60 -translate-x-1/2 rounded-full bg-blue/40 blur-3xl" />
+        <DiamondMark size={64} className="relative mx-auto drop-shadow-[0_0_20px_rgba(39,180,255,.6)]" />
+        <p lang="hi" className="font-deva mt-3 text-saffron">स्वागत है</p>
+        <h2 className="relative mt-2 text-[1.7rem] uppercase leading-[1]">Your first order is on us — well, 10% of it.</h2>
       </div>
       <div className="p-8">
-        <p className="text-ink-soft">Use this code at checkout:</p>
-        <button onClick={() => { navigator.clipboard?.writeText(code); setCopied(true); }} className="mt-3 inline-flex h-14 items-center gap-3 rounded-full border-2 border-dashed border-red px-8 font-mono text-2xl font-bold tracking-widest text-red">{code}</button>
+        <p className="text-dim">Use this code at checkout:</p>
+        <button onClick={() => { navigator.clipboard?.writeText(code); setCopied(true); }} className="mt-3 inline-flex h-14 items-center gap-3 rounded-full border border-dashed border-blue-glow/60 bg-blue/10 px-8 font-mono text-2xl tracking-[0.2em] text-text shadow-[0_0_30px_-8px_rgba(39,180,255,.8)]">{code}</button>
         <p className="mt-2 h-5 text-sm text-veg" aria-live="polite">{copied ? "Copied!" : ""}</p>
-        <button onClick={() => { useShop.getState().setCoupon(code); setOpen(false); }} className="mt-2 h-12 w-full rounded-full bg-red font-bold text-white hover:bg-red-deep">Apply to my cart</button>
+        <button onClick={() => { useShop.getState().setCoupon(code); setOpen(false); }} className="btn btn-red mt-2 h-12 w-full rounded-full font-semibold">Apply to my cart</button>
       </div>
     </Dialog>
   );
@@ -99,7 +77,7 @@ export function WelcomePopup() {
 export function TestModeBanner({ mode }: { mode: "test" | "demo" | "live" }) {
   if (mode === "live") return null;
   return (
-    <div className="relative z-[62] bg-turmeric px-4 py-1.5 text-center text-xs font-bold text-ink">
+    <div className="relative z-[62] bg-saffron px-4 py-1.5 text-center font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-bg">
       {mode === "test" ? "TEST MODE — Razorpay test keys active. No real money is charged." : "DEMO MODE — payments not configured yet. Checkout simulates an order; nothing is charged or sent."}
     </div>
   );

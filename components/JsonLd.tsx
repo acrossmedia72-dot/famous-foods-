@@ -9,7 +9,7 @@ export const orgLd = () => ({
   sameAs: [siteConfig.instagram], contactPoint: { "@type": "ContactPoint", telephone: siteConfig.phoneRaw, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "hi"] },
 });
 export const localBusinessLd = () => ({
-  "@context": "https://schema.org", "@type": "GroceryStore", name: siteConfig.brandName, image: abs("/images/about/shop-counter.svg"), url: siteConfig.url, telephone: siteConfig.phoneRaw, email: siteConfig.email,
+  "@context": "https://schema.org", "@type": "GroceryStore", name: siteConfig.brandName, image: abs("/images/logo-mark.svg"), url: siteConfig.url, telephone: siteConfig.phoneRaw, email: siteConfig.email,
   priceRange: "₹₹", foundingDate: String(siteConfig.since),
   address: { "@type": "PostalAddress", streetAddress: `${siteConfig.address.line1}, ${siteConfig.address.line2}`, addressLocality: siteConfig.address.city, addressRegion: siteConfig.address.state, postalCode: siteConfig.address.pincode, addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: siteConfig.address.geo.lat, longitude: siteConfig.address.geo.lng },

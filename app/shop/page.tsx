@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <>
-      <PageHero title="Our Products" eyebrow="Shop" hindi="हमारे उत्पाद" intro="Freshly made in small batches in Mira Road — the same quality restaurants buy in bulk, now for your kitchen." />
+      <PageHero title="Our Products" outline="Products" eyebrow="Shop" count={`${products.length} items`} hindi="हमारे उत्पाद" intro="Freshly made in small batches in Mira Road — the same quality restaurants buy in bulk, now for your kitchen." />
       <Container className="pb-20"><ShopClient products={products} categories={categories} /></Container>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }])} />
     </>

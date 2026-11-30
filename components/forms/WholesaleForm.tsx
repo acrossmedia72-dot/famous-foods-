@@ -15,17 +15,19 @@ const qty = ["<25kg", "25–100kg", "100–500kg", "500kg+"];
 
 declare global { interface Window { grecaptcha?: { ready: (cb: () => void) => void; execute: (k: string, o: { action: string }) => Promise<string> } } }
 
-export function Field({ id, label, required, error, children, hint }: { id: string; label: string; required?: boolean; error?: string; children: React.ReactNode; hint?: string }) {
+export function Field({ id, label, required, error, children, hint, labelLeft }: { id: string; label: string; required?: boolean; error?: string; children: React.ReactNode; hint?: string; labelLeft?: number }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-bold">{label}{required && <span className="text-red" aria-hidden> *</span>}</label>
-      {children}
-      {hint && !error && <p id={`${id}-hint`} className="mt-1 text-xs text-ink-soft">{hint}</p>}
-      {error && <p id={`${id}-err`} role="alert" className="mt-1 text-sm font-semibold text-red">{error}</p>}
+      <div className="ff-field">
+        {children}
+        <label htmlFor={id} className="ff-label" style={labelLeft ? { left: labelLeft } : undefined}>{label}{required && <span className="text-red-glow" aria-hidden> *</span>}</label>
+      </div>
+      {hint && !error && <p id={`${id}-hint`} className="mt-1.5 pl-1 text-xs text-dim">{hint}</p>}
+      {error && <p id={`${id}-err`} role="alert" className="ff-error mt-1.5 pl-1 text-sm text-red-glow">◆ {error}</p>}
     </div>
   );
 }
-export const inputCls = (err?: string) => cx("h-12 w-full rounded-[10px] border bg-white px-4 transition focus:border-blue", err ? "border-red" : "border-ink/15");
+export const inputCls = (err?: string) => cx("ff-input w-full rounded-[14px] border bg-surface px-4 text-text transition duration-300", err ? "border-red-glow/70 shadow-[0_0_0_3px_rgba(255,74,61,.15)]" : "border-line-2");
 
 export function WholesaleForm() {
   const sp = useSearchParams();
@@ -71,16 +73,16 @@ export function WholesaleForm() {
   const waText = `Hi Famous Foods, I just sent a wholesale enquiry.\nName: ${v.name}\nBusiness: ${v.business} (${v.type})\nCity: ${v.city}\nProducts: ${v.products.join(", ")}\nMonthly qty: ${v.quantity || "—"}${v.sample ? "\nI'd like a free sample." : ""}`;
 
   if (state === "done") return (
-    <div className="rounded-[16px] bg-white p-8 text-center shadow-soft sm:p-12" role="status">
+    <div className="rounded-[20px] glass p-8 text-center sm:p-12" role="status">
       <DiamondTick />
-      <h3 className="mt-6 text-3xl font-bold text-blue-deep">Thank you!</h3>
-      <p className="mt-2 text-lg text-ink-soft">Our team will call you within 24 hours.</p>
-      <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[#1f8f4e] px-6 font-bold text-white"><WhatsAppIcon /> Chat now on WhatsApp</a>
+      <h3 className="mt-6 text-3xl font-semibold text-text">Thank you!</h3>
+      <p className="mt-2 text-lg text-dim">Our team will call you within 24 hours.</p>
+      <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="btn mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-wa px-6 font-semibold text-text"><WhatsAppIcon /> Chat now on WhatsApp</a>
     </div>
   );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 rounded-[16px] bg-white p-5 shadow-soft sm:grid-cols-2 sm:p-8">
+    <form onSubmit={submit} noValidate className="grid gap-5 rounded-[20px] glass p-5 sm:grid-cols-2 sm:p-8">
       <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <Field id="w-name" label="Full name" required error={errors.name}><input id="w-name" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "w-name-err" : undefined} className={inputCls(errors.name)} /></Field>
       <Field id="w-biz" label="Business name" required error={errors.business}><input id="w-biz" autoComplete="organization" value={v.business} onChange={(e) => set("business", e.target.value)} aria-invalid={!!errors.business} aria-describedby={errors.business ? "w-biz-err" : undefined} className={inputCls(errors.business)} /></Field>
@@ -91,21 +93,21 @@ export function WholesaleForm() {
       <Field id="w-phone" label="Phone / WhatsApp" required error={errors.phone} hint="10-digit mobile, e.g. 98XXXXXXXX"><input id="w-phone" type="tel" inputMode="tel" autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "w-phone-err" : "w-phone-hint"} className={inputCls(errors.phone)} /></Field>
       <Field id="w-email" label="Email" error={errors.email}><input id="w-email" type="email" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? "w-email-err" : undefined} className={inputCls(errors.email)} /></Field>
       <fieldset className="sm:col-span-2" aria-describedby={errors.products ? "w-prod-err" : undefined}>
-        <legend className="mb-2 text-sm font-bold">Products interested in<span className="text-red" aria-hidden> *</span></legend>
+        <legend className="mb-2 text-sm font-semibold">Products interested in<span className="text-red-glow" aria-hidden> *</span></legend>
         <div className="flex flex-wrap gap-2">
           {categories.filter((c) => c.id !== "combos").map((c) => { const on = v.products.includes(c.short); return (
-            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-10 rounded-full border px-4 text-sm font-semibold transition", on ? "border-blue-deep bg-blue-deep text-white" : "border-ink/15 bg-white hover:border-blue-deep")}>{c.short}</button>
+            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-10 rounded-full border px-4 text-sm font-semibold transition", on ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-line glass hover:border-blue")}>{c.short}</button>
           ); })}
         </div>
-        {errors.products && <p id="w-prod-err" role="alert" className="mt-1 text-sm font-semibold text-red">{errors.products}</p>}
+        {errors.products && <p id="w-prod-err" role="alert" className="mt-1 text-sm font-semibold text-red-glow">{errors.products}</p>}
       </fieldset>
       <Field id="w-qty" label="Estimated monthly quantity"><select id="w-qty" value={v.quantity} onChange={(e) => set("quantity", e.target.value)} className={inputCls()}><option value="">Choose…</option>{qty.map((q) => <option key={q}>{q}</option>)}</select></Field>
-      <div className="flex items-end"><label className="flex min-h-12 cursor-pointer items-center gap-3 font-semibold"><input type="checkbox" checked={v.sample} onChange={(e) => set("sample", e.target.checked)} className="h-5 w-5 accent-[var(--brand-red)]" /> Request a free sample</label></div>
-      <div className="sm:col-span-2"><Field id="w-msg" label="Message"><textarea id="w-msg" rows={4} value={v.message} onChange={(e) => set("message", e.target.value)} className={cx(inputCls(), "h-auto py-3")} placeholder="Tell us what you cook, current supplier issues, delivery schedule…" /></Field></div>
+      <div className="flex items-end"><label className="flex min-h-12 cursor-pointer items-center gap-3 font-semibold"><input type="checkbox" checked={v.sample} onChange={(e) => set("sample", e.target.checked)} className="h-5 w-5 accent-[var(--red)]" /> Request a free sample</label></div>
+      <div className="sm:col-span-2"><Field id="w-msg" label="Message"><textarea id="w-msg" rows={4} value={v.message} onChange={(e) => set("message", e.target.value)} className={cx(inputCls(), "ff-area")} placeholder="Tell us what you cook, current supplier issues, delivery schedule…" /></Field></div>
       <div className="sm:col-span-2">
-        <button disabled={state === "sending"} className="h-14 w-full rounded-full bg-red-deep text-lg font-bold text-white transition hover:bg-red disabled:opacity-60">{state === "sending" ? "Sending…" : "Get my wholesale quote"}</button>
-        {state === "error" && <p role="alert" className="mt-2 text-center text-sm text-red">Couldn&apos;t send right now. Please <a className="underline" href={waLink(waText)}>WhatsApp us</a> instead.</p>}
-        <p className="mt-3 text-center text-xs text-ink-soft">We reply within 24 hours. Your details are only used to contact you about this enquiry.</p>
+        <button disabled={state === "sending"} className="btn btn-red h-14 w-full rounded-full text-lg font-semibold hover:bg-red disabled:opacity-60">{state === "sending" ? "Sending…" : "Get my wholesale quote"}</button>
+        {state === "error" && <p role="alert" className="mt-2 text-center text-sm text-red-glow">Couldn&apos;t send right now. Please <a className="underline" href={waLink(waText)}>WhatsApp us</a> instead.</p>}
+        <p className="mt-3 text-center text-xs text-dim">We reply within 24 hours. Your details are only used to contact you about this enquiry.</p>
       </div>
     </form>
   );

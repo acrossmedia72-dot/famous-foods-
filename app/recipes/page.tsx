@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Recipes — Biryani, Curries & Chai 
 export default function RecipesPage() {
   return (
     <>
-      <PageHero title="Cook with us" eyebrow="Recipes" hindi="रसोई" intro="Restaurant-style dishes at home, built around our packs. Every recipe has a one-tap “Add all to cart”." />
-      <Container className="py-12"><RecipeHub recipes={recipes} /></Container>
+      <PageHero title="Cook with us" outline="Recipes" eyebrow="Recipes" count={`${recipes.length} recipes`} hindi="रसोई" intro="Restaurant-style dishes at home, built around our packs. Every recipe has a one-tap “Add all to cart”." />
+      <Container className="pb-24"><RecipeHub recipes={recipes} /></Container>
     </>
   );
 }

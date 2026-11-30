@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "Track or Reorder", description: "Tra
 export default function Page() {
   return (
     <>
-      <PageHero title="Track or reorder" eyebrow="Orders" intro="Message us on WhatsApp with your Order ID (it starts with FF-) and we'll reply with your tracking link." />
-      <Container className="py-12"><TrackForm /></Container>
+      <PageHero title="Track or reorder" outline="Track" eyebrow="Orders" intro="Message us on WhatsApp with your Order ID (it starts with FF-) and we'll reply with your tracking link." />
+      <Container className="pb-24"><TrackForm /></Container>
     </>
   );
 }

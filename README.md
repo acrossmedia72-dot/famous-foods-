@@ -28,7 +28,7 @@ Without Razorpay keys the site runs in **DEMO MODE**: checkout simulates an orde
 | Customer reviews / business testimonials | `data/reviews.json`, `data/business-testimonials.json` |
 | FAQs | `data/faqs.json` |
 | UI text (for the Hindi toggle later) | `data/i18n/en.json`, `data/i18n/hi.json` |
-| Images | `public/images/**` |
+| Photos & videos (media slots) | `data/media.ts` → files in `public/media/` (full list: `MEDIA-SLOTS.md`) |
 
 ### Add or change a product
 Open `data/products.json` and copy an existing product block. The fields:
@@ -39,7 +39,7 @@ Open `data/products.json` and copy an existing product block. The fields:
 - `variants`: `[{ "size": "500g", "price": 120, "mrp": 140, "sku": "FF-…", "inStock": true, "lowStock": false }]`.
   - Set `inStock: false` to show "Notify me on WhatsApp".
   - Set `lowStock: true` to show "Only a few left".
-- `images`: put the photos in `public/images/products/` and list their paths. The first image is the pack shot; the second is shown on hover.
+- Product photos are **media slots**, not this field: add files to `public/media/` and fill `PRODUCT-<SLUG>-1` … `-4` in `data/media.ts` (`-1` is the pack shot used on cards).
 - `badges`: `"Bestseller"`, `"New"`, `"Save 15%"` and so on.
 - `pairsWith`: product ids used for "Goes well with" and "Perfect pair".
 
@@ -157,10 +157,20 @@ The free tier is enough to start.
 - [ ] **Bulk sizes, MOQs and credit terms**: `app/wholesale/page.tsx`.
 - [ ] **About page**: timeline years, founder and next-generation names, photos and quotes (`app/about/page.tsx`).
 - [ ] **Wholesale catalogue PDF**: replace `public/catalogue/famous-foods-wholesale-catalogue.pdf`.
-- [ ] **Photos**: every image in `public/images/` is generated placeholder art. Replace each one with real photography, keeping the same file name or updating the path in `/data`. Product packs should be 1:1 on a sand background; scenes are dark top-down shots on stone or brass. JPG/WebP photos are optimised automatically by `next/image`.
+- [ ] **Photos & videos**: every photo/video is an empty **media slot** (170 of them). Put files in `public/media/` and set their paths in `data/media.ts` — `MEDIA-SLOTS.md` lists each slot id, page, ratio and what to shoot. Layouts never jump because every slot keeps its aspect ratio.
 - [ ] **Logo**: `components/ui/brand.tsx` (`DiamondMark`) and `public/images/logo-mark.svg` are recreations of the two-diamond "F" mark. Swap in the original logo file.
 - [ ] **Policy pages**: drafts in `app/shipping-policy`, `app/refund-policy`, `app/privacy-policy`, `app/terms`. Review them (ideally with a lawyer or CA).
 - [ ] **Social proof toast**: off (`site.config.ts → socialProofToast`). Only turn it on once it is wired to real orders.
+
+---
+
+## 6. Design system — "Spice, Future-Forged"
+
+- **Colours** are CSS variables in `app/globals.css` (`--bg`, `--surface`, `--blue #048ECF`, `--red #AF2620`, glows, `--grad`…) and mapped to Tailwind (`bg-bg`, `text-dim`, `bg-blue`, `text-red-glow`…).
+- **Fonts** are self-hosted with `next/font`: Unbounded (display) and Inter Tight (body) — the brief's fallback for Clash Display and Satoshi, which are Fontshare-only — plus Instrument Serif italic (accent words) and JetBrains Mono (labels, prices, counters). To switch to Clash Display / Satoshi, download them from fontshare.com into `app/fonts/` and swap the two `next/font/google` calls in `app/layout.tsx` for `next/font/local` with the same CSS variable names.
+- **Media slots**: `components/ui/MediaSlot.tsx`. Empty → glass placeholder with id and ratio labels; filled → image/video revealed with a clip-path. Videos autoplay muted, looped, `playsInline`, with an optional poster.
+- **Motion**: smooth scroll (Lenis, off on checkout), preloader (first visit only), diamond page transitions, custom cursor (desktop only), split-text reveals, text scramble, velocity marquee, pinned category scroll and stacking cards (GSAP ScrollTrigger, loaded only on the home page), spotlight borders and 3D tilt (desktop only).
+- **Reduced motion**: everything falls back to simple fades when the visitor has `prefers-reduced-motion` on, when the device reports fewer than 4 CPU cores, or when data-saver is on.
 
 ---
 
@@ -175,9 +185,10 @@ components/          UI (layout, product, home, forms, checkout, wholesale)
 lib/                 catalog, pricing (shared browser/server), store, analytics, delivery rule
 lib/server/          Razorpay, order notes encoding, notifiers (server-only)
 data/                ← edit these
-scripts/             seed + placeholder image generator, order sanity test
+scripts/             seed, media-slot list generator, order sanity test
+components/fx/       motion system: Lenis smooth scroll, cursor, preloader, page transitions, split text, scramble, flip counters
 ```
 
 Useful scripts:
-- `node scripts/generate-images.mjs` rebuilds the placeholder art. Don't run it after adding real photos with the same names, because it overwrites them.
+- `node scripts/generate-media-slots.mjs` regenerates `MEDIA-SLOTS.md` and adds any new slot ids to `data/media.ts` (it keeps the paths you already filled). Run it after adding products, recipes or clients.
 - `npx tsx scripts/test-order.ts` prints a sample owner WhatsApp message.

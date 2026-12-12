@@ -34,7 +34,7 @@ export function WhereOurProductsGo({ clients }: { clients: Client[] }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(300px,420px)_1fr]">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="glass-strong rounded-[28px] p-5">
+        <div className="card rounded-2xl p-5">
           <div className="flex items-center justify-between"><p className="mono-label text-dim">[ India · {served.length} cities ]</p><p className="mono-label text-red-glow">● Live</p></div>
           <svg viewBox="-5 -5 310 310" className="mt-3 w-full" role="img" aria-label="Map of India showing cities we supply">
             {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.25" fill="#F4EFE6" opacity=".22" />)}
@@ -45,8 +45,8 @@ export function WhereOurProductsGo({ clients }: { clients: Client[] }) {
               return (
                 <g key={c.city} transform={`translate(${x} ${y})`} className="cursor-pointer" role="button" tabIndex={0} aria-label={`Show places in ${c.city}`} aria-pressed={on}
                   onClick={() => setCity(on ? null : c.city)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setCity(on ? null : c.city))}>
-                  <circle r="10" fill={on ? "#FF4A3D" : "#27B4FF"} opacity=".3"><animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" /><animate attributeName="opacity" values=".55;0;.55" dur="2.4s" repeatCount="indefinite" /></circle>
-                  <rect x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)" fill={on ? "#FF4A3D" : "#27B4FF"} style={{ filter: `drop-shadow(0 0 4px ${on ? "#FF4A3D" : "#27B4FF"})` }} />
+                  <circle r="10" fill={on ? "#AF2620" : "#048ECF"} opacity=".3"><animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" /><animate attributeName="opacity" values=".55;0;.55" dur="2.4s" repeatCount="indefinite" /></circle>
+                  <rect x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)" fill={on ? "#AF2620" : "#048ECF"} style={{ filter: `drop-shadow(0 0 4px ${on ? "#AF2620" : "#048ECF"})` }} />
                   <circle r="14" fill="transparent" />
                 </g>
               );
@@ -62,13 +62,13 @@ export function WhereOurProductsGo({ clients }: { clients: Client[] }) {
         <AnimatePresence mode="popLayout">
           {list.map(({ c, i }, k) => (
             <motion.article key={c.name} layout initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.7, delay: (k % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="spotlight spotlight-red glass group relative mb-4 break-inside-avoid overflow-hidden rounded-[24px] p-2">
-              <div className="relative overflow-hidden rounded-[18px]">
+              className="spotlight spotlight-red glass group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl p-2">
+              <div className="relative overflow-hidden rounded-2xl">
                 <MediaSlot id={clientSlot(i)} ratio={i % 3 === 0 ? "3:4" : i % 3 === 1 ? "1:1" : "4:5"} label={`${c.name} — photo of the place`} sizes="(max-width:640px) 100vw, 33vw" className="transition-transform duration-700 group-hover:scale-[1.05]" />
               </div>
               <div className="p-3">
                 <span className="mono-label rounded-full border border-red-glow/40 bg-red/20 px-2.5 py-1 text-[10px]">{c.type}</span>
-                <h3 className="mt-3 text-lg uppercase leading-tight">{c.name}</h3>
+                <h3 className="mt-3 text-lg leading-tight">{c.name}</h3>
                 <p className="mono-label mt-1 text-[10px] text-dim">{c.area}, {c.city}</p>
                 <p className="mt-2 text-sm text-dim">Supplying {c.productsSupplied.join(" & ")} since {c.since}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">

@@ -7,25 +7,20 @@
 export type MediaValue = string | { src: string; poster?: string };
 
 export const media: Record<string, MediaValue> = {
-  "HERO-VIDEO": "", // Home — hero
-  "CAT-GGP": "", // Home — shop by category · header mega-menu
-  "CAT-BIRISTA": "", // Home — shop by category · header mega-menu
-  "CAT-VEG-MASALA": "", // Home — shop by category · header mega-menu
-  "CAT-NONVEG-MASALA": "", // Home — shop by category · header mega-menu
-  "CAT-PICKLES": "", // Home — shop by category · header mega-menu
-  "CAT-GHEE": "", // Home — shop by category · header mega-menu
-  "CAT-CHAI": "", // Home — shop by category · header mega-menu
-  "CAT-COMBOS": "", // Home — shop by category · header mega-menu
-  "KIT-BIRYANI": "", // Home — Biryani Kit feature
-  "STORY-01": "", // Home — from our kitchen (step 1)
-  "STORY-02": "", // Home — from our kitchen (step 2)
-  "STORY-03": "", // Home — from our kitchen (step 3)
-  "INSTA-01": "", // Home — Instagram strip
-  "INSTA-02": "", // Home — Instagram strip
-  "INSTA-03": "", // Home — Instagram strip
-  "INSTA-04": "", // Home — Instagram strip
-  "INSTA-05": "", // Home — Instagram strip
-  "INSTA-06": "", // Home — Instagram strip
+  "HERO-IMAGE": "", // Home — hero
+  "HOME-KITCHEN": "", // Home — why Famous Foods
+  "CAT-GGP": "", // Home — shop by category · shop menu
+  "CAT-BIRISTA": "", // Home — shop by category · shop menu
+  "CAT-VEG-MASALA": "", // Home — shop by category · shop menu
+  "CAT-NONVEG-MASALA": "", // Home — shop by category · shop menu
+  "CAT-PICKLES": "", // Home — shop by category · shop menu
+  "CAT-GHEE": "", // Home — shop by category · shop menu
+  "CAT-CHAI": "", // Home — shop by category · shop menu
+  "CAT-COMBOS": "", // Home — shop by category · shop menu
+  "KIT-BIRYANI": "", // Home — combo spotlight
+  "STORY-01": "", // About — from our kitchen to yours (step 1)
+  "STORY-02": "", // About — from our kitchen to yours (step 2)
+  "STORY-03": "", // About — from our kitchen to yours (step 3)
   "WHOLESALE-HERO": "", // Wholesale — hero
   "CLIENT-01": "", // Wholesale — where our products go
   "CLIENT-02": "", // Wholesale — where our products go

@@ -164,13 +164,18 @@ The free tier is enough to start.
 
 ---
 
-## 6. Design system — "Spice, Future-Forged"
+## 6. Design system — warm Indian masala brand
 
-- **Colours** are CSS variables in `app/globals.css` (`--bg`, `--surface`, `--blue #048ECF`, `--red #AF2620`, glows, `--grad`…) and mapped to Tailwind (`bg-bg`, `text-dim`, `bg-blue`, `text-red-glow`…).
-- **Fonts** are self-hosted with `next/font`: Unbounded (display) and Inter Tight (body) — the brief's fallback for Clash Display and Satoshi, which are Fontshare-only — plus Instrument Serif italic (accent words) and JetBrains Mono (labels, prices, counters). To switch to Clash Display / Satoshi, download them from fontshare.com into `app/fonts/` and swap the two `next/font/google` calls in `app/layout.tsx` for `next/font/local` with the same CSS variable names.
-- **Media slots**: `components/ui/MediaSlot.tsx`. Empty → glass placeholder with id and ratio labels; filled → image/video revealed with a clip-path. Videos autoplay muted, looped, `playsInline`, with an optional poster.
-- **Motion**: smooth scroll (Lenis, off on checkout), preloader (first visit only), diamond page transitions, custom cursor (desktop only), split-text reveals, text scramble, velocity marquee, pinned category scroll and stacking cards (GSAP ScrollTrigger, loaded only on the home page), spotlight borders and 3D tilt (desktop only).
-- **Reduced motion**: everything falls back to simple fades when the visitor has `prefers-reduced-motion` on, when the device reports fewer than 4 CPU cores, or when data-saver is on.
+- **Colours** (all in `app/globals.css`): cream page `#FBF7F0`, beige sections `#F3EBDD`, white cards with a `#E8DFD0` border and a very soft shadow, text `#2B2420` / muted `#6B5E52`.
+  - **Primary = logo red `#AF2620`** (headings, primary buttons, prices). White text on it passes WCAG AA (6.7:1).
+  - **Secondary = logo blue `#048ECF`** (badges, small icons, hover accents). Links and small text use a deeper version, `#03699A`, so they pass AA on cream.
+  - To swap primary and secondary, change `--primary` and `--second` at the top of `globals.css`.
+  - Two exceptions: the FSSAI veg/non-veg marks keep their regulatory green/brown, and the WhatsApp button keeps WhatsApp green so people recognise it.
+- **Fonts**: Fraunces (headings, 500–600), DM Sans (body/UI, 16px+), Tiro Devanagari Hindi (one decorative word per section at most). All are self-hosted via `next/font`.
+- **Components**: pill buttons (`btn btn-primary`, `btn btn-outline`, `btn btn-ghost`), cards (`card card-hover`: lifts slightly, image zooms 3%), 12–16px corners, 1200px max width, section spacing 80px desktop / 48px mobile.
+- **No** dark theme, gradients, glass, glows, numbered labels, marquees, counters or scroll animations.
+- **Photos**: until a real photo is set for a slot in `data/media.ts`, the slot shows a warm placeholder illustration (made by `scripts/generate-fallback-art.mjs` into `public/images/`). Real photos are served as WebP/AVIF and lazy-loaded by `next/image`.
+- **Real-only content**: reviews and business testimonials marked `"sample": true`, and clients marked `"placeholder": true`, are hidden automatically. Their sections appear once you add real entries.
 
 ---
 
@@ -186,9 +191,9 @@ lib/                 catalog, pricing (shared browser/server), store, analytics,
 lib/server/          Razorpay, order notes encoding, notifiers (server-only)
 data/                ← edit these
 scripts/             seed, media-slot list generator, order sanity test
-components/fx/       motion system: Lenis smooth scroll, cursor, preloader, page transitions, split text, scramble, flip counters
 ```
 
 Useful scripts:
+- `node scripts/generate-fallback-art.mjs` regenerates the placeholder illustrations in `public/images/` (shown only for slots without a real photo).
 - `node scripts/generate-media-slots.mjs` regenerates `MEDIA-SLOTS.md` and adds any new slot ids to `data/media.ts` (it keeps the paths you already filled). Run it after adding products, recipes or clients.
 - `npx tsx scripts/test-order.ts` prints a sample owner WhatsApp message.

@@ -11,7 +11,7 @@ export function Dialog({ open, onClose, label, children, side = "center", classN
     const prev = document.activeElement as HTMLElement | null;
     const html = document.documentElement;
     const sw = window.innerWidth - html.clientWidth;
-    html.style.overflow = "hidden"; html.style.paddingRight = `${sw}px`; window.__lenis?.stop();
+    html.style.overflow = "hidden"; html.style.paddingRight = `${sw}px`;
     const t = setTimeout(() => ref.current?.querySelector<HTMLElement>("input, button, a[href], [tabindex]")?.focus(), 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -23,7 +23,7 @@ export function Dialog({ open, onClose, label, children, side = "center", classN
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => { clearTimeout(t); document.removeEventListener("keydown", onKey); html.style.overflow = ""; html.style.paddingRight = ""; window.__lenis?.start(); prev?.focus?.(); };
+    return () => { clearTimeout(t); document.removeEventListener("keydown", onKey); html.style.overflow = ""; html.style.paddingRight = ""; prev?.focus?.(); };
   }, [open, onClose]);
 
   const pos = {
@@ -38,9 +38,9 @@ export function Dialog({ open, onClose, label, children, side = "center", classN
     <AnimatePresence>
       {open && (
         <div className={cx("fixed inset-0 z-[80] flex", pos.wrap)}>
-          <motion.div className="absolute inset-0 bg-bg/70 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-bg/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div ref={ref} role="dialog" aria-modal="true" aria-label={label} data-lenis-prevent initial={pos.init} animate={pos.anim} exit={pos.init} transition={{ type: "tween", duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={cx("relative max-h-full overflow-y-auto shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]", className)}>
+            className={cx("relative max-h-full overflow-y-auto", className)}>
             {children}
           </motion.div>
         </div>

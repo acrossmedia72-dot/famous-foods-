@@ -41,7 +41,7 @@ export function ShopClient({ products, categories, active }: { products: Product
         <legend className="mono-label mb-3 text-dim">Veg / Non-Veg</legend>
         <div className="flex flex-wrap gap-2">
           {(["all", "veg", "nonveg"] as const).map((d) => (
-            <button key={d} type="button" aria-pressed={f.diet === d} onClick={() => setF({ ...f, diet: d })} className={cx("h-10 rounded-full border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition", f.diet === d ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-line-2 bg-surface text-dim hover:text-text")}>{d === "all" ? "All" : d === "veg" ? "Veg" : "Non-Veg"}</button>
+            <button key={d} type="button" aria-pressed={f.diet === d} onClick={() => setF({ ...f, diet: d })} className={cx("h-10 rounded-full border px-4 font-mono text-[11px] tracking-[0.1em] transition", f.diet === d ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary")}>{d === "all" ? "All" : d === "veg" ? "Veg" : "Non-Veg"}</button>
           ))}
         </div>
       </fieldset>
@@ -54,7 +54,7 @@ export function ShopClient({ products, categories, active }: { products: Product
         <fieldset>
           <legend className="mono-label mb-3 text-dim">Pack size</legend>
           <div className="flex flex-wrap gap-2">
-            {allSizes.map((s) => { const on = f.sizes.includes(s); return <button key={s} type="button" aria-pressed={on} onClick={() => setF({ ...f, sizes: on ? f.sizes.filter((x) => x !== s) : [...f.sizes, s] })} className={cx("h-10 rounded-full border px-3.5 font-mono text-[11px] transition", on ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-line-2 bg-surface text-dim hover:text-text")}>{s}</button>; })}
+            {allSizes.map((s) => { const on = f.sizes.includes(s); return <button key={s} type="button" aria-pressed={on} onClick={() => setF({ ...f, sizes: on ? f.sizes.filter((x) => x !== s) : [...f.sizes, s] })} className={cx("h-10 rounded-full border px-3.5 font-mono text-[11px] transition", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary")}>{s}</button>; })}
           </div>
         </fieldset>
       )}
@@ -69,11 +69,11 @@ export function ShopClient({ products, categories, active }: { products: Product
 
   return (
     <>
-      <div className="glass-strong sticky top-[92px] z-30 rounded-full p-1.5">
+      <div className="card sticky top-[92px] z-30 rounded-full p-1.5">
         <nav aria-label="Categories" className="flex gap-2 overflow-x-auto no-scrollbar">
-          <Link href="/shop" aria-current={!active ? "page" : undefined} className={cx("flex h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition", !active ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-transparent text-dim hover:text-text")}>All</Link>
+          <Link href="/shop" aria-current={!active ? "page" : undefined} className={cx("flex h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[11px] tracking-[0.1em] transition", !active ? "border-primary bg-primary text-white" : "border-transparent text-dim hover:text-text")}>All</Link>
           {categories.map((c) => (
-            <Link key={c.id} href={`/shop/${c.id}`} aria-current={active === c.id ? "page" : undefined} className={cx("flex h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition", active === c.id ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-transparent text-dim hover:text-text")}>{c.short}</Link>
+            <Link key={c.id} href={`/shop/${c.id}`} aria-current={active === c.id ? "page" : undefined} className={cx("flex h-10 shrink-0 items-center rounded-full border px-4 font-mono text-[11px] tracking-[0.1em] transition", active === c.id ? "border-primary bg-primary text-white" : "border-transparent text-dim hover:text-text")}>{c.short}</Link>
           ))}
         </nav>
       </div>
@@ -82,7 +82,7 @@ export function ShopClient({ products, categories, active }: { products: Product
         <aside className="hidden lg:block" aria-label="Filters"><div className="sticky top-[150px]">{panel}</div></aside>
         <div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="mono-label whitespace-nowrap text-dim" aria-live="polite">[ {String(list.length).padStart(2, "0")} product{list.length === 1 ? "" : "s"} ]</p>
+            <p className="whitespace-nowrap text-sm text-muted" aria-live="polite">{list.length} product{list.length === 1 ? "" : "s"}</p>
             <div className="flex w-full items-center gap-2 sm:w-auto">
               <button type="button" onClick={() => setDrawer(true)} className="glass mono-label inline-flex h-11 items-center gap-2 rounded-full px-4 lg:hidden"><FilterIcon size={18} /> Filters{activeCount > 0 && ` (${activeCount})`}</button>
               <label className="sr-only" htmlFor="sort">Sort by</label>
@@ -92,7 +92,7 @@ export function ShopClient({ products, categories, active }: { products: Product
             </div>
           </div>
           {list.length === 0 ? (
-            <div className="glass rounded-[24px] p-10 text-center">
+            <div className="glass rounded-2xl p-10 text-center">
               <p className="font-display text-xl">No products match these filters.</p>
               <button onClick={() => setF(init)} className="btn btn-blue mt-4 h-11 rounded-full px-5 font-semibold">Clear filters</button>
             </div>
@@ -105,9 +105,9 @@ export function ShopClient({ products, categories, active }: { products: Product
                   </motion.li>
                 ))}
                 <motion.li layout key="wa" className="col-span-2 md:col-span-1">
-                  <a href={waLink("Hi Famous Foods, I can't find a product on your website. I'm looking for…")} target="_blank" rel="noopener noreferrer" className="flex h-full min-h-[220px] flex-col items-center justify-center gap-3 rounded-[20px] border border-dashed border-blue/40 bg-surface p-6 text-center transition hover:border-blue hover:bg-surface-2">
-                    <span className="grid h-14 w-14 place-items-center rounded-full border border-veg/40 bg-veg/10 text-veg shadow-[0_0_24px_-6px_var(--veg)]"><WhatsAppIcon size={26} /></span>
-                    <span className="font-display text-xl uppercase text-text">Can&apos;t find it?</span>
+                  <a href={waLink("Hi Famous Foods, I can't find a product on your website. I'm looking for…")} target="_blank" rel="noopener noreferrer" className="flex h-full min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-blue/40 bg-surface p-6 text-center transition hover:border-blue hover:bg-surface-2">
+                    <span className="grid h-14 w-14 place-items-center rounded-full border border-veg/40 bg-veg/10 text-veg"><WhatsAppIcon size={26} /></span>
+                    <span className="font-display text-xl text-text">Can&apos;t find it?</span>
                     <span className="text-sm text-dim">Ask us on WhatsApp — we probably make it.</span>
                   </a>
                 </motion.li>
@@ -117,10 +117,10 @@ export function ShopClient({ products, categories, active }: { products: Product
         </div>
       </div>
 
-      <Dialog open={drawer} onClose={() => setDrawer(false)} label="Filters" side="bottom" className="glass-strong max-h-[85vh] w-full rounded-t-[28px] border-b-0">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="text-xl uppercase">Filters</h2><button aria-label="Close filters" onClick={() => setDrawer(false)} className="grid h-11 w-11 place-items-center"><CloseIcon /></button></div>
+      <Dialog open={drawer} onClose={() => setDrawer(false)} label="Filters" side="bottom" className="card max-h-[85vh] w-full rounded-t-2xl border-b-0">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="text-xl">Filters</h2><button aria-label="Close filters" onClick={() => setDrawer(false)} className="grid h-11 w-11 place-items-center"><CloseIcon /></button></div>
         <div className="p-5">{panel}</div>
-        <div className="sticky bottom-0 border-t border-line bg-elev/90 p-4 backdrop-blur"><button onClick={() => setDrawer(false)} className="btn btn-blue h-12 w-full rounded-full font-semibold">Show {list.length} products</button></div>
+        <div className="sticky bottom-0 border-t border-line bg-elev/90 p-4"><button onClick={() => setDrawer(false)} className="btn btn-blue h-12 w-full rounded-full font-semibold">Show {list.length} products</button></div>
       </Dialog>
     </>
   );

@@ -8,25 +8,20 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 
 | Slot id | Page / section | Type | Ratio | What to shoot |
 |---|---|---|---|---|
-| `HERO-VIDEO` | Home — hero | video | 4:5 | Spices in slow motion: chilli, turmeric and cardamom bursting outward on black, warm side-light |
-| `CAT-GGP` | Home — shop by category · header mega-menu | image | 3:4 | Ginger Garlic Paste: moody top-down shot on stone/brass |
-| `CAT-BIRISTA` | Home — shop by category · header mega-menu | image | 3:4 | Fresh Fried Onions (Birista): moody top-down shot on stone/brass |
-| `CAT-VEG-MASALA` | Home — shop by category · header mega-menu | image | 3:4 | Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
-| `CAT-NONVEG-MASALA` | Home — shop by category · header mega-menu | image | 3:4 | Non-Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
-| `CAT-PICKLES` | Home — shop by category · header mega-menu | image | 3:4 | Pickles: moody top-down shot on stone/brass |
-| `CAT-GHEE` | Home — shop by category · header mega-menu | image | 3:4 | Desi Cow Ghee: moody top-down shot on stone/brass |
-| `CAT-CHAI` | Home — shop by category · header mega-menu | image | 3:4 | Chai Patti: moody top-down shot on stone/brass |
-| `CAT-COMBOS` | Home — shop by category · header mega-menu | image | 3:4 | Combos & Gift Hampers: moody top-down shot on stone/brass |
-| `KIT-BIRYANI` | Home — Biryani Kit feature | image | 21:9 | Dum biryani pot opened with steam, birista, ghee and masala pack around it |
-| `STORY-01` | Home — from our kitchen (step 1) | video | 1:1 | Fresh garlic and ginger being ground into paste |
-| `STORY-02` | Home — from our kitchen (step 2) | video | 1:1 | Sliced onions frying into golden birista |
-| `STORY-03` | Home — from our kitchen (step 3) | video | 1:1 | Whole spices roasting, then ground into masala |
-| `INSTA-01` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
-| `INSTA-02` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
-| `INSTA-03` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
-| `INSTA-04` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
-| `INSTA-05` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
-| `INSTA-06` | Home — Instagram strip | image | 1:1 | Square Instagram post / reel cover |
+| `HERO-IMAGE` | Home — hero | image | 4:5 | Bestsellers styled together (ghee jar, ginger garlic paste, masala packs) on a beige surface, soft daylight |
+| `HOME-KITCHEN` | Home — why Famous Foods | image | 4:5 | Real kitchen / process photo: masala being roasted or packed in the shop |
+| `CAT-GGP` | Home — shop by category · shop menu | image | 3:4 | Ginger Garlic Paste: moody top-down shot on stone/brass |
+| `CAT-BIRISTA` | Home — shop by category · shop menu | image | 3:4 | Fresh Fried Onions (Birista): moody top-down shot on stone/brass |
+| `CAT-VEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
+| `CAT-NONVEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Non-Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
+| `CAT-PICKLES` | Home — shop by category · shop menu | image | 3:4 | Pickles: moody top-down shot on stone/brass |
+| `CAT-GHEE` | Home — shop by category · shop menu | image | 3:4 | Desi Cow Ghee: moody top-down shot on stone/brass |
+| `CAT-CHAI` | Home — shop by category · shop menu | image | 3:4 | Chai Patti: moody top-down shot on stone/brass |
+| `CAT-COMBOS` | Home — shop by category · shop menu | image | 3:4 | Combos & Gift Hampers: moody top-down shot on stone/brass |
+| `KIT-BIRYANI` | Home — combo spotlight | image | 21:9 | Dum biryani pot opened with steam, birista, ghee and masala pack around it |
+| `STORY-01` | About — from our kitchen to yours (step 1) | video | 1:1 | Fresh garlic and ginger being ground into paste |
+| `STORY-02` | About — from our kitchen to yours (step 2) | video | 1:1 | Sliced onions frying into golden birista |
+| `STORY-03` | About — from our kitchen to yours (step 3) | video | 1:1 | Whole spices roasting, then ground into masala |
 | `WHOLESALE-HERO` | Wholesale — hero | video | 16:9 | Commercial kitchen: bulk birista and paste being packed in large tubs |
 | `CLIENT-01` | Wholesale — where our products go | image | 3:4 | Sample Biryani House, Mira Road Mumbai — photo of the place (only with permission) |
 | `CLIENT-02` | Wholesale — where our products go | image | 1:1 | Sample Banquet & Lawns, Ghodbunder Road Thane — photo of the place (only with permission) |

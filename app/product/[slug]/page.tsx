@@ -13,7 +13,6 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { RecipeCard } from "@/components/home/RecipeCard";
 import { JsonLd, abs, breadcrumbLd } from "@/components/JsonLd";
 import { MediaSlot } from "@/components/ui/MediaSlot";
-import { SectionLabel } from "@/components/fx/Text";
 import { media } from "@/data/media";
 import { productSlot } from "@/lib/mediaSlots";
 
@@ -38,7 +37,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const cat = getCategory(p.category)!;
   const related = products.filter((x) => x.id !== p.id && (x.category === p.category || p.pairsWith.includes(x.id))).sort((a, b) => b.popularity - a.popularity).slice(0, 4);
   const recipe = recipesUsing(p.id)[0];
-  const prodReviews = reviews.filter((r) => r.productId === p.id);
+  const prodReviews = reviews.filter((r) => r.productId === p.id && !r.sample); // real reviews only
   const dist = [5, 4, 3, 2, 1].map((s) => { const w = s === 5 ? (p.rating - 4) * 0.9 + 0.05 : s === 4 ? 1 - ((p.rating - 4) * 0.9 + 0.05) - 0.06 : s === 3 ? 0.04 : 0.01; return { s, pct: Math.max(0, Math.round(w * 100)) }; });
   const crumbs = [{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: cat.short, path: `/shop/${cat.id}` }, { name: p.name, path: `/product/${p.slug}` }];
 
@@ -49,11 +48,11 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   };
 
   return (
-    <Container className="pb-24 pt-32 sm:pt-36">
+    <Container className="pb-20 pt-6 sm:pt-10">
       <ProductDetail product={p}>
-        <nav aria-label="Breadcrumb" className="mono-label text-[10.5px] text-dim">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-1.5">
-            {crumbs.map((c, i) => <li key={c.path} className="flex items-center gap-1.5">{i > 0 && <span aria-hidden>/</span>}{i < crumbs.length - 1 ? <Link href={c.path} className="hover:text-blue-glow hover:underline">{c.name}</Link> : <span aria-current="page" className="text-text">{c.name}</span>}</li>)}
+            {crumbs.map((c, i) => <li key={c.path} className="flex items-center gap-1.5">{i > 0 && <span aria-hidden>/</span>}{i < crumbs.length - 1 ? <Link href={c.path} className="hover:text-primary hover:underline">{c.name}</Link> : <span aria-current="page" className="text-text">{c.name}</span>}</li>)}
           </ol>
         </nav>
       </ProductDetail>
@@ -72,40 +71,40 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
 
       {recipe && (
         <section className="mt-16">
-          <SectionLabel n={1} label="Cook with it" /><h2 className="mb-8 type-h3 uppercase text-text">Cook with {p.name.replace(/\s*\(.*\)/, "")}</h2>
+          <h2 className="h-section mb-8">Cook with {p.name.replace(/\s*\(.*\)/, "")}</h2>
           <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
             <div className="max-w-md"><RecipeCard r={recipe} /></div>
-            <div className="hidden overflow-hidden rounded-[24px] border border-line md:block"><MediaSlot id={productSlot(p.slug, 2)} ratio="4:3" label="In use / plated" sizes="50vw" /></div>
+            <div className="hidden overflow-hidden rounded-2xl border border-line md:block"><MediaSlot id={productSlot(p.slug, 2)} ratio="4:3" alt={`${p.name} in use`} sizes="50vw" /></div>
           </div>
         </section>
       )}
 
       <section id="reviews" className="mt-16 scroll-mt-28">
-        <SectionLabel n={2} label="Reviews" /><h2 className="mb-8 type-h3 uppercase text-text">Reviews</h2>
+        <h2 className="h-section mb-8">Ratings &amp; reviews</h2>
         <div className="grid gap-8 md:grid-cols-[280px_1fr]">
-          <div className="rounded-[20px] glass p-6">
-            <p className="font-mono text-6xl text-text">{p.rating.toFixed(1)}</p>
+          <div className="card rounded-2xl p-6">
+            <p className="font-display text-5xl text-primary">{p.rating.toFixed(1)}</p>
             <Stars rating={p.rating} size={18} />
             <p className="mt-1 text-sm text-dim">{p.reviewCount} ratings</p>
             <ul className="mt-4 space-y-1.5">
-              {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-7 font-mono text-dim">{d.s}★</span><span className="h-[3px] flex-1 overflow-hidden rounded-full bg-line-2"><span className="block h-full rounded-full bg-saffron shadow-[0_0_8px_var(--saffron)]" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-dim">{d.pct}%</span></li>)}
+              {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-7 text-muted">{d.s}★</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-beige"><span className="block h-full rounded-full bg-primary" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-dim">{d.pct}%</span></li>)}
             </ul>
           </div>
           <div className="space-y-4">
             {prodReviews.length ? prodReviews.map((r, i) => (
-              <figure key={i} className="rounded-[20px] glass p-5">
+              <figure key={i} className="card rounded-2xl p-5">
                 <Stars rating={r.rating} />
-                <blockquote className="font-accent mt-3 text-2xl italic leading-tight">“{r.quote.replace(/^SAMPLE REVIEW — /, "")}”</blockquote>
-                <figcaption className="mt-3 text-sm text-dim"><b className="text-text">{r.name}</b>, {r.city} · {r.sample ? "Sample review (placeholder)" : "Verified buyer"}</figcaption>
+                <blockquote className="mt-3 font-display text-lg leading-snug">“{r.quote}”</blockquote>
+                <figcaption className="mt-3 text-sm text-muted"><b className="text-ink">{r.name}</b>, {r.city} · Verified buyer</figcaption>
               </figure>
-            )) : <p className="rounded-[20px] glass p-6 text-dim">Bought this? Send us a photo and your review on WhatsApp — we&apos;ll add it here.</p>}
+            )) : <p className="card rounded-2xl p-6 text-muted">Bought this? Send us a photo and your review on WhatsApp — we&apos;ll add it here.</p>}
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
         <section className="mt-16">
-          <SectionLabel n={3} label="More from the kitchen" /><h2 className="mb-8 type-h3 uppercase text-text">You may also like</h2>
+          <h2 className="h-section mb-8">You may also like</h2>
           <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
             {related.map((r) => <div key={r.id} className="w-[68vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"><ProductCard product={r} /></div>)}
           </div>

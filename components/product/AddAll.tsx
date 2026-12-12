@@ -13,7 +13,7 @@ export function AddAllButton({ items, label = "Add all to cart", className, vari
   return (
     <button ref={ref} type="button" onClick={() => { items.forEach((it, i) => add(it.id, it.size, 1, { from: i === 0 ? ref.current : null, openDrawer: false })); setDone(true); setTimeout(() => setUI({ cartOpen: true }), 600); }}
       data-cursor="add" className={cx("btn inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold", variant === "red" ? "btn-red" : variant === "blue" ? "btn-blue" : "bg-text text-bg", className)}>
-      {done ? <span className="font-mono text-sm uppercase tracking-[0.1em]">◆ Added</span> : label}
+      {done ? <span className="font-mono text-sm tracking-[0.1em]">◆ Added</span> : label}
     </button>
   );
 }

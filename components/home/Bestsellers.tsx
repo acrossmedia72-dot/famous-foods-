@@ -19,8 +19,8 @@ export function Bestsellers({ products }: { products: Product[] }) {
     <div>
       <div role="tablist" aria-label="Bestseller categories" className="glass mb-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full p-1 no-scrollbar">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={cx("relative h-11 shrink-0 rounded-full px-5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors", tab === t.id ? "text-text" : "text-dim hover:text-text")}>
-            {tab === t.id && <motion.span layoutId="tabpill" className="absolute inset-0 rounded-full border border-blue-glow/60 bg-blue/25 shadow-[0_0_24px_-4px_rgba(39,180,255,.8)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={cx("relative h-11 shrink-0 rounded-full px-5 font-mono text-[11px] tracking-[0.12em] transition-colors", tab === t.id ? "text-text" : "text-dim hover:text-text")}>
+            {tab === t.id && <motion.span layoutId="tabpill" className="absolute inset-0 rounded-full border border-blue-glow/60 bg-blue/25" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
             <span className="relative">{t.label}</span>
           </button>
         ))}

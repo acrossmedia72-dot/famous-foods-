@@ -4,14 +4,13 @@ import { clients } from "@/lib/catalog";
 import testimonials from "@/data/business-testimonials.json";
 import { siteConfig } from "@/site.config";
 import { waLink } from "@/lib/whatsapp";
-import { Container, DiamondMark, SectionHeading } from "@/components/ui/brand";
-import { Button, Reveal } from "@/components/ui/motion";
-import { CloudIcon, DownloadIcon, HotelIcon, StoreIcon, ChefIcon, UsersIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { Container, SectionHeading } from "@/components/ui/brand";
+import { Button } from "@/components/ui/motion";
 import { MediaSlot } from "@/components/ui/MediaSlot";
-import { SectionLabel, SplitReveal, Scramble } from "@/components/fx/Text";
-import { HowItWorks } from "@/components/wholesale/HowItWorks";
+import { CloudIcon, DownloadIcon, HotelIcon, StoreIcon, ChefIcon, UsersIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { WhereOurProductsGo } from "@/components/wholesale/WhereOurProductsGo";
 import { WholesaleForm } from "@/components/forms/WholesaleForm";
+import { HowItWorks } from "@/components/wholesale/HowItWorks";
 
 export const metadata: Metadata = {
   title: "Wholesale Birista, Ginger Garlic Paste & Masalas for Restaurants",
@@ -29,128 +28,116 @@ const bulk = [
   ["Chai Patti", "1kg · 5kg · 25kg", "10kg"],
 ];
 
+// "Trusted by" / partner places and business testimonials appear only once real entries exist.
+const realClients = clients.filter((c) => !c.placeholder);
+const realTestimonials = testimonials.filter((t) => !t.sample);
+const section = "py-12 sm:py-20";
+
 export default function WholesalePage() {
   return (
-    <div data-tone="wholesale">
-      <section data-tone="wholesale" className="relative isolate overflow-hidden pb-16 pt-32 sm:pt-40">
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_75%_40%,rgba(175,38,32,.45),transparent_70%),radial-gradient(ellipse_40%_40%_at_10%_80%,rgba(255,74,61,.18),transparent_70%)]" />
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <>
+      <section className="border-b border-line bg-beige py-10 sm:py-16">
+        <Container className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <Scramble className="mono-label text-red-glow" text="[ B2B / BULK SUPPLY ]" />
-            <SplitReveal as="h1" className="mt-5 text-[clamp(44px,6.6vw,104px)] uppercase leading-[0.92] text-text">Bulk supply for kitchens that can&apos;t compromise on taste.</SplitReveal>
-            <p className="mt-6 max-w-2xl text-lg text-dim">Trusted by {siteConfig.stats[1].value}+ restaurants, hotels and caterers across Mumbai and beyond.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="#enquiry" variant="red" size="lg" magnetic label="Get a Quote">Get a Quote</Button>
-              <Button href={waLink("Hi Famous Foods sales team, I'd like wholesale prices.")} external variant="ghost" size="lg"><WhatsAppIcon /> WhatsApp Sales</Button>
+            <p className="eyebrow">Wholesale &amp; bulk supply</p>
+            <h1 className="h-hero mt-2">Bulk supply for kitchens that can&apos;t compromise on taste.</h1>
+            <p className="mt-5 max-w-xl text-lg text-muted">For restaurants, hotels, caterers, cloud kitchens and retailers. Bulk packs, consistent batches and GST invoices.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="#enquiry" size="lg">Get a Quote</Button>
+              <Button href={waLink("Hi Famous Foods sales team, I'd like wholesale prices.")} external variant="outline" size="lg"><WhatsAppIcon size={20} /> WhatsApp Sales</Button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-[28px] border border-red-glow/20 shadow-[0_0_80px_-20px_rgba(255,74,61,.55)]">
-            <MediaSlot id="WHOLESALE-HERO" type="video" ratio="16:9" priority label="Commercial kitchen, bulk packing" sizes="(max-width:1024px) 100vw, 45vw" />
+          <div className="overflow-hidden rounded-[20px] border border-line">
+            <MediaSlot id="WHOLESALE-HERO" ratio="4:3" priority alt="Bulk tubs of birista, ginger garlic paste and masala ready for restaurant supply" sizes="(max-width:1024px) 100vw, 560px" />
           </div>
         </Container>
       </section>
 
-      <section className="relative py-16 sm:py-24">
+      <section className={section}>
         <Container>
-          <SectionHeading n={1} eyebrow="Who we supply" title="Built for professional kitchens." />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <SectionHeading eyebrow="Who we supply" title="Built for professional kitchens" />
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {[[ChefIcon, "Restaurants"], [HotelIcon, "Hotels & Banquets"], [UsersIcon, "Caterers & Event Kitchens"], [CloudIcon, "Cloud Kitchens"], [StoreIcon, "Retailers & Supermarkets"]].map(([I, t], i) => {
               const Icon = I as typeof ChefIcon;
-              return (
-                <Reveal key={i} delay={i * 0.05} className={i === 4 ? "col-span-2 sm:col-span-1" : ""}>
-                  <div className="spotlight spotlight-red glass flex h-full min-h-[170px] flex-col justify-between rounded-[22px] p-5">
-                    <span className="spot-fill" aria-hidden />
-                    <div className="flex items-start justify-between"><Icon className="text-red-glow" size={26} /><span className="font-mono text-xs text-dim">0{i + 1}</span></div>
-                    <p className="mt-6 font-display text-base font-semibold uppercase leading-tight">{t as string}</p>
-                  </div>
-                </Reveal>
-              );
+              return <li key={i} className={`card flex flex-col items-center gap-3 rounded-2xl p-5 text-center ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}><span className="grid h-12 w-12 place-items-center rounded-full bg-beige text-primary"><Icon size={24} /></span><span className="font-semibold">{t as string}</span></li>;
             })}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      <section className="relative py-16 sm:py-24">
+      <section className={`${section} bg-beige`}>
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-start">
-          <div>
-            <SectionHeading n={2} eyebrow="Why buy wholesale from us" title="Numbers your purchase manager will like." className="mb-4" />
-            <p className="mono-label text-[10px] text-dim">*Owner to confirm credit terms.</p>
-          </div>
+          <SectionHeading eyebrow="Why buy wholesale from us" title="What your purchase manager will like" className="mb-0" />
           <ul className="grid gap-3 sm:grid-cols-2">
-            {["Consistent taste batch after batch", "Bulk packs: 1kg, 5kg, 10kg, 25kg", "Custom masala blends on request", "Reliable scheduled delivery", "GST invoices on every order", "Credit terms for regular partners*"].map((t, i) => (
-              <li key={t} className="spotlight spotlight-red glass flex items-start gap-3 rounded-[18px] p-5 font-medium"><span className="font-mono text-sm text-red-glow">0{i + 1}</span>{t}</li>
+            {["Consistent taste batch after batch", "Bulk packs: 1kg, 5kg, 10kg, 25kg", "Custom masala blends on request", "Reliable scheduled delivery", "GST invoices on every order", "Credit terms for regular partners (on approval)"].map((t) => (
+              <li key={t} className="card flex items-start gap-3 rounded-2xl p-4 font-medium"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />{t}</li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section id="where" className="relative scroll-mt-24 py-16 sm:py-24">
-        <Container>
-          <SectionHeading n={3} hindi="हमारे साथी" eyebrow="Where our products go" title="On the menu at places you know." sub="Tap a city on the map to see who we supply there. (Placeholder cards shown until partners agree to be named.)" />
-          <WhereOurProductsGo clients={clients} />
-        </Container>
-      </section>
+      {realClients.length > 0 && (
+        <section id="where" className={`${section} scroll-mt-24`}>
+          <Container>
+            <SectionHeading eyebrow="Trusted by" title="Where our products go" />
+            <WhereOurProductsGo clients={realClients} />
+          </Container>
+        </section>
+      )}
 
-      <section className="relative py-16 sm:py-24">
+      <section className={section}>
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading n={4} eyebrow="Bulk range" title="Bulk sizes & minimum orders." sub="Wholesale prices depend on volume and frequency — we share them on request." className="mb-0" />
-            <a href={siteConfig.catalogueUrl} className="btn btn-ghost mb-2 inline-flex h-12 items-center gap-2 rounded-full px-5 font-medium" download><DownloadIcon size={18} /><span className="btn-txt">Download catalogue (PDF)</span></a>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Bulk range" title="Bulk sizes & minimum orders" sub="Wholesale prices depend on volume and frequency — we share them on request." className="mb-0" />
+            <a href={siteConfig.catalogueUrl} className="btn btn-outline h-12 px-5" download><DownloadIcon size={18} />Download catalogue (PDF)</a>
           </div>
-          <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-separate border-spacing-y-2 text-left">
+          <div className="card overflow-x-auto rounded-2xl">
+            <table className="w-full min-w-[620px] text-left">
               <caption className="sr-only">Bulk product range</caption>
-              <thead><tr className="mono-label text-dim"><th scope="col" className="px-5 pb-2 font-normal">Product</th><th scope="col" className="px-5 pb-2 font-normal">Bulk sizes</th><th scope="col" className="px-5 pb-2 font-normal">MOQ</th><th scope="col" className="px-5 pb-2"><span className="sr-only">Action</span></th></tr></thead>
-              <tbody>
-                {bulk.map(([p, sz, m], i) => (
-                  <tr key={p} className="group">
-                    <th scope="row" className="rounded-l-[18px] border-y border-l border-line bg-surface px-5 py-4 text-left font-medium transition group-hover:border-red-glow/40 group-hover:bg-surface-2"><span className="mr-3 font-mono text-xs text-red-glow">0{i + 1}</span>{p}</th>
-                    <td className="border-y border-line bg-surface px-5 py-4 font-mono text-sm text-dim transition group-hover:border-red-glow/40 group-hover:bg-surface-2">{sz}</td>
-                    <td className="border-y border-line bg-surface px-5 py-4 font-mono text-sm text-text transition group-hover:border-red-glow/40 group-hover:bg-surface-2">{m}</td>
-                    <td className="rounded-r-[18px] border-y border-r border-line bg-surface px-5 py-3 text-right transition group-hover:border-red-glow/40 group-hover:bg-surface-2"><a href="#enquiry" className="btn btn-red inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold">Request price</a></td>
-                  </tr>
+              <thead className="bg-beige text-sm"><tr><th scope="col" className="px-5 py-3.5 font-semibold">Product</th><th scope="col" className="px-5 py-3.5 font-semibold">Bulk sizes</th><th scope="col" className="px-5 py-3.5 font-semibold">MOQ</th><th scope="col" className="px-5 py-3.5"><span className="sr-only">Action</span></th></tr></thead>
+              <tbody className="divide-y divide-line">
+                {bulk.map(([p, sz, m]) => (
+                  <tr key={p}><th scope="row" className="px-5 py-4 font-semibold">{p}</th><td className="px-5 py-4 text-muted">{sz}</td><td className="px-5 py-4">{m}</td><td className="px-5 py-3 text-right"><a href="#enquiry" className="btn btn-outline h-10 px-4 text-sm">Request price</a></td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mono-label mt-3 text-[10px] text-dim">Bulk sizes and MOQs are suggestions — owner to confirm.</p>
         </Container>
       </section>
 
-      <section className="relative py-16 sm:py-24">
+      <section className={`${section} bg-beige`}>
         <Container>
-          <SectionHeading n={5} center eyebrow="How it works" title="From enquiry to regular supply in four steps." />
-          <HowItWorks steps={[["Send enquiry", "Fill the form below or WhatsApp us."], ["We call you within 24 hrs", "Understand your menu, volumes and schedule."], ["Free sample for your chef", "Taste it in your own kitchen first."], ["Regular supply begins", "Scheduled deliveries with GST invoices."]]} />
+          <SectionHeading center eyebrow="How it works" title="From enquiry to regular supply" />
+          <HowItWorks steps={[["Send an enquiry", "Fill the form below or WhatsApp us."], ["We call within 24 hours", "We understand your menu, volumes and schedule."], ["Free sample for your chef", "Taste it in your own kitchen first."], ["Regular supply begins", "Scheduled deliveries with GST invoices."]]} />
         </Container>
       </section>
 
-      <section className="relative overflow-hidden py-16 sm:py-24">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(175,38,32,.28),transparent_70%)]" />
-        <Container className="relative">
-          <SectionLabel n={6} label="From our partners" />
-          <SplitReveal className="h-section mb-12 uppercase text-text">What chefs and owners say.</SplitReveal>
-          <div className="grid gap-4 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <figure key={t.place} className="spotlight spotlight-red glass rounded-[24px] p-6 sm:p-7">
-                <blockquote className="font-accent text-2xl italic leading-tight">“{t.quote.replace(/^SAMPLE — /, "")}”</blockquote>
-                <figcaption className="mt-6 border-t border-line pt-4 text-sm"><b className="font-medium">{t.name}</b>, {t.role}<br /><span className="text-dim">{t.place}</span>{t.sample && <span className="mono-label mt-2 block text-[10px] text-saffron">Sample testimonial — replace before launch</span>}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {realTestimonials.length > 0 && (
+        <section className={section}>
+          <Container>
+            <SectionHeading eyebrow="From our partners" title="What chefs and owners say" />
+            <div className="grid gap-5 md:grid-cols-3">
+              {realTestimonials.map((t) => (
+                <figure key={t.place} className="card rounded-2xl p-6">
+                  <blockquote className="font-display text-lg leading-snug">“{t.quote}”</blockquote>
+                  <figcaption className="mt-4 text-sm"><b>{t.name}</b>, {t.role}<br /><span className="text-muted">{t.place}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
-      <section id="enquiry" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-24">
-        <div aria-hidden className="absolute -left-40 top-10 opacity-[0.05]"><DiamondMark size={500} mono="white" /></div>
-        <Container className="relative grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <section id="enquiry" className={`${section} scroll-mt-24`}>
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
-            <SectionHeading n={7} eyebrow="Wholesale enquiry" title="Get a quote in 24 hours." sub="Tell us what you need. We'll call you back with prices and send a free sample to your chef." />
-            <ul className="diamond-bullet space-y-2 text-dim"><li>Prices tailored to your monthly volume</li><li>GST invoice & scheduled delivery</li><li>Custom blends for signature dishes</li></ul>
+            <SectionHeading eyebrow="Wholesale enquiry" title="Get a quote in 24 hours" sub="Tell us what you need. We'll call you back with prices and send a free sample to your chef." />
+            <ul className="diamond-bullet space-y-2 text-muted"><li>Prices tailored to your monthly volume</li><li>GST invoice &amp; scheduled delivery</li><li>Custom blends for signature dishes</li></ul>
+            <p className="mt-6 text-sm text-muted">Prefer to talk? Call <a href={`tel:${siteConfig.phoneRaw}`} className="font-semibold text-second-text">{siteConfig.phone}</a> or email <a href={`mailto:${siteConfig.email}`} className="font-semibold text-second-text break-all">{siteConfig.email}</a>.</p>
           </div>
           <Suspense><WholesaleForm /></Suspense>
         </Container>
       </section>
-      <a href="#enquiry" className="btn btn-red fixed bottom-[156px] left-4 z-[54] inline-flex h-12 items-center rounded-full px-5 font-semibold shadow-[0_0_30px_-6px_rgba(255,74,61,.8)] lg:hidden">Get Quote</a>
-    </div>
+    </>
   );
 }

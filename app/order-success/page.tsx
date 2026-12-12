@@ -3,4 +3,4 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/brand";
 import { OrderSuccess } from "@/components/checkout/OrderResult";
 export const metadata: Metadata = { title: "Order confirmed", robots: { index: false } };
-export default function Page() { return <Container className="pb-20 pt-32 sm:pt-36"><Suspense><OrderSuccess /></Suspense></Container>; }
+export default function Page() { return <Container className="pb-20 pt-8 sm:pt-12"><Suspense><OrderSuccess /></Suspense></Container>; }

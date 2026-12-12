@@ -27,11 +27,12 @@ const empty: Form = { name: "", phone: "", email: "", pincode: "", city: "", sta
 export function Steps({ current }: { current: number }) {
   const steps = ["Cart", "Details", "Pay", "Done"];
   return (
-    <ol className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] sm:gap-3 sm:text-xs" aria-label="Checkout progress">
+    <ol className="flex items-center gap-2 text-sm sm:gap-3" aria-label="Checkout progress">
       {steps.map((s, i) => (
-        <li key={s} className="flex flex-1 items-center gap-2 sm:gap-3" aria-current={i === current ? "step" : undefined}>
-          <span className={i < current ? "text-veg" : i === current ? "text-blue-glow" : "text-dim/70"}>{i < current ? "✓" : String(i + 1).padStart(2, "0")} <span className="hidden min-[380px]:inline">{s}</span></span>
-          {i < steps.length - 1 && <span aria-hidden className={cx("h-px flex-1", i < current ? "bg-veg/70 shadow-[0_0_8px_var(--veg)]" : "bg-line-2")} />}
+        <li key={s} className="flex flex-1 items-center gap-2" aria-current={i === current ? "step" : undefined}>
+          <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold", i < current ? "bg-veg text-white" : i === current ? "bg-primary text-white" : "bg-beige text-muted")}>{i < current ? "✓" : i + 1}</span>
+          <span className={cx("hidden min-[380px]:inline", i === current ? "font-semibold text-ink" : "text-muted")}>{s}</span>
+          {i < steps.length - 1 && <span aria-hidden className={cx("h-0.5 flex-1 rounded", i < current ? "bg-veg" : "bg-line-2")} />}
         </li>
       ))}
     </ol>
@@ -135,9 +136,9 @@ export function CheckoutClient() {
     }
   }
 
-  if (!hydrated) return <div className="h-96 animate-pulse rounded-[20px] bg-surface" />;
+  if (!hydrated) return <div className="h-96 animate-pulse rounded-2xl bg-surface" />;
   if (!cart.length) return (
-    <div className="rounded-[20px] glass p-10 text-center">
+    <div className="rounded-2xl glass p-10 text-center">
       <p className="font-display text-2xl">Your cart is empty.</p>
       <Link href="/shop" className="btn btn-blue mt-5 inline-flex h-12 items-center rounded-full px-6 font-semibold">Continue shopping</Link>
     </div>
@@ -149,7 +150,7 @@ export function CheckoutClient() {
       <ul className="divide-y divide-line">
         {cart.map((c) => { const p = getProduct(c.id)!; const line = totals.lines.find((l) => l.id === c.id && l.size === c.size && (l.picks || []).join() === (c.picks || []).join()); return (
           <li key={c.key} className="flex items-center gap-3 py-3">
-            <span className="relative h-16 w-14 shrink-0 overflow-hidden rounded-[10px]"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="56px" /><span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-elev px-1 text-[0.65rem] font-semibold text-text">{c.qty}</span></span>
+            <span className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="56px" /><span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-elev px-1 text-[0.65rem] font-semibold text-text">{c.qty}</span></span>
             <span className="min-w-0 flex-1 text-sm"><span className="block font-medium">{p.name}</span><span className="mono-label text-[10px] text-dim">{c.size}</span></span>
             <span className="price text-sm">{line ? formatINR(line.total) : "—"}</span>
           </li>
@@ -176,26 +177,26 @@ export function CheckoutClient() {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           {/* Mobile collapsible summary */}
-          <div className="glass-strong rounded-[20px] lg:hidden">
+          <div className="card rounded-2xl lg:hidden">
             <button type="button" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((o) => !o)} className="flex h-14 w-full items-center justify-between px-5 font-semibold">
               <span className="flex items-center gap-2">Order summary <ChevronDown size={18} className={cx("transition", summaryOpen && "rotate-180")} /></span><span>{formatINR(totals.total)}</span>
             </button>
             {summaryOpen && <div className="border-t border-line p-5">{summary}</div>}
           </div>
 
-          <section className="glass-strong rounded-[24px] p-5 sm:p-8" aria-labelledby="h-contact">
-            <p className="mono-label text-blue-glow">[ 01 ]</p><h2 id="h-contact" className="mb-6 mt-1 text-2xl uppercase text-text">Contact</h2>
+          <section className="card rounded-2xl p-5 sm:p-8" aria-labelledby="h-contact">
+            <h2 id="h-contact" className="mb-6 mt-1 text-2xl text-text">Contact</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="name" label="Full name" required error={errors.name}><input id="name" autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} className={inputCls(errors.name)} /></Field>
-              <Field id="phone" label="Mobile number" required error={errors.phone} labelLeft={72}><div className="flex"><span className="grid h-[58px] place-items-center rounded-l-[14px] border border-r-0 border-line-2 bg-surface px-3.5 font-mono text-sm text-dim">+91</span><input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={f.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} className={cx(inputCls(errors.phone), "rounded-l-none")} /></div></Field>
+              <Field id="phone" label="Mobile number" required error={errors.phone} labelLeft={72}><div className="flex"><span className="grid h-[58px] place-items-center rounded-l-2xl border border-r-0 border-line-2 bg-surface px-3.5 font-mono text-sm text-dim">+91</span><input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={f.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} className={cx(inputCls(errors.phone), "rounded-l-none")} /></div></Field>
               <label className="flex min-h-11 items-center gap-3 text-sm font-semibold sm:col-span-2"><input type="checkbox" checked={f.sameWhatsapp} onChange={(e) => set("sameWhatsapp", e.target.checked)} className="h-5 w-5 accent-[var(--blue)]" /> Same number on WhatsApp</label>
               {!f.sameWhatsapp && <Field id="whatsapp" label="WhatsApp number" error={errors.whatsapp}><input id="whatsapp" type="tel" value={f.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} aria-invalid={!!errors.whatsapp} className={inputCls(errors.whatsapp)} /></Field>}
               <Field id="email" label="Email (optional, for receipt)" error={errors.email}><input id="email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} className={inputCls(errors.email)} /></Field>
             </div>
           </section>
 
-          <section className="glass-strong rounded-[24px] p-5 sm:p-8" aria-labelledby="h-addr">
-            <p className="mono-label text-blue-glow">[ 02 ]</p><h2 id="h-addr" className="mb-6 mt-1 text-2xl uppercase text-text">Delivery address</h2>
+          <section className="card rounded-2xl p-5 sm:p-8" aria-labelledby="h-addr">
+            <h2 id="h-addr" className="mb-6 mt-1 text-2xl text-text">Delivery address</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="pincode" label="Pincode" required error={errors.pincode} hint={pinState === "loading" ? "Looking up city…" : pinState === "ok" ? "City and state filled from pincode." : pinState === "fail" ? "Couldn't auto-fill — please type city and state." : "We'll fill city and state for you."}>
                 <input id="pincode" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={f.pincode} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); set("pincode", v); if (v.length === 6) lookupPin(v); }} aria-invalid={!!errors.pincode} aria-describedby={errors.pincode ? "pincode-err" : "pincode-hint"} className={inputCls(errors.pincode)} />
@@ -207,21 +208,21 @@ export function CheckoutClient() {
               <div className="sm:col-span-2"><Field id="landmark" label="Landmark (optional)"><input id="landmark" value={f.landmark} onChange={(e) => set("landmark", e.target.value)} className={inputCls()} /></Field></div>
               <div className="sm:col-span-2"><Field id="note" label="Delivery note (optional)"><input id="note" value={f.note} onChange={(e) => set("note", e.target.value)} placeholder="e.g. Please deliver after 6 pm" className={inputCls()} /></Field></div>
             </div>
-            <div className="mt-5 rounded-[16px] border border-line bg-surface p-4">
+            <div className="mt-5 rounded-2xl border border-line bg-surface p-4">
               <label className="flex min-h-11 items-center gap-3 font-semibold"><input type="checkbox" checked={!!f.giftWrap} onChange={(e) => set("giftWrap", e.target.checked)} className="h-5 w-5 accent-[var(--red)]" /> 🎁 Gift wrap this order (+{formatINR(siteConfig.giftWrapFee)})</label>
               {(f.giftWrap || hasGift) && <div className="mt-3"><Field id="giftMessage" label="Gift message (optional)"><textarea id="giftMessage" maxLength={200} rows={2} value={f.giftMessage} onChange={(e) => set("giftMessage", e.target.value)} className={cx(inputCls(), "ff-area")} placeholder="Happy Diwali! With love…" /></Field></div>}
             </div>
           </section>
 
-          <section className="glass-strong rounded-[24px] p-5 sm:p-8" aria-labelledby="h-pay">
-            <p className="mono-label text-blue-glow">[ 03 ]</p><h2 id="h-pay" className="mb-5 mt-1 text-2xl uppercase text-text">Payment</h2>
+          <section className="card rounded-2xl p-5 sm:p-8" aria-labelledby="h-pay">
+            <h2 id="h-pay" className="mb-5 mt-1 text-2xl text-text">Payment</h2>
             {siteConfig.codEnabled && (
               <div className="mb-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Payment method">
-                {[false, true].map((c) => <button key={String(c)} type="button" role="radio" aria-checked={cod === c} onClick={() => setCod(c)} className={cx("min-h-14 rounded-[20px] border px-4 text-left font-semibold", cod === c ? "border-blue-glow/70 bg-blue/15 shadow-[0_0_20px_-6px_rgba(39,180,255,.8)]" : "border-line-2 bg-surface")}>{c ? `Cash on Delivery (+${formatINR(siteConfig.codFee)})` : "Pay online — UPI, cards, net banking"}</button>)}
+                {[false, true].map((c) => <button key={String(c)} type="button" role="radio" aria-checked={cod === c} onClick={() => setCod(c)} className={cx("min-h-14 rounded-2xl border px-4 text-left font-semibold", cod === c ? "border-blue-glow/70 bg-blue/15" : "border-line-2 bg-surface")}>{c ? `Cash on Delivery (+${formatINR(siteConfig.codFee)})` : "Pay online — UPI, cards, net banking"}</button>)}
               </div>
             )}
             <p className="mono-label mb-4 text-[10px] text-dim">UPI · GPay · PhonePe · Paytm · Cards · Net banking · Wallets</p>
-            <button type="button" onClick={pay} disabled={busy} className="btn btn-red flex h-16 w-full items-center justify-center gap-2 rounded-full text-lg font-semibold shadow-[0_0_40px_-10px_rgba(255,74,61,.7)] disabled:opacity-60">
+            <button type="button" onClick={pay} disabled={busy} className="btn btn-red flex h-16 w-full items-center justify-center gap-2 rounded-full text-lg font-semibold disabled:opacity-60">
               {busy ? "Please wait…" : cod ? `Place COD order · ${formatINR(totals.total)}` : <><LockIcon size={20} /> Pay {formatINR(totals.total)} securely</>}
             </button>
             {err && <p role="alert" className="mt-3 text-center text-sm font-semibold text-red-glow">{err}</p>}
@@ -229,7 +230,7 @@ export function CheckoutClient() {
             <p className="mt-2 text-center text-xs text-dim">By placing this order you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/refund-policy" className="underline">Refund Policy</Link>.</p>
           </section>
         </div>
-        <aside className="hidden lg:block"><div className="glass-strong sticky top-28 rounded-[24px] p-7"><p className="mono-label text-dim">[ Summary ]</p><h2 className="mb-5 mt-1 text-2xl uppercase text-text">Order summary</h2>{summary}</div></aside>
+        <aside className="hidden lg:block"><div className="card sticky top-28 rounded-2xl p-7"><h2 className="mb-5 mt-1 text-2xl text-text">Order summary</h2>{summary}</div></aside>
       </div>
     </>
   );

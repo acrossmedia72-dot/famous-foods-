@@ -27,7 +27,7 @@ export function Field({ id, label, required, error, children, hint, labelLeft }:
     </div>
   );
 }
-export const inputCls = (err?: string) => cx("ff-input w-full rounded-[14px] border bg-surface px-4 text-text transition duration-300", err ? "border-red-glow/70 shadow-[0_0_0_3px_rgba(255,74,61,.15)]" : "border-line-2");
+export const inputCls = (err?: string) => cx("ff-input w-full rounded-2xl border bg-surface px-4 text-text transition duration-300", err ? "border-red-glow/70" : "border-line-2");
 
 export function WholesaleForm() {
   const sp = useSearchParams();
@@ -73,7 +73,7 @@ export function WholesaleForm() {
   const waText = `Hi Famous Foods, I just sent a wholesale enquiry.\nName: ${v.name}\nBusiness: ${v.business} (${v.type})\nCity: ${v.city}\nProducts: ${v.products.join(", ")}\nMonthly qty: ${v.quantity || "—"}${v.sample ? "\nI'd like a free sample." : ""}`;
 
   if (state === "done") return (
-    <div className="rounded-[20px] glass p-8 text-center sm:p-12" role="status">
+    <div className="rounded-2xl glass p-8 text-center sm:p-12" role="status">
       <DiamondTick />
       <h3 className="mt-6 text-3xl font-semibold text-text">Thank you!</h3>
       <p className="mt-2 text-lg text-dim">Our team will call you within 24 hours.</p>
@@ -82,7 +82,7 @@ export function WholesaleForm() {
   );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 rounded-[20px] glass p-5 sm:grid-cols-2 sm:p-8">
+    <form onSubmit={submit} noValidate className="grid gap-5 rounded-2xl glass p-5 sm:grid-cols-2 sm:p-8">
       <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <Field id="w-name" label="Full name" required error={errors.name}><input id="w-name" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "w-name-err" : undefined} className={inputCls(errors.name)} /></Field>
       <Field id="w-biz" label="Business name" required error={errors.business}><input id="w-biz" autoComplete="organization" value={v.business} onChange={(e) => set("business", e.target.value)} aria-invalid={!!errors.business} aria-describedby={errors.business ? "w-biz-err" : undefined} className={inputCls(errors.business)} /></Field>
@@ -96,7 +96,7 @@ export function WholesaleForm() {
         <legend className="mb-2 text-sm font-semibold">Products interested in<span className="text-red-glow" aria-hidden> *</span></legend>
         <div className="flex flex-wrap gap-2">
           {categories.filter((c) => c.id !== "combos").map((c) => { const on = v.products.includes(c.short); return (
-            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-10 rounded-full border px-4 text-sm font-semibold transition", on ? "border-blue-glow/70 bg-blue/25 text-text shadow-[0_0_18px_-4px_rgba(39,180,255,.8)]" : "border-line glass hover:border-blue")}>{c.short}</button>
+            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-10 rounded-full border px-4 text-sm font-semibold transition", on ? "border-primary bg-primary text-white" : "border-line glass hover:border-blue")}>{c.short}</button>
           ); })}
         </div>
         {errors.products && <p id="w-prod-err" role="alert" className="mt-1 text-sm font-semibold text-red-glow">{errors.products}</p>}

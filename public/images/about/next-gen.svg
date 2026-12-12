@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EBDD"/><stop offset="1" stop-color="#E6D8C0"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#p)"/><circle cx="400" cy="380" r="140" fill="#7E1A16" opacity=".18"/><path d="M160 1000 C 180 720 300 620 400 620 C 500 620 620 720 640 1000 Z" fill="#7E1A16" opacity=".18"/>
+<text x="400" y="900" font-family="Arial, sans-serif" font-size="22" letter-spacing="5" fill="#6B5E52" text-anchor="middle">NEXT GENERATION PHOTO</text></svg>

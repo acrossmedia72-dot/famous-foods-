@@ -7,14 +7,14 @@ const up = (s) => s.toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/(^-|-$)/g
 const catSlot = { "ginger-garlic-paste": "CAT-GGP", birista: "CAT-BIRISTA", "veg-masalas": "CAT-VEG-MASALA", "non-veg-masalas": "CAT-NONVEG-MASALA", pickles: "CAT-PICKLES", ghee: "CAT-GHEE", "chai-patti": "CAT-CHAI", combos: "CAT-COMBOS" };
 
 const slots = [
-  ["HERO-VIDEO", "Home — hero", "video", "4:5", "Spices in slow motion: chilli, turmeric and cardamom bursting outward on black, warm side-light"],
-  ...categories.map((c) => [catSlot[c.id], "Home — shop by category · header mega-menu", "image", "3:4", `${c.name}: moody top-down shot on stone/brass`]),
-  ["KIT-BIRYANI", "Home — Biryani Kit feature", "image", "21:9", "Dum biryani pot opened with steam, birista, ghee and masala pack around it"],
-  ["STORY-01", "Home — from our kitchen (step 1)", "video", "1:1", "Fresh garlic and ginger being ground into paste"],
-  ["STORY-02", "Home — from our kitchen (step 2)", "video", "1:1", "Sliced onions frying into golden birista"],
-  ["STORY-03", "Home — from our kitchen (step 3)", "video", "1:1", "Whole spices roasting, then ground into masala"],
-  ...Array.from({ length: 6 }, (_, i) => [`INSTA-0${i + 1}`, "Home — Instagram strip", "image", "1:1", "Square Instagram post / reel cover"]),
-  ["WHOLESALE-HERO", "Wholesale — hero", "video", "16:9", "Commercial kitchen: bulk birista and paste being packed in large tubs"],
+  ["HERO-IMAGE", "Home — hero", "image", "4:5", "Bestsellers styled together (ghee jar, ginger garlic paste, masala packs) on a beige surface, soft daylight"],
+  ["HOME-KITCHEN", "Home — why Famous Foods", "image", "4:5", "Real kitchen / process photo: masala being roasted or packed in the shop"],
+  ...categories.map((c) => [catSlot[c.id], "Home — shop by category · shop menu", "image", "3:4", `${c.name}: moody top-down shot on stone/brass`]),
+  ["KIT-BIRYANI", "Home — combo spotlight", "image", "21:9", "Dum biryani pot opened with steam, birista, ghee and masala pack around it"],
+  ["STORY-01", "About — from our kitchen to yours (step 1)", "video", "1:1", "Fresh garlic and ginger being ground into paste"],
+  ["STORY-02", "About — from our kitchen to yours (step 2)", "video", "1:1", "Sliced onions frying into golden birista"],
+  ["STORY-03", "About — from our kitchen to yours (step 3)", "video", "1:1", "Whole spices roasting, then ground into masala"],
+    ["WHOLESALE-HERO", "Wholesale — hero", "video", "16:9", "Commercial kitchen: bulk birista and paste being packed in large tubs"],
   ...clients.map((c, i) => [`CLIENT-${String(i + 1).padStart(2, "0")}`, "Wholesale — where our products go", "image", i % 3 === 0 ? "3:4" : i % 3 === 1 ? "1:1" : "4:5", `${c.name}, ${c.area} ${c.city} — photo of the place (only with permission)`]),
   ["ABOUT-SHOP", "About — hero", "image", "16:9", "The Famous Foods shop counter in Naya Nagar, Mira Road"],
   ["ABOUT-FOUNDER", "About — family", "image", "4:5", "Portrait of the founder at the shop"],

@@ -16,7 +16,7 @@ export function WishlistList({ onNavigate }: { onNavigate?: () => void }) {
   const add = useAddToCart();
   if (!list.length) return (
     <div className="flex flex-col items-center gap-4 p-10 text-center">
-      <span className="grid h-20 w-20 rotate-45 place-items-center rounded-[20px] bg-surface"><HeartIcon size={32} className="-rotate-45 text-red-glow" /></span>
+      <span className="grid h-20 w-20 rotate-45 place-items-center rounded-2xl bg-surface"><HeartIcon size={32} className="-rotate-45 text-red-glow" /></span>
       <p className="mt-2 font-display text-xl">Nothing saved yet.</p>
       <p className="text-dim">Tap the heart on any product to keep it here.</p>
       <Link href="/shop" onClick={onNavigate} className="btn btn-blue inline-flex h-12 items-center rounded-full px-6 font-semibold">Explore products</Link>
@@ -29,7 +29,7 @@ export function WishlistList({ onNavigate }: { onNavigate?: () => void }) {
         const v = p.variants.find((x) => x.inStock) || p.variants[0];
         return (
           <li key={id} className="flex items-center gap-3 py-4">
-            <Link href={`/product/${p.slug}`} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[10px] bg-surface"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="80px" /></Link>
+            <Link href={`/product/${p.slug}`} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="80px" /></Link>
             <div className="min-w-0 flex-1"><p className="font-semibold">{p.name}</p><p className="text-sm text-red-glow">from {formatINR(minPrice(p))}</p></div>
             {p.combo?.pick ? <Link href={`/product/${p.slug}`} onClick={onNavigate} className="btn btn-red inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold">Choose</Link>
               : <button onClick={() => add(p.id, v.size)} disabled={!v.inStock} className="btn btn-red h-10 rounded-full px-4 text-sm font-semibold disabled:opacity-50">Add</button>}

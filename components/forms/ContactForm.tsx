@@ -26,9 +26,9 @@ export function ContactForm() {
     const r = await sendForm(`Website contact – ${v.subject} – ${v.name}`, { Name: v.name, Phone: v.phone, Email: v.email, Subject: v.subject, Message: v.message }, { replyTo: v.email || undefined, fromName: v.name, botcheck: bot });
     setState(r.ok ? "done" : "error");
   }
-  if (state === "done") return <div role="status" className="rounded-[20px] glass p-10 text-center"><DiamondTick /><h2 className="mt-6 text-2xl font-semibold text-text">Message sent!</h2><p className="mt-2 text-dim">We usually reply within a few hours.</p></div>;
+  if (state === "done") return <div role="status" className="rounded-2xl glass p-10 text-center"><DiamondTick /><h2 className="mt-6 text-2xl font-semibold text-text">Message sent!</h2><p className="mt-2 text-dim">We usually reply within a few hours.</p></div>;
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 rounded-[20px] glass p-5 sm:grid-cols-2 sm:p-8">
+    <form onSubmit={submit} noValidate className="grid gap-5 rounded-2xl glass p-5 sm:grid-cols-2 sm:p-8">
       <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <Field id="c-name" label="Name" required error={e.name}><input id="c-name" autoComplete="name" value={v.name} onChange={(x) => set("name", x.target.value)} aria-invalid={!!e.name} aria-describedby={e.name ? "c-name-err" : undefined} className={inputCls(e.name)} /></Field>
       <Field id="c-phone" label="Phone" required error={e.phone}><input id="c-phone" type="tel" autoComplete="tel" value={v.phone} onChange={(x) => set("phone", x.target.value)} aria-invalid={!!e.phone} aria-describedby={e.phone ? "c-phone-err" : undefined} className={inputCls(e.phone)} /></Field>

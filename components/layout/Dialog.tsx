@@ -1,11 +1,29 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/format";
 
-/** Accessible modal/drawer: focus trap, Esc to close, scroll lock. */
+const anim = {
+  center: { wrap: "items-center justify-center p-3", from: "opacity-0 scale-[.97] translate-y-3", to: "opacity-100 scale-100 translate-y-0" },
+  right: { wrap: "justify-end", from: "translate-x-full", to: "translate-x-0" },
+  left: { wrap: "justify-start", from: "-translate-x-full", to: "translate-x-0" },
+  full: { wrap: "", from: "opacity-0 -translate-y-3", to: "opacity-100 translate-y-0" },
+  bottom: { wrap: "items-end", from: "translate-y-full", to: "translate-y-0" },
+};
+
+/** Accessible modal/drawer (CSS transitions, no animation library): focus trap, Esc to close, scroll lock. */
 export function Dialog({ open, onClose, label, children, side = "center", className }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode; side?: "center" | "right" | "left" | "full" | "bottom"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState(false);
+
+  // mount → next frame show (enter transition); hide → wait for transition → unmount
+  useEffect(() => {
+    if (open) { setMounted(true); const r = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true))); return () => cancelAnimationFrame(r); }
+    setShown(false);
+    const t = setTimeout(() => setMounted(false), 280);
+    return () => clearTimeout(t);
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
@@ -26,25 +44,15 @@ export function Dialog({ open, onClose, label, children, side = "center", classN
     return () => { clearTimeout(t); document.removeEventListener("keydown", onKey); html.style.overflow = ""; html.style.paddingRight = ""; prev?.focus?.(); };
   }, [open, onClose]);
 
-  const pos = {
-    center: { wrap: "items-center justify-center p-3", init: { opacity: 0, scale: 0.96, y: 12 }, anim: { opacity: 1, scale: 1, y: 0 } },
-    right: { wrap: "justify-end", init: { x: "100%" }, anim: { x: 0 } },
-    left: { wrap: "justify-start", init: { x: "-100%" }, anim: { x: 0 } },
-    full: { wrap: "", init: { opacity: 0, y: -16 }, anim: { opacity: 1, y: 0 } },
-    bottom: { wrap: "items-end", init: { y: "100%" }, anim: { y: 0 } },
-  }[side];
-
+  if (!mounted) return null;
+  const a = anim[side];
   return (
-    <AnimatePresence>
-      {open && (
-        <div className={cx("fixed inset-0 z-[80] flex", pos.wrap)}>
-          <motion.div className="absolute inset-0 bg-bg/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.div ref={ref} role="dialog" aria-modal="true" aria-label={label} data-lenis-prevent initial={pos.init} animate={pos.anim} exit={pos.init} transition={{ type: "tween", duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={cx("relative max-h-full overflow-y-auto", className)}>
-            {children}
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    <div className={cx("fixed inset-0 z-[80] flex", a.wrap)}>
+      <div className={cx("absolute inset-0 bg-ink/45 transition-opacity duration-300", shown ? "opacity-100" : "opacity-0")} onClick={onClose} aria-hidden />
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={label}
+        className={cx("relative max-h-full overflow-y-auto transition-[transform,opacity] duration-300 ease-out", shown ? a.to : a.from, className)}>
+        {children}
+      </div>
+    </div>
   );
 }

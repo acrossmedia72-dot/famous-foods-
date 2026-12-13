@@ -8,7 +8,7 @@ export function RecipeHub({ recipes }: { recipes: Recipe[] }) {
   const [diet, setDiet] = useState<"all" | "veg" | "nonveg">("all");
   const [time, setTime] = useState<"all" | "30" | "60" | "more">("all");
   const list = recipes.filter((r) => (diet === "all" || (diet === "veg" ? r.isVeg : !r.isVeg)) && (time === "all" || (time === "30" ? r.time <= 30 : time === "60" ? r.time <= 60 : r.time > 60)));
-  const chip = (on: boolean) => cx("h-10 rounded-full border px-4 text-sm font-semibold", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary");
+  const chip = (on: boolean) => cx("h-11 rounded-full border px-4 text-sm font-semibold", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary");
   return (
     <>
       <div className="mb-8 flex flex-wrap gap-6">

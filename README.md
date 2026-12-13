@@ -164,6 +164,38 @@ The free tier is enough to start.
 
 ---
 
+## 7. Dashboard setup (`/admin`)
+
+The site records its own analytics (page views, product views, cart, checkout, searches, WhatsApp clicks) and every order in a Postgres database, and shows them in a private owner dashboard at **/admin**. No names, phone numbers, emails or addresses are ever sent with analytics events; customer details are stored only on the order row, server-side.
+
+**One-time setup (≈10 minutes)**
+
+1. **Create the database.** In Vercel → your project → **Storage** → *Create* → **Neon (Postgres)**, or sign up at neon.tech and create a project. Copy the connection string (`postgres://…`).
+2. **Add environment variables** in Vercel → Project → Settings → Environment Variables (Production):
+   - `DATABASE_URL` = the connection string
+   - `ADMIN_PASSWORD` = a long password only you know
+   - `ADMIN_SECRET` = a random 32+ character string (`openssl rand -hex 32`)
+3. **Create the tables** once from your computer: `DATABASE_URL="postgres://…" npm run db:migrate` (safe to run again after updates).
+4. **Redeploy.** Open `https://your-site/admin`, sign in, and visits start appearing within a minute.
+
+**What you get:** Overview (revenue, orders, AOV, conversion, visitors, sessions, add-to-cart rate, abandoned checkouts, returning visitors — each compared with the previous period), revenue/orders/visitor charts, the funnel, top products/sources/cities, plus pages for Orders (search, filter, status, WhatsApp, CSV), Abandoned checkouts (one-tap WhatsApp recovery with a coupon), Products, Customers (repeat buyers first, CSV), Traffic, Search (incl. zero-result searches), Marketing (coupons, popup, WhatsApp clicks) and Leads (CSV), and a Live view refreshing every 15s.
+
+**Good to know**
+- *Include test orders* (top bar) adds demo-mode and Razorpay test-key orders; leave it off for real numbers.
+- Tag campaign links with UTM parameters (`?utm_source=instagram&utm_campaign=diwali`) to see them under Traffic → Sources/Campaigns.
+- City/state come from Vercel's location headers, so they show only on the deployed site.
+- Without `DATABASE_URL` in production the shop works exactly as before; tracking does nothing and `/admin` shows a "Connect your database" screen.
+- Security: login is rate-limited (5 tries / 15 min), the session cookie is HMAC-signed, httpOnly, secure, `sameSite=strict` and lasts 7 days; `/admin` is `noindex` and blocked in robots.txt, and admin visits are never tracked.
+
+**Local development with sample data**
+
+```bash
+npm run db:migrate      # creates the local embedded database in ./.data (no DATABASE_URL needed)
+npm run db:seed         # fills it with 90 days of demo visits/orders/leads (stop `npm run dev` first)
+```
+
+Put `ADMIN_PASSWORD` and `ADMIN_SECRET` in `.env.local`, run `npm run dev`, and open http://localhost:3000/admin. The seed script **refuses to run** when `DATABASE_URL` is set or in production — never point it at the live database. `npm run db:seed -- --reset` wipes the local tables first.
+
 ## 6. Design system — warm Indian masala brand
 
 - **Colours** (all in `app/globals.css`): cream page `#FBF7F0`, beige sections `#F3EBDD`, white cards with a `#E8DFD0` border and a very soft shadow, text `#2B2420` / muted `#6B5E52`.
@@ -174,7 +206,7 @@ The free tier is enough to start.
 - **Fonts**: Fraunces (headings, 500–600), DM Sans (body/UI, 16px+), Tiro Devanagari Hindi (one decorative word per section at most). All are self-hosted via `next/font`.
 - **Components**: pill buttons (`btn btn-primary`, `btn btn-outline`, `btn btn-ghost`), cards (`card card-hover`: lifts slightly, image zooms 3%), 12–16px corners, 1200px max width, section spacing 80px desktop / 48px mobile.
 - **No** dark theme, gradients, glass, glows, numbered labels, marquees, counters or scroll animations.
-- **Photos**: until a real photo is set for a slot in `data/media.ts`, the slot shows a warm placeholder illustration (made by `scripts/generate-fallback-art.mjs` into `public/images/`). Real photos are served as WebP/AVIF and lazy-loaded by `next/image`.
+- **Photos**: a slot with no file in `data/media.ts` shows a clean empty placeholder (beige box, image icon, slot label) at the final aspect ratio. Real photos are served as WebP/AVIF and lazy-loaded by `next/image`.
 - **Real-only content**: reviews and business testimonials marked `"sample": true`, and clients marked `"placeholder": true`, are hidden automatically. Their sections appear once you add real entries.
 
 ---
@@ -194,6 +226,5 @@ scripts/             seed, media-slot list generator, order sanity test
 ```
 
 Useful scripts:
-- `node scripts/generate-fallback-art.mjs` regenerates the placeholder illustrations in `public/images/` (shown only for slots without a real photo).
 - `node scripts/generate-media-slots.mjs` regenerates `MEDIA-SLOTS.md` and adds any new slot ids to `data/media.ts` (it keeps the paths you already filled). Run it after adding products, recipes or clients.
 - `npx tsx scripts/test-order.ts` prints a sample owner WhatsApp message.

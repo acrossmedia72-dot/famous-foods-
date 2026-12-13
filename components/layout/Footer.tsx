@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categories } from "@/lib/catalog";
 import { siteConfig } from "@/site.config";
 import { waLink } from "@/lib/whatsapp";
+import { fssaiNumber, socialLinks } from "@/lib/trust";
 import { Logo } from "@/components/ui/brand";
 import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon, YoutubeIcon } from "@/components/ui/icons";
 import { NewsletterForm } from "@/components/forms/Newsletter";
@@ -21,9 +22,10 @@ export function Footer() {
             <p className="mt-4 font-display text-lg text-primary">Making life easier in your kitchen.</p>
             <p className="mt-2 max-w-xs text-[15px] text-muted">A family spice shop in Mira Road, Mumbai — supplying restaurants since {siteConfig.since}, now delivering the same swaad to your home.</p>
             <div className="mt-5 flex gap-2">
-              <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" aria-label="Famous Foods on Instagram" className={social}><InstagramIcon size={19} /></a>
-              <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" aria-label="Famous Foods on Facebook" className={social}><FacebookIcon size={19} /></a>
-              <a href={siteConfig.youtube} target="_blank" rel="noopener noreferrer" aria-label="Famous Foods on YouTube" className={social}><YoutubeIcon size={19} /></a>
+              {socialLinks().map((l) => {
+                const Icon = l.name === "Instagram" ? InstagramIcon : l.name === "Facebook" ? FacebookIcon : YoutubeIcon;
+                return <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Famous Foods on ${l.name}`} className={social}><Icon size={19} /></a>;
+              })}
             </div>
           </div>
           <nav aria-label="Shop">
@@ -51,7 +53,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col gap-5 border-t border-line-2 py-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1 text-sm text-muted">
             <p className="flex items-start gap-1.5"><PinIcon size={16} className="mt-0.5 shrink-0 text-second-text" />{siteConfig.address.full}</p>
-            <p>FSSAI Lic. No. {siteConfig.fssai} · GSTIN {siteConfig.gstin}</p>
+            <p>{fssaiNumber() && <>FSSAI Lic. No. {fssaiNumber()} · </>}GSTIN {siteConfig.gstin}</p>
             <p>© {new Date().getFullYear()} Famous Foods. All rights reserved.</p>
           </div>
           <ul className="flex flex-wrap gap-1.5" aria-label="Accepted payment methods">

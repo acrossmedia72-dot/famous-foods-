@@ -3,7 +3,8 @@ import { MediaSlot } from "@/components/ui/MediaSlot";
 import { productSlot } from "@/lib/mediaSlots";
 import Fuse from "fuse.js";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { getCategory, products, recipes } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import { minPrice } from "@/lib/pricing";
@@ -19,7 +20,16 @@ export function SearchOverlay() {
   const setUI = useUI((s) => s.set);
   const [q, setQ] = useState("");
   const fuse = useMemo(() => new Fuse(products.map((p) => ({ ...p, cat: getCategory(p.category)?.name })), { keys: [{ name: "name", weight: 3 }, { name: "tagline", weight: 1 }, { name: "cat", weight: 1.5 }, { name: "description", weight: 0.5 }], threshold: 0.4, ignoreLocation: true }), []);
-  const results = q.trim() ? fuse.search(q.trim()).slice(0, 8).map((r) => r.item) : [];
+  const all = q.trim() ? fuse.search(q.trim()) : [];
+  const results = all.slice(0, 8).map((r) => r.item);
+  const last = useRef("");
+  useEffect(() => {
+    const term = q.trim().toLowerCase();
+    if (term.length < 2 || term === last.current) return;
+    const n = all.length;
+    const t = setTimeout(() => { last.current = term; track("search", { search_term: term.slice(0, 60), result_count: n, location: "overlay" }); }, 800);
+    return () => clearTimeout(t);
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
   const recipeHits = q.trim() ? recipes.filter((r) => r.title.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 3) : [];
   const close = () => { setUI({ searchOpen: false }); setQ(""); };
   return (

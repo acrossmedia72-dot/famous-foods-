@@ -1,5 +1,6 @@
 [
   { "code": "WELCOME10", "type": "percent", "value": 10, "minOrder": 0, "maxDiscount": 300, "expiry": "2027-12-31", "description": "10% off your first order" },
+  { "code": "NEXT10", "type": "percent", "value": 10, "minOrder": 0, "maxDiscount": 300, "expiry": "2027-12-31", "description": "10% off your next order (shown after checkout)" },
   { "code": "FLAT50", "type": "flat", "value": 50, "minOrder": 499, "expiry": "2027-06-30", "description": "₹50 off orders above ₹499" },
   { "code": "FESTIVE12", "type": "percent", "value": 12, "minOrder": 999, "maxDiscount": 500, "expiry": "2027-12-31", "festiveOnly": true, "description": "12% off festive orders above ₹999" }
 ]

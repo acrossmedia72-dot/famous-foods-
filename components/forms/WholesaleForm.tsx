@@ -65,7 +65,7 @@ export function WholesaleForm() {
       "Full name": v.name, "Business name": v.business, "Business type": v.type, City: v.city, "Phone / WhatsApp": v.phone, Email: v.email,
       "Products interested in": v.products, "Estimated monthly quantity": v.quantity, Message: v.message, "Free sample requested": v.sample ? "Yes" : "No",
       ...(token ? { "g-recaptcha-response": token } : {}),
-    }, { replyTo: v.email || undefined, fromName: `${v.name} (${v.business})`, botcheck: bot });
+    }, { replyTo: v.email || undefined, fromName: `${v.name} (${v.business})`, botcheck: bot, lead: { type: "wholesale", name: v.name, phone: v.phone, email: v.email, business: v.business, city: v.city, data: { business_type: v.type, products: v.products, quantity: v.quantity, message: v.message, sample: v.sample } } });
     setState(r.ok ? "done" : "error");
     if (r.ok) track("generate_lead", { lead_type: "wholesale", business_type: v.type });
   }
@@ -96,7 +96,7 @@ export function WholesaleForm() {
         <legend className="mb-2 text-sm font-semibold">Products interested in<span className="text-red-glow" aria-hidden> *</span></legend>
         <div className="flex flex-wrap gap-2">
           {categories.filter((c) => c.id !== "combos").map((c) => { const on = v.products.includes(c.short); return (
-            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-10 rounded-full border px-4 text-sm font-semibold transition", on ? "border-primary bg-primary text-white" : "border-line glass hover:border-blue")}>{c.short}</button>
+            <button type="button" key={c.id} aria-pressed={on} onClick={() => set("products", on ? v.products.filter((x) => x !== c.short) : [...v.products, c.short])} className={cx("h-11 rounded-full border px-4 text-sm font-semibold transition", on ? "border-primary bg-primary text-white" : "border-line glass hover:border-blue")}>{c.short}</button>
           ); })}
         </div>
         {errors.products && <p id="w-prod-err" role="alert" className="mt-1 text-sm font-semibold text-red-glow">{errors.products}</p>}

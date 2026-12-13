@@ -60,6 +60,11 @@ export const siteConfig = {
     { value: 12, suffix: "", label: "cities served", placeholder: true },
   ],
   aggregateRating: { value: 4.8, count: 1200, placeholder: true },
+  reviews: {
+    /** false = hide every star/review count that comes from sample data (products.json ratings, the hero badge,
+     *  rating bars, AggregateRating JSON-LD). Products with REAL reviews in data/reviews.json still show stars. */
+    showRatings: false,
+  },
 
   // Feature flags
   festiveMode: process.env.NEXT_PUBLIC_FESTIVE_MODE === "true",

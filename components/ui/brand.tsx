@@ -121,3 +121,20 @@ export function TrustBadges({ className, compact }: { className?: string; compac
 
 /** % saving between MRP and price. */
 export function savePct(price: number, mrp: number) { return mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0; }
+
+/** Combo price: price, real MRP crossed out, % off (vs MRP) and the saving vs buying the items separately. */
+export function ComboPrice({ price, mrp, separately, from, className }: { price: number; mrp: number; separately: number; from?: boolean; className?: string }) {
+  const fmt = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const off = savePct(price, mrp);
+  return (
+    <div className={cx("space-y-1", className)}>
+      <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        {from && <span className="text-sm text-muted">from</span>}
+        <span className="price text-3xl leading-none">{fmt(price)}</span>
+        {mrp > price && <span className="text-muted line-through">MRP {fmt(mrp)}</span>}
+        {off > 0 && <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-white">{off}% off</span>}
+      </p>
+      {separately > price && <p className="text-sm font-semibold text-veg">Save {fmt(separately - price)} vs buying separately</p>}
+    </div>
+  );
+}

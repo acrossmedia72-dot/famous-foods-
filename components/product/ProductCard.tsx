@@ -3,15 +3,18 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { Product } from "@/lib/types";
 import { cx, formatINR } from "@/lib/format";
-import { unitPrice } from "@/lib/pricing";
+import { minPrice, unitPrice } from "@/lib/pricing";
+import { badgesFor } from "@/lib/badges";
 import { useHydrated, useShop } from "@/lib/store";
 import { useAddToCart } from "@/lib/useAddToCart";
 import { track } from "@/lib/analytics";
+import { saveLead } from "@/lib/forms";
 import { waLink } from "@/lib/whatsapp";
 import { Stars, VegDot, savePct } from "@/components/ui/brand";
 import { HeartIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { productSlot } from "@/lib/mediaSlots";
+import { ratingFor } from "@/lib/trust";
 
 export function WishButton({ id, className }: { id: string; className?: string }) {
   const hydrated = useHydrated();
@@ -37,16 +40,16 @@ export function QtyStepper({ qty, onChange, small, label, block }: { qty: number
   );
 }
 
-export function SizePills({ product, size, setSize }: { product: Product; size: string; setSize: (s: string) => void }) {
-  if (product.variants.length < 2) return <p className="text-sm text-muted">{product.variants[0].size}</p>;
+export function SizePills({ product, size, setSize }: { product: Product; size: string | null; setSize: (s: string) => void }) {
+  if (product.variants.length < 2) return null;
   return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Pack size">
+    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Pack size for ${product.name}`}>
       {product.variants.map((v) => {
         const on = v.size === size;
         return (
           <button key={v.size} type="button" role="radio" aria-checked={on} onClick={() => setSize(v.size)}
-            className={cx("min-h-9 min-w-12 rounded-full border px-3 text-[13px] font-medium transition", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary", !v.inStock && "line-through opacity-50")}>
-            {v.size}
+            className={cx("min-h-11 min-w-12 rounded-full border px-3 text-[13px] font-medium transition", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary", !v.inStock && "line-through opacity-50")}>
+            {v.size}{!v.inStock && <span className="sr-only"> (out of stock)</span>}
           </button>
         );
       })}
@@ -54,9 +57,13 @@ export function SizePills({ product, size, setSize }: { product: Product; size: 
   );
 }
 
-export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
+/** The one product card used everywhere (home, masala grid, shop, related, recently viewed). */
+export function ProductCard({ product, priority, list }: { product: Product; priority?: boolean; list?: string }) {
+  const multi = product.variants.length > 1;
   const firstInStock = product.variants.find((v) => v.inStock) || product.variants[0];
-  const [size, setSize] = useState(firstInStock.size);
+  // With several sizes, nothing is chosen until the shopper taps one (price shows "from ₹X").
+  const [chosen, setChosen] = useState<string | null>(multi ? null : firstInStock.size);
+  const size = chosen ?? firstInStock.size;
   const variant = product.variants.find((v) => v.size === size)!;
   const price = unitPrice(product, size);
   const hydrated = useHydrated();
@@ -66,14 +73,18 @@ export function ProductCard({ product, priority }: { product: Product; priority?
   const imgRef = useRef<HTMLDivElement>(null);
   const needsPicks = !!product.combo?.pick;
   const href = `/product/${product.slug}`;
-  const save = price ? savePct(price.price, price.mrp) : 0;
-  const badge = product.badges.find((b) => !b.startsWith("Save"));
+  const showFrom = needsPicks || (multi && !chosen);
+  const fromPrice = minPrice(product);
+  const save = price && !showFrom ? savePct(price.price, price.mrp) : 0;
+  const badge = badgesFor(product).find((b) => !b.startsWith("Save"));
+  const rating = ratingFor(product);
+  const select = () => track("select_item", { item_list_name: list, items: [{ item_id: product.id, item_name: product.name }] });
 
   return (
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
       <div ref={imgRef} className="relative overflow-hidden">
-        <Link href={href} aria-label={product.name} className="block">
-          <MediaSlot id={productSlot(product.slug)} ratio="1:1" priority={priority} alt={`${product.name} pack`} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" />
+        <Link href={href} aria-label={product.name} className="block" onClick={select}>
+          <MediaSlot id={productSlot(product.slug)} ratio="1:1" priority={priority} label={`${product.name} – pack shot`} alt={`${product.name} pack`} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" />
         </Link>
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
           {save > 0 && <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold leading-none text-white">{save}% off</span>}
@@ -84,24 +95,27 @@ export function ProductCard({ product, priority }: { product: Product; priority?
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex items-start gap-1.5">
           {product.category !== "combos" && <VegDot veg={product.isVeg} size={13} className="mt-[3px]" />}
-          <h3 className="font-sans text-[15px] font-semibold leading-snug tracking-normal text-ink sm:text-base"><Link href={href} className="hover:text-primary">{product.name}</Link></h3>
+          <h3 className="font-sans text-[15px] font-semibold leading-snug tracking-normal text-ink sm:text-base"><Link href={href} onClick={select} className="hover:text-primary">{product.name}</Link></h3>
         </div>
-        <Stars rating={product.rating} count={product.reviewCount} size={12} className="text-[13px]" />
-        {!needsPicks && <SizePills product={product} size={size} setSize={setSize} />}
-        {variant.lowStock && variant.inStock && <p className="text-xs font-medium text-primary">Only a few left in {variant.size}</p>}
-        <p className="mt-auto pt-1 leading-tight">
-          {needsPicks && <span className="text-xs text-muted">from </span>}
-          <span className="price text-lg">{price ? formatINR(price.price) : "—"}</span>
-          {save > 0 && <span className="ml-1.5 text-sm text-muted line-through">MRP {formatINR(price!.mrp)}</span>}
+        {rating && <Stars rating={rating.rating} count={rating.count} size={12} className="text-[13px]" />}
+        {!needsPicks && <SizePills product={product} size={chosen} setSize={setChosen} />}
+        {variant.lowStock && variant.inStock && !showFrom && <p className="text-xs font-medium text-primary">Only a few left in {variant.size}</p>}
+        <p className="mt-auto pt-1 leading-tight" aria-live="polite">
+          {showFrom ? (
+            <><span className="text-sm text-muted">from </span><span className="price text-lg">{formatINR(fromPrice)}</span>{needsPicks && <span className="text-sm text-muted"> · {product.variants[0].size}</span>}</>
+          ) : (
+            <><span className="price text-lg">{price ? formatINR(price.price) : "—"}</span><span className="text-sm text-muted"> · {size}</span>
+              {save > 0 && <span className="ml-1.5 text-sm text-muted line-through">MRP {formatINR(price!.mrp)}</span>}</>
+          )}
         </p>
         {!variant.inStock ? (
-          <a href={waLink(`Hi Famous Foods, please notify me when ${product.name} (${variant.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-11 w-full text-sm">Notify me on WhatsApp</a>
+          <a href={waLink(`Hi Famous Foods, please notify me when ${product.name} (${variant.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" onClick={() => { track("notify_back_in_stock", { product_id: product.id, items: [{ item_id: product.id, item_variant: variant.size }] }); track("whatsapp_click", { location: "card_notify" }); saveLead({ type: "back_in_stock", data: { product_id: product.id, product: product.name, size: variant.size } }); }} className="btn btn-ghost h-11 w-full text-sm">Notify me on WhatsApp</a>
         ) : needsPicks ? (
-          <Link href={href} className="btn btn-primary h-11 w-full text-sm">Choose masalas</Link>
+          <Link href={href} onClick={select} className="btn btn-primary h-11 w-full text-sm">Choose masalas</Link>
         ) : hydrated && line ? (
           <QtyStepper small block qty={line.qty} onChange={(n) => setQty(line.key, n)} label={product.name} />
         ) : (
-          <button type="button" onClick={() => addToCart(product.id, size, 1, { from: imgRef.current })} className="btn btn-primary h-11 w-full text-sm" aria-label={`Add ${product.name} ${size} to cart`}>
+          <button type="button" onClick={() => { setChosen(size); addToCart(product.id, size, 1, { from: imgRef.current }); }} className="btn btn-primary h-11 w-full text-sm" aria-label={`Add ${product.name} ${size} to cart`}>
             Add to Cart
           </button>
         )}

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import reviews from "@/data/reviews.json";
+import { realReviews } from "@/lib/trust";
 import { Stars } from "@/components/ui/brand";
 
 /** Real reviews only: entries marked "sample": true in data/reviews.json are never shown. */
-export const realReviews = reviews.filter((r) => !r.sample);
+export { realReviews };
+
 
 export function Reviews() {
   const list = realReviews.slice(0, 3);

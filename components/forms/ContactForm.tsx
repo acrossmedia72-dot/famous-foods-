@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { cx } from "@/lib/format";
+import { track } from "@/lib/analytics";
 import { isEmail, isIndianMobile, sendForm } from "@/lib/forms";
 import { DiamondTick } from "@/components/ui/brand";
 import { Field, inputCls } from "./WholesaleForm";
@@ -23,8 +24,9 @@ export function ContactForm() {
     if (Object.keys(err).length) return;
     setState("sending");
     const bot = (new FormData(ev.currentTarget).get("botcheck") as string) || "";
-    const r = await sendForm(`Website contact – ${v.subject} – ${v.name}`, { Name: v.name, Phone: v.phone, Email: v.email, Subject: v.subject, Message: v.message }, { replyTo: v.email || undefined, fromName: v.name, botcheck: bot });
+    const r = await sendForm(`Website contact – ${v.subject} – ${v.name}`, { Name: v.name, Phone: v.phone, Email: v.email, Subject: v.subject, Message: v.message }, { replyTo: v.email || undefined, fromName: v.name, botcheck: bot, lead: { type: "contact", name: v.name, phone: v.phone, email: v.email, data: { subject: v.subject, message: v.message } } });
     setState(r.ok ? "done" : "error");
+    if (r.ok) track("generate_lead", { lead_type: "contact" });
   }
   if (state === "done") return <div role="status" className="rounded-2xl glass p-10 text-center"><DiamondTick /><h2 className="mt-6 text-2xl font-semibold text-text">Message sent!</h2><p className="mt-2 text-dim">We usually reply within a few hours.</p></div>;
   return (

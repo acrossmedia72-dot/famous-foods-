@@ -12,12 +12,15 @@ import { deliveryEstimate } from "@/lib/delivery";
 import { useHydrated, useShop } from "@/lib/store";
 import { useAddToCart } from "@/lib/useAddToCart";
 import { track } from "@/lib/analytics";
+import { saveLead } from "@/lib/forms";
 import { waLink } from "@/lib/whatsapp";
 import { siteConfig } from "@/site.config";
-import { Badge, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
+import { Badge, ComboPrice, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
 import { media } from "@/data/media";
+import { ratingFor } from "@/lib/trust";
+import { badgesFor } from "@/lib/badges";
 import { ClockIcon, LeafIcon, PinIcon, ShareIcon, TruckIcon, UsersIcon, BoxIcon } from "@/components/ui/icons";
-import { QtyStepper, SizePills, WishButton } from "./ProductCard";
+import { ProductCard, QtyStepper, SizePills, WishButton } from "./ProductCard";
 import { ComboPicker } from "./ComboPicker";
 
 function Gallery({ slug, name }: { slug: string; name: string }) {
@@ -32,7 +35,7 @@ function Gallery({ slug, name }: { slug: string; name: string }) {
         <div ref={strip} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex snap-x snap-mandatory overflow-x-auto no-scrollbar">
           {slots.map((n) => (
             <div key={n} className="w-full shrink-0 snap-center">
-              <MediaSlot id={productSlot(slug, n)} type={n === 4 ? "video" : "image"} ratio="1:1" priority={n === 1} alt={n === 1 ? `${name} pack` : `${name} — ${labels[n - 1].toLowerCase()} photo`} sizes="(max-width:1024px) 100vw, 560px" />
+              <MediaSlot id={productSlot(slug, n)} type={n === 4 ? "video" : "image"} ratio="1:1" priority={n === 1} label={`${name} – ${n === 1 ? "pack shot" : labels[n - 1].toLowerCase()}`} alt={n === 1 ? `${name} pack` : `${name} — ${labels[n - 1].toLowerCase()} photo`} sizes="(max-width:1024px) 100vw, 560px" />
             </div>
           ))}
         </div>
@@ -57,7 +60,7 @@ function DeliveryChecker() {
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
       <p className="flex items-center gap-2 text-sm font-semibold"><TruckIcon size={18} className="text-second-text" /> Check delivery date</p>
-      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const r = deliveryEstimate(pin); setRes(r || "bad"); }}>
+      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const r = deliveryEstimate(pin); setRes(r || "bad"); if (r) track("pincode_check", { pincode: pin, zone: r.zone, location: "product" }); }}>
         <label htmlFor="pin" className="sr-only">Pincode</label>
         <span className="relative flex-1"><PinIcon size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" /><input id="pin" inputMode="numeric" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} placeholder="Enter pincode" className="h-12 w-full rounded-full border border-line-2 bg-white pl-10 pr-4 focus:border-second focus:outline-none" /></span>
         <button className="btn btn-outline h-12 px-5 text-sm">Check</button>
@@ -91,6 +94,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
     io.observe(el); return () => io.disconnect();
   }, []);
   const save = price ? savePct(price.price, price.mrp) : 0;
+  const rating = ratingFor(p);
   const share = `${p.name} from Famous Foods — ${p.tagline}. ${siteConfig.url}/product/${p.slug}`;
 
   return (
@@ -101,31 +105,33 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
           {children /* breadcrumb */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {p.category !== "combos" && <VegDot veg={p.isVeg} />}
-            {p.badges.filter((b) => !b.startsWith("Save")).map((b) => <Badge key={b} tone="blue">{b}</Badge>)}
+            {badgesFor(p).filter((b) => !b.startsWith("Save")).map((b) => <Badge key={b} tone="blue">{b}</Badge>)}
             <span className="text-sm text-muted">{getCategory(p.category)?.name}</span>
           </div>
           <h1 className="mt-3 text-[clamp(28px,3.6vw,42px)]">{p.name}</h1>
           <p className="mt-2 text-lg text-muted">{p.tagline}</p>
-          <a href="#reviews" className="mt-3 inline-block"><Stars rating={p.rating} count={p.reviewCount} size={16} /></a>
+          {rating && <a href="#reviews" className="mt-3 inline-block"><Stars rating={rating.rating} count={rating.count} size={16} /></a>}
 
           {!needsPicks && (
             <>
+              {p.combo && price ? <ComboPrice className="mt-5" price={price.price} mrp={price.mrp} separately={price.separately} /> : (
               <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="price text-[2rem] leading-none">{price && formatINR(price.price)}</span>
                 {save > 0 && <><span className="text-lg text-muted line-through">MRP {formatINR(price!.mrp)}</span><span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-white">{save}% off · you save {formatINR(price!.mrp - price!.price)}</span></>}
               </div>
+              )}
               <p className="mt-1 text-sm text-muted">Inclusive of all taxes</p>
-              <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
+              <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size{p.variants.length < 2 && <span className="font-normal text-muted">: {size}</span>}</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
               {v.lowStock && v.inStock && <p className="mt-3 text-sm font-semibold text-primary">Only a few left in {v.size} — order soon.</p>}
-              <div ref={mainBtn} className="mt-6 flex flex-wrap items-center gap-3">
+              <div ref={mainBtn} className="mt-6 grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap">
                 {v.inStock ? (
                   <>
-                    <QtyStepper qty={qty} onChange={(n) => setQty(Math.max(1, Math.min(99, n)))} label={p.name} />
-                    <button onClick={() => add(p.id, size, qty, { from: imgRef.current })} className="btn btn-primary h-12 flex-1 px-7 sm:flex-none">Add to Cart</button>
-                    <button onClick={() => { add(p.id, size, qty, { openDrawer: false }); track("begin_checkout", { value: (price?.price || 0) * qty }); router.push("/checkout"); }} className="btn btn-outline h-12 flex-1 px-7 sm:flex-none">Buy Now</button>
+                    <div className="col-span-2 sm:col-span-1"><QtyStepper qty={qty} onChange={(n) => setQty(Math.max(1, Math.min(99, n)))} label={p.name} /></div>
+                    <button onClick={() => add(p.id, size, qty, { from: imgRef.current })} className="btn btn-primary h-12 whitespace-nowrap px-5 sm:flex-none sm:px-7">Add to Cart</button>
+                    <button onClick={() => { add(p.id, size, qty, { openDrawer: false }); track("begin_checkout", { value: (price?.price || 0) * qty }); router.push("/checkout"); }} className="btn btn-outline h-12 whitespace-nowrap px-5 sm:flex-none sm:px-7">Buy Now</button>
                   </>
                 ) : (
-                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
+                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" style={{ gridColumn: "1 / -1" }} onClick={() => { track("notify_back_in_stock", { product_id: p.id, items: [{ item_id: p.id, item_variant: v.size }] }); track("whatsapp_click", { location: "product_notify" }); saveLead({ type: "back_in_stock", data: { product_id: p.id, product: p.name, size: v.size } }); }} className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
                 )}
               </div>
               <TrustBadges className="mt-4" />
@@ -197,19 +203,14 @@ export function PerfectPair({ product }: { product: Product }) {
 export function RecentlyViewed({ exclude }: { exclude?: string }) {
   const hydrated = useHydrated();
   const recent = useShop((s) => s.recent);
-  const list = hydrated ? recent.filter((id) => id !== exclude).map(getProduct).filter((x): x is Product => !!x).slice(0, 6) : [];
+  const list = hydrated ? recent.filter((id) => id !== exclude).map(getProduct).filter((x): x is Product => !!x).slice(0, 8) : [];
   if (!list.length) return null;
   return (
-    <section className="mt-16" aria-label="Recently viewed">
-      <h2 className="type-h3 mb-5">Recently viewed</h2>
-      <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-        {list.map((p) => (
-          <Link key={p.id} href={`/product/${p.slug}`} className="w-36 shrink-0">
-            <span className="relative block aspect-square overflow-hidden rounded-xl border border-line bg-beige"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="144px" /></span>
-            <span className="mt-2 block text-sm font-semibold leading-tight">{p.name}</span>
-          </Link>
-        ))}
-      </div>
+    <section className="mt-16" aria-labelledby="rv-h">
+      <h2 id="rv-h" className="type-h3 mb-5">Recently viewed</h2>
+      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0">
+        {list.map((p) => <li key={p.id} className="w-[46vw] max-w-[230px] shrink-0 snap-start"><ProductCard product={p} list="recently_viewed" /></li>)}
+      </ul>
     </section>
   );
 }

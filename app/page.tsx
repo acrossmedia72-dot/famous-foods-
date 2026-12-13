@@ -4,7 +4,8 @@ import { formatINR } from "@/lib/format";
 import { unitPrice } from "@/lib/pricing";
 import { siteConfig } from "@/site.config";
 import { waLink } from "@/lib/whatsapp";
-import { Container, SectionHeading, TrustBadges, savePct } from "@/components/ui/brand";
+import { storeRating } from "@/lib/trust";
+import { ComboPrice, Container, SectionHeading, TrustBadges } from "@/components/ui/brand";
 import { Button } from "@/components/ui/motion";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { BoxIcon, ChefIcon, LeafIcon, SparkIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -56,10 +57,10 @@ export default function Home() {
         <Container>
           <div className="grid overflow-hidden rounded-[20px] border border-line bg-beige md:grid-cols-2">
             <div className="relative min-h-[260px]">
-              <MediaSlot id="KIT-BIRYANI" fill alt="The Biryani Kit: biryani masala, birista, ginger garlic paste and desi ghee" sizes="(max-width:768px) 100vw, 600px" />
+              <MediaSlot id="KIT-BIRYANI" fill label="Biryani Kit – contents" alt="The Biryani Kit: biryani masala, birista, ginger garlic paste and desi ghee" sizes="(max-width:768px) 100vw, 600px" />
             </div>
             <div className="p-6 sm:p-10">
-              <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Save {savePct(kitPrice.price, kitPrice.mrp)}%</span>
+              <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Save {formatINR(kitPrice.separately - kitPrice.price)}</span>
               <h2 id="kit-h" className="h-section mt-3">The Biryani Kit</h2>
               <p className="mt-2 text-muted">Everything for a perfect dum biryani in one box.</p>
               <ul className="mt-5 space-y-2.5">
@@ -70,7 +71,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 flex items-baseline gap-3"><span className="price text-3xl">{formatINR(kitPrice.price)}</span><span className="text-muted line-through">MRP {formatINR(kitPrice.mrp)}</span></p>
+              <ComboPrice className="mt-6" price={kitPrice.price} mrp={kitPrice.mrp} separately={kitPrice.separately} />
               <div className="mt-5 flex flex-wrap gap-3">
                 <AddAllButton items={[{ id: kit.id, size: kit.variants[0].size }]} label="Add Kit to Cart" />
                 <Button href={`/product/${kit.slug}`} variant="ghost">What&apos;s inside</Button>
@@ -113,7 +114,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="overflow-hidden rounded-[20px] border border-line">
-            <MediaSlot id="HOME-KITCHEN" ratio="4:3" alt="Masalas being prepared in small batches in the Famous Foods kitchen" sizes="(max-width:768px) 100vw, 560px" />
+            <MediaSlot id="HOME-KITCHEN" ratio="4:3" label="Kitchen / process photo" alt="Masalas being prepared in small batches in the Famous Foods kitchen" sizes="(max-width:768px) 100vw, 560px" />
           </div>
         </Container>
       </section>
@@ -124,7 +125,7 @@ export default function Home() {
           <Container>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-3 sm:mb-10">
               <h2 id="rev-h" className="h-section">What customers say</h2>
-              <p className="text-lg"><span className="price">{siteConfig.aggregateRating.value}/5</span> <span className="text-muted">from {siteConfig.aggregateRating.count.toLocaleString("en-IN")}+ reviews</span></p>
+              {storeRating() && <p className="text-lg"><span className="price">{storeRating()!.value}/5</span> <span className="text-muted">from {storeRating()!.count.toLocaleString("en-IN")}+ reviews</span></p>}
             </div>
             <Reviews />
           </Container>

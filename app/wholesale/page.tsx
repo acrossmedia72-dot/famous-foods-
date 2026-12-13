@@ -48,7 +48,7 @@ export default function WholesalePage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-[20px] border border-line">
-            <MediaSlot id="WHOLESALE-HERO" ratio="4:3" priority alt="Bulk tubs of birista, ginger garlic paste and masala ready for restaurant supply" sizes="(max-width:1024px) 100vw, 560px" />
+            <MediaSlot id="WHOLESALE-HERO" ratio="4:3" priority label="Wholesale – bulk packs" alt="Bulk tubs of birista, ginger garlic paste and masala ready for restaurant supply" sizes="(max-width:1024px) 100vw, 560px" />
           </div>
         </Container>
       </section>
@@ -97,7 +97,7 @@ export default function WholesalePage() {
               <thead className="bg-beige text-sm"><tr><th scope="col" className="px-5 py-3.5 font-semibold">Product</th><th scope="col" className="px-5 py-3.5 font-semibold">Bulk sizes</th><th scope="col" className="px-5 py-3.5 font-semibold">MOQ</th><th scope="col" className="px-5 py-3.5"><span className="sr-only">Action</span></th></tr></thead>
               <tbody className="divide-y divide-line">
                 {bulk.map(([p, sz, m]) => (
-                  <tr key={p}><th scope="row" className="px-5 py-4 font-semibold">{p}</th><td className="px-5 py-4 text-muted">{sz}</td><td className="px-5 py-4">{m}</td><td className="px-5 py-3 text-right"><a href="#enquiry" className="btn btn-outline h-10 px-4 text-sm">Request price</a></td></tr>
+                  <tr key={p}><th scope="row" className="px-5 py-4 font-semibold">{p}</th><td className="px-5 py-4 text-muted">{sz}</td><td className="px-5 py-4">{m}</td><td className="px-5 py-3 text-right"><a href="#enquiry" className="btn btn-outline h-11 px-4 text-sm">Request price</a></td></tr>
                 ))}
               </tbody>
             </table>

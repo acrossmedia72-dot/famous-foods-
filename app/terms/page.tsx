@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
+import { fssaiNumber } from "@/lib/trust";
 import { PolicyPage } from "@/components/Prose";
 export const metadata: Metadata = { title: "Terms & Conditions", description: "Terms for using the Famous Foods website and placing orders.", alternates: { canonical: "/terms" } };
 export default function Page() {
   return (
     <PolicyPage title="Terms & Conditions" updated="30 Nov 2026">
-      <p>By using this website or placing an order you agree to these terms. The business is operated by Famous Foods, {siteConfig.address.full}. GSTIN {siteConfig.gstin}. FSSAI No. {siteConfig.fssai}.</p>
+      <p>By using this website or placing an order you agree to these terms. The business is operated by Famous Foods, {siteConfig.address.full}. GSTIN {siteConfig.gstin}.{fssaiNumber() && <> FSSAI No. {fssaiNumber()}.</>}</p>
       <h2>Products & prices</h2><p>All prices are in Indian Rupees and include applicable taxes. Product images are representative; natural products vary slightly in colour and texture between batches. We may change prices or availability without notice; the price at checkout applies.</p>
       <h2>Orders</h2><p>An order is confirmed once payment succeeds (or, for Cash on Delivery, once we confirm by phone). We may cancel an order and refund in full if an item is unavailable or a pricing error occurs.</p>
       <h2>Coupons</h2><p>One coupon per order. Coupons have no cash value and may carry a minimum order value and expiry date.</p>

@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS orders (
 CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);
 CREATE INDEX IF NOT EXISTS orders_phone_idx ON orders (phone);
 CREATE INDEX IF NOT EXISTS orders_rzp_idx ON orders (razorpay_order_id);
+-- dashboard-only: abandoned-checkout follow-up (contacted | recovered)
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS recovery text;
 
 CREATE TABLE IF NOT EXISTS leads (
   id bigserial PRIMARY KEY,

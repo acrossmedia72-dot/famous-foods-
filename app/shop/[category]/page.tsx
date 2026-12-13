@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { RecentlyViewed } from "@/components/product/ProductDetail";
 import { notFound } from "next/navigation";
 import { categories, getCategory, products } from "@/lib/catalog";
 import { Container, PageHero } from "@/components/ui/brand";
@@ -20,7 +22,7 @@ export default async function CategoryPage(props: PageProps<"/shop/[category]">)
   return (
     <>
       <PageHero title={c.h1} outline={c.short} eyebrow={c.name} count={`${products.filter((x) => x.category === c.id).length} items`} intro={c.blurb + ". Freshly made in small batches, dispatched within 24 hours."} />
-      <Container className="pb-20"><ShopClient products={products} categories={categories} active={c.id} /></Container>
+      <Container className="pb-20"><Suspense><ShopClient products={products} categories={categories} active={c.id} /></Suspense><RecentlyViewed /></Container>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: c.name, path: `/shop/${c.id}` }])} />
     </>
   );

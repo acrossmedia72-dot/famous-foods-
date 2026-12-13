@@ -4,7 +4,7 @@ import { productSlot } from "@/lib/mediaSlots";
 import { useRef, useState } from "react";
 import type { Product } from "@/lib/types";
 import { products } from "@/lib/catalog";
-import { cx, formatINR } from "@/lib/format";
+import { cx } from "@/lib/format";
 import { unitPrice } from "@/lib/pricing";
 import { useAddToCart } from "@/lib/useAddToCart";
 import { ComboPrice, VegDot } from "@/components/ui/brand";

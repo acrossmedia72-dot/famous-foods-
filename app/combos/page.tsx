@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProduct, productsInCategory } from "@/lib/catalog";
-import { formatINR } from "@/lib/format";
 import { unitPrice } from "@/lib/pricing";
 import { ComboPrice, Container, PageHero, Badge, SectionHeading } from "@/components/ui/brand";
 import { ComboPicker } from "@/components/product/ComboPicker";

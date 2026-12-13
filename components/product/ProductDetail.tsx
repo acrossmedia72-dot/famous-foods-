@@ -17,8 +17,9 @@ import { siteConfig } from "@/site.config";
 import { Badge, ComboPrice, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
 import { media } from "@/data/media";
 import { ratingFor } from "@/lib/trust";
+import { badgesFor } from "@/lib/badges";
 import { ClockIcon, LeafIcon, PinIcon, ShareIcon, TruckIcon, UsersIcon, BoxIcon } from "@/components/ui/icons";
-import { QtyStepper, SizePills, WishButton } from "./ProductCard";
+import { ProductCard, QtyStepper, SizePills, WishButton } from "./ProductCard";
 import { ComboPicker } from "./ComboPicker";
 
 function Gallery({ slug, name }: { slug: string; name: string }) {
@@ -103,7 +104,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
           {children /* breadcrumb */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {p.category !== "combos" && <VegDot veg={p.isVeg} />}
-            {p.badges.filter((b) => !b.startsWith("Save")).map((b) => <Badge key={b} tone="blue">{b}</Badge>)}
+            {badgesFor(p).filter((b) => !b.startsWith("Save")).map((b) => <Badge key={b} tone="blue">{b}</Badge>)}
             <span className="text-sm text-muted">{getCategory(p.category)?.name}</span>
           </div>
           <h1 className="mt-3 text-[clamp(28px,3.6vw,42px)]">{p.name}</h1>
@@ -119,7 +120,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
               </div>
               )}
               <p className="mt-1 text-sm text-muted">Inclusive of all taxes</p>
-              <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
+              <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size{p.variants.length < 2 && <span className="font-normal text-muted">: {size}</span>}</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
               {v.lowStock && v.inStock && <p className="mt-3 text-sm font-semibold text-primary">Only a few left in {v.size} — order soon.</p>}
               <div ref={mainBtn} className="mt-6 flex flex-wrap items-center gap-3">
                 {v.inStock ? (
@@ -201,19 +202,14 @@ export function PerfectPair({ product }: { product: Product }) {
 export function RecentlyViewed({ exclude }: { exclude?: string }) {
   const hydrated = useHydrated();
   const recent = useShop((s) => s.recent);
-  const list = hydrated ? recent.filter((id) => id !== exclude).map(getProduct).filter((x): x is Product => !!x).slice(0, 6) : [];
+  const list = hydrated ? recent.filter((id) => id !== exclude).map(getProduct).filter((x): x is Product => !!x).slice(0, 8) : [];
   if (!list.length) return null;
   return (
-    <section className="mt-16" aria-label="Recently viewed">
-      <h2 className="type-h3 mb-5">Recently viewed</h2>
-      <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-        {list.map((p) => (
-          <Link key={p.id} href={`/product/${p.slug}`} className="w-36 shrink-0">
-            <span className="relative block aspect-square overflow-hidden rounded-xl border border-line bg-beige"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="144px" /></span>
-            <span className="mt-2 block text-sm font-semibold leading-tight">{p.name}</span>
-          </Link>
-        ))}
-      </div>
+    <section className="mt-16" aria-labelledby="rv-h">
+      <h2 id="rv-h" className="type-h3 mb-5">Recently viewed</h2>
+      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0">
+        {list.map((p) => <li key={p.id} className="w-[46vw] max-w-[230px] shrink-0 snap-start"><ProductCard product={p} list="recently_viewed" /></li>)}
+      </ul>
     </section>
   );
 }

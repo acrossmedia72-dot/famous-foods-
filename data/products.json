@@ -39,16 +39,15 @@
         "lowStock": true
       }
     ],
-    "badges": [
-      "Bestseller"
-    ],
+    "badges": [],
     "rating": 4.8,
     "reviewCount": 214,
     "pairsWith": [
       "golden-birista",
       "chicken-dum-biryani-masala"
     ],
-    "popularity": 98
+    "popularity": 98,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "golden-birista",
@@ -96,16 +95,15 @@
         "lowStock": true
       }
     ],
-    "badges": [
-      "Bestseller"
-    ],
+    "badges": [],
     "rating": 4.9,
     "reviewCount": 326,
     "pairsWith": [
       "chicken-dum-biryani-masala",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 100
+    "popularity": 100,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "paneer-butter-masala",
@@ -146,7 +144,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 82
+    "popularity": 82,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "kadai-paneer-masala",
@@ -187,7 +186,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 70
+    "popularity": 70,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "chole-masala",
@@ -228,7 +228,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "rajma-masala",
@@ -269,7 +270,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 72
+    "popularity": 72,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "pav-bhaji-masala",
@@ -310,7 +312,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "veg-biryani-masala",
@@ -351,7 +354,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 74
+    "popularity": 74,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "dal-tadka-masala",
@@ -392,7 +396,8 @@
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 68
+    "popularity": 68,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "sambhar-masala",
@@ -426,16 +431,15 @@
         "inStock": true
       }
     ],
-    "badges": [
-      "New"
-    ],
+    "badges": [],
     "rating": 4.5,
     "reviewCount": 100,
     "pairsWith": [
       "ginger-garlic-paste",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 60
+    "popularity": 60,
+    "addedAt": "2026-11-01"
   },
   {
     "id": "chicken-dum-biryani-masala",
@@ -469,16 +473,15 @@
         "inStock": true
       }
     ],
-    "badges": [
-      "Bestseller"
-    ],
+    "badges": [],
     "rating": 4.9,
     "reviewCount": 139,
     "pairsWith": [
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 99
+    "popularity": 99,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "mutton-biryani-masala",
@@ -519,7 +522,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 84
+    "popularity": 84,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "butter-chicken-masala",
@@ -560,7 +564,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 90
+    "popularity": 90,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "chicken-curry-masala",
@@ -601,7 +606,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 86
+    "popularity": 86,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "mutton-korma-masala",
@@ -642,7 +648,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 76
+    "popularity": 76,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "chicken-65-masala",
@@ -683,7 +690,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 78
+    "popularity": 78,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "fish-curry-masala",
@@ -717,16 +725,15 @@
         "inStock": true
       }
     ],
-    "badges": [
-      "New"
-    ],
+    "badges": [],
     "rating": 4.9,
     "reviewCount": 104,
     "pairsWith": [
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 64
+    "popularity": 64,
+    "addedAt": "2026-11-01"
   },
   {
     "id": "tikka-kebab-masala",
@@ -767,7 +774,8 @@
       "golden-birista",
       "ginger-garlic-paste"
     ],
-    "popularity": 81
+    "popularity": 81,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "mango-pickle",
@@ -806,16 +814,15 @@
         "inStock": true
       }
     ],
-    "badges": [
-      "Bestseller"
-    ],
+    "badges": [],
     "rating": 4.5,
     "reviewCount": 108,
     "pairsWith": [
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 88
+    "popularity": 88,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "lemon-pickle",
@@ -861,7 +868,8 @@
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 72
+    "popularity": 72,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "mixed-veg-pickle",
@@ -907,7 +915,8 @@
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 66
+    "popularity": 66,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "green-chilli-pickle",
@@ -953,7 +962,8 @@
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 69
+    "popularity": 69,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "garlic-pickle",
@@ -999,7 +1009,8 @@
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 75
+    "popularity": 75,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "pure-desi-cow-ghee",
@@ -1046,16 +1057,15 @@
         "inStock": true
       }
     ],
-    "badges": [
-      "Bestseller"
-    ],
+    "badges": [],
     "rating": 4.9,
     "reviewCount": 188,
     "pairsWith": [
       "golden-birista",
       "mango-pickle"
     ],
-    "popularity": 95
+    "popularity": 95,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "strong-ctc-chai-patti",
@@ -1109,7 +1119,8 @@
       "masala-chai-blend",
       "lemon-pickle"
     ],
-    "popularity": 80
+    "popularity": 80,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "masala-chai-blend",
@@ -1148,16 +1159,15 @@
         "inStock": false
       }
     ],
-    "badges": [
-      "New"
-    ],
+    "badges": [],
     "rating": 4.8,
     "reviewCount": 64,
     "pairsWith": [
       "strong-ctc-chai-patti",
       "pure-desi-cow-ghee"
     ],
-    "popularity": 77
+    "popularity": 77,
+    "addedAt": "2026-11-01"
   },
   {
     "id": "the-biryani-kit",
@@ -1210,15 +1220,15 @@
       }
     ],
     "badges": [
-      "Save 15%",
-      "Bestseller"
+      "Save 15%"
     ],
     "rating": 4.9,
     "reviewCount": 97,
     "pairsWith": [
       "mango-pickle"
     ],
-    "popularity": 99
+    "popularity": 99,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "curry-night-box",
@@ -1274,7 +1284,8 @@
     "pairsWith": [
       "golden-birista"
     ],
-    "popularity": 85
+    "popularity": 85,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "build-your-own-masala-box",
@@ -1325,7 +1336,8 @@
     "pairsWith": [
       "ginger-garlic-paste"
     ],
-    "popularity": 90
+    "popularity": 90,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "chai-and-achaar-gift-hamper",
@@ -1384,7 +1396,8 @@
     "rating": 4.9,
     "reviewCount": 33,
     "pairsWith": [],
-    "popularity": 82
+    "popularity": 82,
+    "addedAt": "2026-01-15"
   },
   {
     "id": "festive-hamper",
@@ -1444,6 +1457,7 @@
     "rating": 5,
     "reviewCount": 12,
     "pairsWith": [],
-    "popularity": 70
+    "popularity": 70,
+    "addedAt": "2026-01-15"
   }
 ]

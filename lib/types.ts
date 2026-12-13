@@ -5,7 +5,7 @@ export type Product = {
   id: string; slug: string; name: string; category: string; isVeg: boolean; tagline: string; description: string;
   ingredients: string; howToUse: string[]; shelfLife: string; storage: string; serves: string; nutrition: string;
   variants: Variant[]; images: string[]; badges: string[]; rating: number; reviewCount: number; pairsWith: string[];
-  popularity: number; combo?: Combo; gift?: boolean; festiveOnly?: boolean; isNew?: boolean;
+  popularity: number; addedAt?: string; combo?: Combo; gift?: boolean; festiveOnly?: boolean; isNew?: boolean;
 };
 export type Category = { id: string; name: string; short: string; blurb: string; image: string; isVeg?: boolean; h1: string };
 export type Coupon = { code: string; type: "percent" | "flat"; value: number; minOrder: number; maxDiscount?: number; expiry: string; festiveOnly?: boolean; description: string };

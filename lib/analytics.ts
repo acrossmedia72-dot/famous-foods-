@@ -76,7 +76,8 @@ export function track(event: string, params: Params = {}, opts: { firstPartyOnly
     const items = props.items as { item_id?: string }[] | undefined;
     const payload = {
       name: event, visitor_id: visitorId(), session_id: s.id,
-      path: location.pathname + (event === "page_view" ? location.search.replace(/([?&])(phone|email)=[^&]*/g, "") : ""),
+      // page_leave fires after client-side navigation, so it carries the page it belongs to.
+      path: event === "page_leave" && typeof props.page === "string" ? props.page : location.pathname + (event === "page_view" ? location.search.replace(/([?&])(phone|email)=[^&]*/g, "") : ""),
       referrer: s.referrer, utm_source: s.utm_source, utm_medium: s.utm_medium, utm_campaign: s.utm_campaign,
       product_id: (props.product_id as string) || (items?.length === 1 ? items[0].item_id : undefined),
       value: typeof props.value === "number" ? props.value : undefined,

@@ -123,15 +123,15 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
               <p className="mt-1 text-sm text-muted">Inclusive of all taxes</p>
               <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size{p.variants.length < 2 && <span className="font-normal text-muted">: {size}</span>}</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
               {v.lowStock && v.inStock && <p className="mt-3 text-sm font-semibold text-primary">Only a few left in {v.size} — order soon.</p>}
-              <div ref={mainBtn} className="mt-6 flex flex-wrap items-center gap-3">
+              <div ref={mainBtn} className="mt-6 grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap">
                 {v.inStock ? (
                   <>
-                    <QtyStepper qty={qty} onChange={(n) => setQty(Math.max(1, Math.min(99, n)))} label={p.name} />
-                    <button onClick={() => add(p.id, size, qty, { from: imgRef.current })} className="btn btn-primary h-12 flex-1 px-7 sm:flex-none">Add to Cart</button>
-                    <button onClick={() => { add(p.id, size, qty, { openDrawer: false }); track("begin_checkout", { value: (price?.price || 0) * qty }); router.push("/checkout"); }} className="btn btn-outline h-12 flex-1 px-7 sm:flex-none">Buy Now</button>
+                    <div className="col-span-2 sm:col-span-1"><QtyStepper qty={qty} onChange={(n) => setQty(Math.max(1, Math.min(99, n)))} label={p.name} /></div>
+                    <button onClick={() => add(p.id, size, qty, { from: imgRef.current })} className="btn btn-primary h-12 whitespace-nowrap px-5 sm:flex-none sm:px-7">Add to Cart</button>
+                    <button onClick={() => { add(p.id, size, qty, { openDrawer: false }); track("begin_checkout", { value: (price?.price || 0) * qty }); router.push("/checkout"); }} className="btn btn-outline h-12 whitespace-nowrap px-5 sm:flex-none sm:px-7">Buy Now</button>
                   </>
                 ) : (
-                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" onClick={() => { track("notify_back_in_stock", { product_id: p.id, items: [{ item_id: p.id, item_variant: v.size }] }); track("whatsapp_click", { location: "product_notify" }); saveLead({ type: "back_in_stock", data: { product_id: p.id, product: p.name, size: v.size } }); }} className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
+                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" style={{ gridColumn: "1 / -1" }} onClick={() => { track("notify_back_in_stock", { product_id: p.id, items: [{ item_id: p.id, item_variant: v.size }] }); track("whatsapp_click", { location: "product_notify" }); saveLead({ type: "back_in_stock", data: { product_id: p.id, product: p.name, size: v.size } }); }} className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
                 )}
               </div>
               <TrustBadges className="mt-4" />

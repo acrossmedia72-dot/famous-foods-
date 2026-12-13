@@ -97,7 +97,7 @@ export default function WholesalePage() {
               <thead className="bg-beige text-sm"><tr><th scope="col" className="px-5 py-3.5 font-semibold">Product</th><th scope="col" className="px-5 py-3.5 font-semibold">Bulk sizes</th><th scope="col" className="px-5 py-3.5 font-semibold">MOQ</th><th scope="col" className="px-5 py-3.5"><span className="sr-only">Action</span></th></tr></thead>
               <tbody className="divide-y divide-line">
                 {bulk.map(([p, sz, m]) => (
-                  <tr key={p}><th scope="row" className="px-5 py-4 font-semibold">{p}</th><td className="px-5 py-4 text-muted">{sz}</td><td className="px-5 py-4">{m}</td><td className="px-5 py-3 text-right"><a href="#enquiry" className="btn btn-outline h-10 px-4 text-sm">Request price</a></td></tr>
+                  <tr key={p}><th scope="row" className="px-5 py-4 font-semibold">{p}</th><td className="px-5 py-4 text-muted">{sz}</td><td className="px-5 py-4">{m}</td><td className="px-5 py-3 text-right"><a href="#enquiry" className="btn btn-outline h-11 px-4 text-sm">Request price</a></td></tr>
                 ))}
               </tbody>
             </table>

@@ -14,7 +14,7 @@ export function NewsletterForm({ compact }: { dark?: boolean; compact?: boolean 
     const bot = (new FormData(e.currentTarget).get("botcheck") as string) || "";
     if (!isEmail(v) && !isIndianMobile(v)) { setErr("Enter a valid email or 10-digit mobile number."); return; }
     setErr(""); setState("sending");
-    const r = await sendForm("Newsletter signup — Famous Foods", { contact: v, source: compact ? "footer" : "home" }, { botcheck: bot });
+    const r = await sendForm("Newsletter signup — Famous Foods", { contact: v, source: compact ? "footer" : "home" }, { botcheck: bot, lead: { type: "newsletter", ...(isEmail(v) ? { email: v } : { phone: v }), data: { source: compact ? "footer" : "home" } } });
     setState(r.ok ? "done" : "error");
     if (r.ok) track("generate_lead", { lead_type: "newsletter" });
   }

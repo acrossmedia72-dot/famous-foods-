@@ -31,9 +31,9 @@ export function AnnouncementBar() {
   );
 }
 
-function CountBadge({ n, label }: { n: number; label: string }) {
+function CountBadge({ n }: { n: number; label?: string }) {
   if (!n) return null;
-  return <span aria-label={`${n} ${label}`} className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-white">{n}</span>;
+  return <span aria-hidden className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-white">{n}</span>;
 }
 
 export function Header() {
@@ -59,8 +59,8 @@ export function Header() {
           </nav>
           <div className="flex items-center">
             <button type="button" className={iconBtn} aria-label="Search products" onClick={() => ui.set({ searchOpen: true })}><SearchIcon size={21} /></button>
-            <button type="button" className={cx(iconBtn, "hidden sm:grid")} aria-label="Open wishlist" onClick={() => ui.set({ wishOpen: true })}><HeartIcon size={21} /><CountBadge n={hydrated ? wishCount : 0} label="items in wishlist" /></button>
-            <button type="button" data-cart-target className={iconBtn} aria-label="Open cart" onClick={() => ui.set({ cartOpen: true })}><BagIcon size={21} /><CountBadge n={hydrated ? cartCount : 0} label="items in cart" /></button>
+            <button type="button" className={iconBtn} aria-label={`Open wishlist, ${hydrated ? wishCount : 0} item${wishCount === 1 ? "" : "s"}`} onClick={() => ui.set({ wishOpen: true })}><HeartIcon size={21} /><CountBadge n={hydrated ? wishCount : 0} label="items in wishlist" /></button>
+            <button type="button" data-cart-target className={iconBtn} aria-label={`Open cart, ${hydrated ? cartCount : 0} item${cartCount === 1 ? "" : "s"}`} onClick={() => ui.set({ cartOpen: true })}><BagIcon size={21} /><CountBadge n={hydrated ? cartCount : 0} label="items in cart" /></button>
           </div>
         </div>
       </header>

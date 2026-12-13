@@ -12,6 +12,7 @@ import { deliveryEstimate } from "@/lib/delivery";
 import { useHydrated, useShop } from "@/lib/store";
 import { useAddToCart } from "@/lib/useAddToCart";
 import { track } from "@/lib/analytics";
+import { saveLead } from "@/lib/forms";
 import { waLink } from "@/lib/whatsapp";
 import { siteConfig } from "@/site.config";
 import { Badge, ComboPrice, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
@@ -59,7 +60,7 @@ function DeliveryChecker() {
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
       <p className="flex items-center gap-2 text-sm font-semibold"><TruckIcon size={18} className="text-second-text" /> Check delivery date</p>
-      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const r = deliveryEstimate(pin); setRes(r || "bad"); }}>
+      <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); const r = deliveryEstimate(pin); setRes(r || "bad"); if (r) track("pincode_check", { pincode: pin, zone: r.zone, location: "product" }); }}>
         <label htmlFor="pin" className="sr-only">Pincode</label>
         <span className="relative flex-1"><PinIcon size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" /><input id="pin" inputMode="numeric" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} placeholder="Enter pincode" className="h-12 w-full rounded-full border border-line-2 bg-white pl-10 pr-4 focus:border-second focus:outline-none" /></span>
         <button className="btn btn-outline h-12 px-5 text-sm">Check</button>
@@ -130,7 +131,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
                     <button onClick={() => { add(p.id, size, qty, { openDrawer: false }); track("begin_checkout", { value: (price?.price || 0) * qty }); router.push("/checkout"); }} className="btn btn-outline h-12 flex-1 px-7 sm:flex-none">Buy Now</button>
                   </>
                 ) : (
-                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
+                  <a href={waLink(`Hi Famous Foods, please notify me when ${p.name} (${v.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" onClick={() => { track("notify_back_in_stock", { product_id: p.id, items: [{ item_id: p.id, item_variant: v.size }] }); track("whatsapp_click", { location: "product_notify" }); saveLead({ type: "back_in_stock", data: { product_id: p.id, product: p.name, size: v.size } }); }} className="btn btn-ghost h-12 px-6">Out of stock — Notify me on WhatsApp</a>
                 )}
               </div>
               <TrustBadges className="mt-4" />

@@ -127,7 +127,7 @@ export function ShopClient({ products, categories, active }: { products: Product
         <nav aria-label="Categories" className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
           {[{ id: "", short: "All" }, ...categories].map((c) => {
             const on = (c.id || "") === (cat || "");
-            const cls = cx("flex h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary");
+            const cls = cx("flex h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition", on ? "border-primary bg-primary text-white" : "border-line-2 bg-white text-ink hover:border-primary");
             return onShopRoot
               ? <button key={c.id || "all"} type="button" aria-pressed={on} onClick={() => setParams({ cat: c.id || null })} className={cls}>{c.short}</button>
               : <a key={c.id || "all"} href={c.id ? `/shop/${c.id}` : "/shop"} aria-current={on ? "page" : undefined} className={cls}>{c.short}</a>;

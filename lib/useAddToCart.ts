@@ -22,12 +22,12 @@ export function flyToCart() {
 export function useAddToCart() {
   const add = useShop((s) => s.add);
   const setUI = useUI((s) => s.set);
-  return useCallback((id: string, size: string, qty = 1, opts: { picks?: string[]; from?: HTMLElement | null; openDrawer?: boolean } = {}) => {
+  return useCallback((id: string, size: string, qty = 1, opts: { picks?: string[]; from?: HTMLElement | null; openDrawer?: boolean; list?: string } = {}) => {
     const p = getProduct(id);
     if (!p) return;
     add(id, size, qty, opts.picks);
     const price = unitPrice(p, size, opts.picks)?.price ?? 0;
-    track("add_to_cart", { value: price * qty, items: [{ item_id: p.id, item_name: p.name, item_variant: size, price, quantity: qty }] });
+    track("add_to_cart", { value: price * qty, list: opts.list, items: [{ item_id: p.id, item_name: p.name, item_variant: size, price, quantity: qty }] });
     flyToCart().then(() => { if (opts.openDrawer !== false) setUI({ cartOpen: true }); });
   }, [add, setUI]);
 }

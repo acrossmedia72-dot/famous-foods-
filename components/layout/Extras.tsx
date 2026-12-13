@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -47,11 +48,19 @@ export function WelcomePopup() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Once per visitor; after 30s or on exit intent; never on checkout/order pages;
+  // on product pages, never during the first 15s (let people read the product first).
   useEffect(() => {
     if (path.startsWith("/checkout") || path.startsWith("/order") || get("ff-welcome")) return;
-    const show = () => { if (get("ff-welcome")) return; put("ff-welcome", "1"); setOpen(true); };
-    const t = setTimeout(show, 25000);
-    const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && window.matchMedia("(pointer: fine)").matches) show(); };
+    const start = Date.now();
+    const isProduct = path.startsWith("/product/");
+    const show = () => {
+      if (get("ff-welcome") || location.pathname.startsWith("/checkout")) return;
+      if (isProduct && Date.now() - start < 15000) return;
+      put("ff-welcome", "1"); setOpen(true); track("popup_view", { popup: "welcome", page: path });
+    };
+    const t = setTimeout(show, 30000);
+    const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && !e.relatedTarget && window.matchMedia("(pointer: fine)").matches) show(); };
     document.addEventListener("mouseout", onLeave);
     return () => { clearTimeout(t); document.removeEventListener("mouseout", onLeave); };
   }, [path]);
@@ -66,9 +75,9 @@ export function WelcomePopup() {
       </div>
       <div className="p-8">
         <p className="text-dim">Use this code at checkout:</p>
-        <button onClick={() => { navigator.clipboard?.writeText(code); setCopied(true); }} className="mt-3 inline-flex h-14 items-center gap-3 rounded-full border border-dashed border-blue-glow/60 bg-blue/10 px-8 font-mono text-2xl tracking-[0.2em] text-text">{code}</button>
+        <button onClick={() => { navigator.clipboard?.writeText(code); setCopied(true); track("popup_convert", { popup: "welcome", action: "copy", coupon: code }); }} className="mt-3 inline-flex h-14 items-center gap-3 rounded-full border border-dashed border-blue-glow/60 bg-blue/10 px-8 font-mono text-2xl tracking-[0.2em] text-text">{code}</button>
         <p className="mt-2 h-5 text-sm text-veg" aria-live="polite">{copied ? "Copied!" : ""}</p>
-        <button onClick={() => { useShop.getState().setCoupon(code); setOpen(false); }} className="btn btn-red mt-2 h-12 w-full rounded-full font-semibold">Apply to my cart</button>
+        <button onClick={() => { useShop.getState().setCoupon(code); setOpen(false); track("popup_convert", { popup: "welcome", action: "apply", coupon: code }); }} className="btn btn-red mt-2 h-12 w-full rounded-full font-semibold">Apply to my cart</button>
       </div>
     </Dialog>
   );

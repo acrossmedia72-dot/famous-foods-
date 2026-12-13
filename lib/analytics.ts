@@ -62,10 +62,10 @@ function clean(params: Params): Params {
   return out;
 }
 
-export function track(event: string, params: Params = {}) {
+export function track(event: string, params: Params = {}, opts: { firstPartyOnly?: boolean } = {}) {
   if (typeof window === "undefined") return;
   if (location.pathname.startsWith("/admin")) return; // never track admin visits
-  try {
+  if (!opts.firstPartyOnly) try {
     window.gtag?.("event", event, { currency: "INR", ...params });
     if (fbMap[event]) window.fbq?.("track", fbMap[event], { currency: "INR", value: params.value, content_ids: params.items ? (params.items as { item_id: string }[]).map((i) => i.item_id) : undefined });
   } catch {}

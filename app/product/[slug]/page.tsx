@@ -36,7 +36,8 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const p = getProduct(slug);
   if (!p || (p.festiveOnly && !siteConfig.festiveMode)) notFound();
   const cat = getCategory(p.category)!;
-  const related = products.filter((x) => x.id !== p.id && (x.category === p.category || p.pairsWith.includes(x.id))).sort((a, b) => b.popularity - a.popularity).slice(0, 4);
+  const goesWith = p.pairsWith.map(getProduct).filter((x): x is NonNullable<typeof x> => !!x && x.id !== p.id && (!x.festiveOnly || siteConfig.festiveMode)).slice(0, 6);
+  const related = products.filter((x) => x.id !== p.id && x.category === p.category && !p.pairsWith.includes(x.id) && (!x.festiveOnly || siteConfig.festiveMode)).sort((a, b) => b.popularity - a.popularity).slice(0, 4);
   const recipe = recipesUsing(p.id)[0];
   const prodReviews = reviews.filter((r) => r.productId === p.id && !r.sample); // real reviews only
   const rating = ratingFor(p);
@@ -63,14 +64,24 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
       <div className="mt-14 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
         <Accordion defaultOpen={0} items={[
           { q: "Description", a: <p>{p.description}</p> },
-          { q: "Ingredients", a: <p>{p.ingredients}</p> },
           { q: "How to use", a: <ol className="list-decimal space-y-1.5 pl-5">{p.howToUse.map((s) => <li key={s}>{s}</li>)}</ol> },
-          { q: "Storage & shelf life", a: <p>{p.storage} Shelf life: {p.shelfLife}.</p> },
+          { q: "Shelf life", a: <p>{p.shelfLife}. Best before date is printed on every pack.</p> },
+          { q: "Ingredients", a: <p>{p.ingredients}</p> },
+          { q: "Storage", a: <p>{p.storage}</p> },
           { q: "Nutritional info", a: <p>{p.nutrition}</p> },
           { q: "Shipping & returns", a: <p>Dispatched within 24 hours. Free delivery above ₹{siteConfig.freeShippingThreshold}. Food items can&apos;t be returned once opened; damaged or wrong items are replaced if reported within 48 hours with a photo. <Link href="/refund-policy" className="font-semibold text-text underline">Read the policy</Link>.</p> },
         ]} />
         <PerfectPair product={p} />
       </div>
+
+      {goesWith.length > 0 && (
+        <section className="mt-16" aria-labelledby="gww-h">
+          <h2 id="gww-h" className="h-section mb-8">Goes well with</h2>
+          <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0">
+            {goesWith.map((r) => <li key={r.id} className="w-[46vw] max-w-[240px] shrink-0 snap-start"><ProductCard product={r} list="goes_well_with" /></li>)}
+          </ul>
+        </section>
+      )}
 
       {recipe && (
         <section className="mt-16">
@@ -113,7 +124,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
         <section className="mt-16">
           <h2 className="h-section mb-8">You may also like</h2>
           <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
-            {related.map((r) => <div key={r.id} className="w-[68vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"><ProductCard product={r} /></div>)}
+            {related.map((r) => <div key={r.id} className="w-[68vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none"><ProductCard product={r} list="related" /></div>)}
           </div>
         </section>
       )}

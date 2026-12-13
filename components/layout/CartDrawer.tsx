@@ -2,7 +2,8 @@
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { productSlot } from "@/lib/mediaSlots";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { getProduct } from "@/lib/catalog";
 import { formatINR, sizeToGrams } from "@/lib/format";
 import { computeTotals, unitPrice } from "@/lib/pricing";
@@ -35,16 +36,30 @@ export function FreeDeliveryBar({ amount }: { amount: number }) {
   );
 }
 
-export function CouponField() {
+/** Collapsed by default; opens pre-filled with WELCOME10. Fires apply_coupon with success true/false. */
+export function CouponField({ startOpen = false }: { startOpen?: boolean }) {
   const coupon = useShop((s) => s.coupon);
   const setCoupon = useShop((s) => s.setCoupon);
+  const cart = useShop((s) => s.cart);
   const totals = useCartTotals();
-  const [val, setVal] = useState(coupon);
+  const [open, setOpen] = useState(startOpen || !!coupon);
+  const [val, setVal] = useState(coupon || "WELCOME10");
+  const apply = (code: string) => {
+    const c = code.trim().toUpperCase(); if (!c) return;
+    const t = computeTotals(cart, c, {});
+    track("apply_coupon", { coupon: c, success: !t.couponError && !!t.coupon, value: t.discount });
+    setCoupon(c);
+  };
+  if (!open) return (
+    <button type="button" onClick={() => setOpen(true)} aria-expanded={false} aria-controls="coupon-form" className="flex min-h-11 w-full items-center justify-between rounded-xl border border-dashed border-line-2 px-4 text-left text-sm">
+      <span>Have a coupon? <b className="text-second-text">WELCOME10</b> saves 10% on your first order</span><PlusIcon size={16} />
+    </button>
+  );
   return (
-    <div>
-      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setCoupon(val.trim().toUpperCase()); }}>
+    <div id="coupon-form">
+      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); apply(val); }}>
         <label htmlFor="coupon" className="sr-only">Coupon code</label>
-        <input id="coupon" value={val} onChange={(e) => setVal(e.target.value)} placeholder="Coupon code (try WELCOME10)" className="h-11 min-w-0 flex-1 rounded-full border border-line-2 bg-white px-4 text-sm uppercase placeholder:normal-case focus:border-second focus:outline-none" />
+        <input id="coupon" value={val} onChange={(e) => setVal(e.target.value)} placeholder="Coupon code" autoComplete="off" className="h-11 min-w-0 flex-1 rounded-full border border-line-2 bg-white px-4 text-sm uppercase placeholder:normal-case focus:border-second focus:outline-none" />
         {coupon ? <button type="button" onClick={() => { setCoupon(""); setVal(""); }} className="h-11 rounded-full px-4 text-sm font-semibold text-dim hover:bg-surface-2">Remove</button>
           : <button className="btn btn-outline h-11 px-5 text-sm">Apply</button>}
       </form>
@@ -62,12 +77,27 @@ export function CartDrawer() {
   const add = useAddToCart();
   const totals = useCartTotals();
   const close = () => setUI({ cartOpen: false });
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (open && !wasOpen.current && cart.length) track("view_cart", { value: totals.total, items: cart.map((c) => ({ item_id: c.id, item_variant: c.size, quantity: c.qty })) });
+    wasOpen.current = open;
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const changeQty = (key: string, id: string, size: string, from: number, to: number) => {
+    if (to < 1) { removeLine(key, id, size, from); return; }
+    track("update_cart_qty", { product_id: id, item_variant: size, from, quantity: to });
+    setQty(key, to);
+  };
+  const removeLine = (key: string, id: string, size: string, qty: number) => {
+    const p = getProduct(id); const up = p ? unitPrice(p, size) : null;
+    track("remove_from_cart", { value: (up?.price || 0) * qty, items: [{ item_id: id, item_variant: size, quantity: qty }] });
+    remove(key);
+  };
 
   const suggestions = useMemo(() => {
     const inCart = new Set(cart.map((c) => c.id));
     const ids = cart.flatMap((c) => getProduct(c.id)?.pairsWith || []).filter((id) => !inCart.has(id));
     const fallback = ["golden-birista", "ginger-garlic-paste", "pure-desi-cow-ghee", "mango-pickle"].filter((id) => !inCart.has(id));
-    return [...new Set([...ids, ...fallback])].slice(0, 2).map((id) => getProduct(id)!).filter((p) => p && !p.combo?.pick);
+    return [...new Set([...ids, ...fallback])].map((id) => getProduct(id)!).filter((p) => p && !p.combo?.pick && p.variants.some((v) => v.inStock)).slice(0, 3);
   }, [cart]);
 
   const bulk = cart.some((c) => sizeToGrams(c.size) * c.qty > siteConfig.bulkUpsellGrams);
@@ -97,11 +127,11 @@ export function CartDrawer() {
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-medium leading-snug">{p.name}</p>
-                      <button onClick={() => remove(c.key)} aria-label={`Remove ${p.name}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-dim hover:bg-surface-2 hover:text-red-glow"><TrashIcon size={18} /></button>
+                      <button onClick={() => removeLine(c.key, c.id, c.size, c.qty)} aria-label={`Remove ${p.name}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-dim hover:bg-surface-2 hover:text-red-glow"><TrashIcon size={18} /></button>
                     </div>
                     <p className="text-sm text-muted">{c.size}{c.picks && ` · ${c.picks.map((id) => getProduct(id)?.name.replace(/ Masala$/, "")).join(", ")}`}</p>
                     <div className="mt-1 flex items-center justify-between">
-                      <QtyStepper small qty={c.qty} onChange={(n) => setQty(c.key, n)} label={p.name} />
+                      <QtyStepper small qty={c.qty} onChange={(n) => changeQty(c.key, c.id, c.size, c.qty, n)} label={p.name} />
                       <span className="price">{up ? formatINR(up.price * c.qty) : "—"}</span>
                     </div>
                   </div>
@@ -111,15 +141,15 @@ export function CartDrawer() {
             {bulk && <li className="py-3"><Link href="/wholesale#enquiry" onClick={close} className="block rounded-2xl border border-red-glow/40 bg-red/20 px-4 py-3 text-sm font-semibold text-text">{en.cart.bulk}</Link></li>}
             {suggestions.length > 0 && (
               <li className="py-4">
-                <p className="mb-3 text-sm font-semibold">{en.cart.goesWell}</p>
+                <p className="mb-3 text-sm font-semibold">Frequently bought together</p>
                 <div className="grid gap-2">
                   {suggestions.map((p) => {
-                    const v = p.variants.find((x) => x.inStock) || p.variants[0];
+                    const v = p.variants.find((x) => x.inStock)!;
                     return (
                       <div key={p.id} className="glass flex items-center gap-3 rounded-2xl p-2">
                         <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl"><MediaSlot id={productSlot(p.slug)} fill compact reveal={false} label={p.name} sizes="56px" /></span>
-                        <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{p.name}</p><p className="text-sm"><span className="price">{formatINR(v.price)}</span> <span className="text-muted">· {v.size}</span></p></div>
-                        <button onClick={() => add(p.id, v.size, 1, { openDrawer: false })} aria-label={`Add ${p.name}`} className="btn btn-primary h-10 shrink-0 px-4 text-sm"><PlusIcon size={16} /> Add</button>
+                        <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{p.name}</p><p className="text-sm"><span className="price">{formatINR(unitPrice(p, v.size)?.price || v.price)}</span> <span className="text-muted">· {v.size}</span></p></div>
+                        <button onClick={() => add(p.id, v.size, 1, { openDrawer: false, list: "cart_fbt" })} aria-label={`Add ${p.name} (${v.size}) to cart`} className="btn btn-primary h-11 shrink-0 px-4 text-sm"><PlusIcon size={16} /> Add</button>
                       </div>
                     );
                   })}

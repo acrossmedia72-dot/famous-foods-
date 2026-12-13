@@ -1,4 +1,6 @@
 "use client";
+import { track } from "@/lib/analytics";
+import { getProduct, getCategory } from "@/lib/catalog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cx } from "@/lib/format";
@@ -31,11 +33,23 @@ export function MobileBottomNav() {
 
 export function WhatsAppFloat() {
   const path = usePathname();
-  if (path === "/checkout") return null;
+  if (path.startsWith("/checkout")) return null;
+  // Pre-filled message names the page or product the visitor is looking at.
+  const slug = path.startsWith("/product/") ? path.split("/")[2] : "";
+  const prod = slug ? getProduct(slug) : undefined;
+  const msg = prod ? `Hi Famous Foods, I have a question about ${prod.name} (${siteConfig.url}${path}).`
+    : path === "/" ? en.wa.question
+    : `Hi Famous Foods, I have a question (I'm on the ${pageName(path)} page).`;
   return (
-    <a href={waLink(en.wa.question, siteConfig.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label="Chat with Famous Foods on WhatsApp"
+    <a href={waLink(msg, siteConfig.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label="Chat with Famous Foods on WhatsApp"
+      onClick={() => track("whatsapp_click", { location: "float", page: path, product_id: prod?.id })}
       className={cx("wa-pulse fixed right-4 z-[54] grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-lg transition hover:scale-105 lg:bottom-6 lg:right-6", path.startsWith("/product/") ? "bottom-24" : "bottom-5")}>
       <WhatsAppIcon size={30} />
     </a>
   );
+}
+function pageName(path: string) {
+  const seg = path.split("/").filter(Boolean);
+  if (seg[0] === "shop" && seg[1]) return (getCategory(seg[1])?.name || seg[1]) + " shop";
+  return seg.map((x) => x.replace(/-/g, " ")).join(" / ") || "home";
 }

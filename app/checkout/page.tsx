@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, TrustBadges } from "@/components/ui/brand";
+import { Container } from "@/components/ui/brand";
 import { CheckoutClient } from "@/components/checkout/CheckoutClient";
 import { paymentMode } from "@/lib/server/env";
 
@@ -16,8 +16,7 @@ export default function Page() {
         </p>
       )}
       <p className="eyebrow">Secure checkout</p>
-      <h1 className="mb-3 mt-1 text-[clamp(32px,4vw,46px)]">Checkout</h1>
-      <TrustBadges className="mb-8" />
+      <h1 className="mb-6 mt-1 text-[clamp(32px,4vw,46px)]">Checkout</h1>
       <CheckoutClient />
     </Container>
   );

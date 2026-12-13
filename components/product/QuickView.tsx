@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { productSlot } from "@/lib/mediaSlots";
 import { ratingFor } from "@/lib/trust";
@@ -21,7 +22,7 @@ export function QuickView() {
   const [size, setSize] = useState("");
   const imgRef = useRef<HTMLDivElement>(null);
   const add = useAddToCart();
-  useEffect(() => { if (p) setSize((p.variants.find((v) => v.inStock) || p.variants[0]).size); }, [p]);
+  useEffect(() => { if (p) { setSize((p.variants.find((v) => v.inStock) || p.variants[0]).size); track("quick_view", { product_id: p.id, items: [{ item_id: p.id, item_name: p.name }] }); } }, [p]);
   if (!p) return null;
   const price = unitPrice(p, size || p.variants[0].size);
   const close = () => setUI({ quickView: null });

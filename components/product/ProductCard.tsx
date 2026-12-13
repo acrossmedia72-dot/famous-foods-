@@ -8,6 +8,7 @@ import { badgesFor } from "@/lib/badges";
 import { useHydrated, useShop } from "@/lib/store";
 import { useAddToCart } from "@/lib/useAddToCart";
 import { track } from "@/lib/analytics";
+import { saveLead } from "@/lib/forms";
 import { waLink } from "@/lib/whatsapp";
 import { Stars, VegDot, savePct } from "@/components/ui/brand";
 import { HeartIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
@@ -108,7 +109,7 @@ export function ProductCard({ product, priority, list }: { product: Product; pri
           )}
         </p>
         {!variant.inStock ? (
-          <a href={waLink(`Hi Famous Foods, please notify me when ${product.name} (${variant.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" onClick={() => { track("notify_back_in_stock", { items: [{ item_id: product.id, item_variant: variant.size }] }); track("whatsapp_click", { location: "card_notify" }); }} className="btn btn-ghost h-11 w-full text-sm">Notify me on WhatsApp</a>
+          <a href={waLink(`Hi Famous Foods, please notify me when ${product.name} (${variant.size}) is back in stock.`)} target="_blank" rel="noopener noreferrer" onClick={() => { track("notify_back_in_stock", { product_id: product.id, items: [{ item_id: product.id, item_variant: variant.size }] }); track("whatsapp_click", { location: "card_notify" }); saveLead({ type: "back_in_stock", data: { product_id: product.id, product: product.name, size: variant.size } }); }} className="btn btn-ghost h-11 w-full text-sm">Notify me on WhatsApp</a>
         ) : needsPicks ? (
           <Link href={href} onClick={select} className="btn btn-primary h-11 w-full text-sm">Choose masalas</Link>
         ) : hydrated && line ? (

@@ -48,7 +48,7 @@ export default function WholesalePage() {
             </div>
           </div>
           <div className="overflow-hidden rounded-[20px] border border-line">
-            <MediaSlot id="WHOLESALE-HERO" ratio="4:3" priority alt="Bulk tubs of birista, ginger garlic paste and masala ready for restaurant supply" sizes="(max-width:1024px) 100vw, 560px" />
+            <MediaSlot id="WHOLESALE-HERO" ratio="4:3" priority label="Wholesale – bulk packs" alt="Bulk tubs of birista, ginger garlic paste and masala ready for restaurant supply" sizes="(max-width:1024px) 100vw, 560px" />
           </div>
         </Container>
       </section>

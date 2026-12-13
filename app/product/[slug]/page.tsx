@@ -74,7 +74,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
           <h2 className="h-section mb-8">Cook with {p.name.replace(/\s*\(.*\)/, "")}</h2>
           <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
             <div className="max-w-md"><RecipeCard r={recipe} /></div>
-            <div className="hidden overflow-hidden rounded-2xl border border-line md:block"><MediaSlot id={productSlot(p.slug, 2)} ratio="4:3" alt={`${p.name} in use`} sizes="50vw" /></div>
+            <div className="hidden overflow-hidden rounded-2xl border border-line md:block"><MediaSlot id={productSlot(p.slug, 2)} ratio="4:3" label={`${p.name} – in use`} alt={`${p.name} in use`} sizes="50vw" /></div>
           </div>
         </section>
       )}

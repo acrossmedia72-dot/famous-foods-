@@ -19,7 +19,7 @@ export function CategoryTiles() {
         <li key={t.label} className="w-[30vw] min-w-[108px] max-w-[150px] shrink-0 snap-start sm:w-auto sm:max-w-none">
           <Link href={t.href} className="card-hover group block text-center">
             <span className="block overflow-hidden rounded-t-full rounded-b-2xl border border-line bg-beige">
-              <MediaSlot id={t.slot} ratio="3:4" alt={`${t.label} — shop the range`} sizes="160px" />
+              <MediaSlot id={t.slot} ratio="3:4" label={`${t.label} – category`} alt={`${t.label} — shop the range`} sizes="160px" />
             </span>
             <span className="mt-3 block font-display text-lg font-medium text-ink group-hover:text-primary">{t.label}</span>
           </Link>

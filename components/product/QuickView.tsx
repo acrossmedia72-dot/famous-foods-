@@ -27,7 +27,7 @@ export function QuickView() {
   return (
     <Dialog open onClose={close} label={`Quick view: ${p.name}`} className="card w-[min(920px,94vw)] overflow-hidden rounded-2xl">
       <div className="grid md:grid-cols-2">
-        <div ref={imgRef} className="relative overflow-hidden"><MediaSlot id={productSlot(p.slug)} ratio="4:5" reveal={false} label="Pack shot" alt={`${p.name} pack`} sizes="460px" /></div>
+        <div ref={imgRef} className="relative overflow-hidden"><MediaSlot id={productSlot(p.slug)} ratio="4:5" reveal={false} label={`${p.name} – pack shot`} alt={`${p.name} pack`} sizes="460px" /></div>
         <div className="flex flex-col gap-4 p-6 sm:p-8">
           <button onClick={close} aria-label="Close quick view" className="ml-auto grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2"><CloseIcon /></button>
           <div className="flex items-center gap-2"><VegDot veg={p.isVeg} /><Stars rating={p.rating} count={p.reviewCount} /></div>

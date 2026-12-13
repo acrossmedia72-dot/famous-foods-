@@ -28,7 +28,7 @@ export function Hero() {
         </div>
         <div className="order-1 lg:order-2">
           <div className="overflow-hidden rounded-[24px] border border-line bg-beige">
-            <MediaSlot id="HERO-IMAGE" ratio="4:3" priority alt="Famous Foods bestsellers: desi cow ghee, ginger garlic paste and masala packs on a beige surface" sizes="(max-width:1024px) 100vw, 560px" />
+            <MediaSlot id="HERO-IMAGE" ratio="4:3" priority label="Hero image – bestsellers together" alt="Famous Foods bestsellers: desi cow ghee, ginger garlic paste and masala packs on a beige surface" sizes="(max-width:1024px) 100vw, 560px" />
           </div>
         </div>
       </Container>

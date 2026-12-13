@@ -32,7 +32,7 @@ function Gallery({ slug, name }: { slug: string; name: string }) {
         <div ref={strip} onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex snap-x snap-mandatory overflow-x-auto no-scrollbar">
           {slots.map((n) => (
             <div key={n} className="w-full shrink-0 snap-center">
-              <MediaSlot id={productSlot(slug, n)} type={n === 4 ? "video" : "image"} ratio="1:1" priority={n === 1} alt={n === 1 ? `${name} pack` : `${name} — ${labels[n - 1].toLowerCase()} photo`} sizes="(max-width:1024px) 100vw, 560px" />
+              <MediaSlot id={productSlot(slug, n)} type={n === 4 ? "video" : "image"} ratio="1:1" priority={n === 1} label={`${name} – ${n === 1 ? "pack shot" : labels[n - 1].toLowerCase()}`} alt={n === 1 ? `${name} pack` : `${name} — ${labels[n - 1].toLowerCase()} photo`} sizes="(max-width:1024px) 100vw, 560px" />
             </div>
           ))}
         </div>

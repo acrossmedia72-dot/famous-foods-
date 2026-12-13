@@ -73,7 +73,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
       <div ref={imgRef} className="relative overflow-hidden">
         <Link href={href} aria-label={product.name} className="block">
-          <MediaSlot id={productSlot(product.slug)} ratio="1:1" priority={priority} alt={`${product.name} pack`} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" />
+          <MediaSlot id={productSlot(product.slug)} ratio="1:1" priority={priority} label={`${product.name} – pack shot`} alt={`${product.name} pack`} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px" />
         </Link>
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
           {save > 0 && <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold leading-none text-white">{save}% off</span>}

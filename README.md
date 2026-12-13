@@ -174,7 +174,7 @@ The free tier is enough to start.
 - **Fonts**: Fraunces (headings, 500–600), DM Sans (body/UI, 16px+), Tiro Devanagari Hindi (one decorative word per section at most). All are self-hosted via `next/font`.
 - **Components**: pill buttons (`btn btn-primary`, `btn btn-outline`, `btn btn-ghost`), cards (`card card-hover`: lifts slightly, image zooms 3%), 12–16px corners, 1200px max width, section spacing 80px desktop / 48px mobile.
 - **No** dark theme, gradients, glass, glows, numbered labels, marquees, counters or scroll animations.
-- **Photos**: until a real photo is set for a slot in `data/media.ts`, the slot shows a warm placeholder illustration (made by `scripts/generate-fallback-art.mjs` into `public/images/`). Real photos are served as WebP/AVIF and lazy-loaded by `next/image`.
+- **Photos**: a slot with no file in `data/media.ts` shows a clean empty placeholder (beige box, image icon, slot label) at the final aspect ratio. Real photos are served as WebP/AVIF and lazy-loaded by `next/image`.
 - **Real-only content**: reviews and business testimonials marked `"sample": true`, and clients marked `"placeholder": true`, are hidden automatically. Their sections appear once you add real entries.
 
 ---
@@ -194,6 +194,5 @@ scripts/             seed, media-slot list generator, order sanity test
 ```
 
 Useful scripts:
-- `node scripts/generate-fallback-art.mjs` regenerates the placeholder illustrations in `public/images/` (shown only for slots without a real photo).
 - `node scripts/generate-media-slots.mjs` regenerates `MEDIA-SLOTS.md` and adds any new slot ids to `data/media.ts` (it keeps the paths you already filled). Run it after adding products, recipes or clients.
 - `npx tsx scripts/test-order.ts` prints a sample owner WhatsApp message.

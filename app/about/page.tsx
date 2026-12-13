@@ -36,7 +36,7 @@ export default function AboutPage() {
             <p className="mt-5 max-w-xl text-lg text-muted">We are a family spice shop from Mira Road. Restaurants trust us for consistency; families trust us for taste. Both get exactly the same batches.</p>
           </div>
           <div className="overflow-hidden rounded-[20px] border border-line">
-            <MediaSlot id="ABOUT-SHOP" ratio="4:3" priority alt="The Famous Foods shop counter in Naya Nagar, Mira Road" sizes="(max-width:1024px) 100vw, 560px" />
+            <MediaSlot id="ABOUT-SHOP" ratio="4:3" priority label="Shop counter" alt="The Famous Foods shop counter in Naya Nagar, Mira Road" sizes="(max-width:1024px) 100vw, 560px" />
           </div>
         </Container>
       </section>
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <div className="grid gap-5 md:grid-cols-3">
             {process.map((s, i) => (
               <figure key={s.id} className="card overflow-hidden rounded-2xl">
-                <MediaSlot id={s.id} type="video" ratio="4:3" alt={s.title} sizes="(max-width:768px) 100vw, 380px" />
+                <MediaSlot id={s.id} type="video" ratio="4:3" label={`${s.title} – process`} alt={s.title} sizes="(max-width:768px) 100vw, 380px" />
                 <figcaption className="p-5"><p className="text-sm font-semibold text-second-text">Step {i + 1}</p><h3 className="mt-1 text-xl">{s.title}</h3><p className="mt-1.5 text-[15px] text-muted">{s.text}</p></figcaption>
               </figure>
             ))}
@@ -78,7 +78,7 @@ export default function AboutPage() {
             {[{ id: "ABOUT-FOUNDER", name: "[Founder name]", role: "Founder", quote: "“If a chef can taste the difference, so can your family. That's why we never cut corners.” (Owner: replace with a real quote.)" },
               { id: "ABOUT-NEXTGEN", name: "[Son / daughter name]", role: "Next generation", quote: "“I grew up behind this counter. Now I want every home in India to taste what our restaurant clients taste.” (Owner: replace.)" }].map((m) => (
               <figure key={m.role} className="card grid overflow-hidden rounded-2xl sm:grid-cols-[200px_1fr]">
-                <MediaSlot id={m.id} ratio="4:5" alt={`${m.role} of Famous Foods`} sizes="200px" />
+                <MediaSlot id={m.id} ratio="4:5" label={`${m.role} portrait`} alt={`${m.role} of Famous Foods`} sizes="200px" />
                 <div className="flex flex-col justify-between p-6">
                   <blockquote className="font-display text-xl leading-snug text-ink">{m.quote}</blockquote>
                   <figcaption className="mt-4 text-sm"><b>{m.name}</b> · <span className="text-muted">{m.role}</span></figcaption>
@@ -107,7 +107,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[["PROCESS-01", "Sourcing", "Whole spices from trusted mandis, checked by hand."], ["PROCESS-02", "Cleaning", "Garlic and ginger peeled and washed in a dedicated area."], ["PROCESS-03", "Grinding & frying", "Roasted, ground and fried in small batches."], ["PROCESS-04", "Packing", "Hygienically packed and sealed, with batch and date codes."]].map(([id, t, d]) => (
               <figure key={t}>
-                <div className="overflow-hidden rounded-2xl border border-line"><MediaSlot id={id} ratio="1:1" alt={t} sizes="(max-width:1024px) 50vw, 280px" /></div>
+                <div className="overflow-hidden rounded-2xl border border-line"><MediaSlot id={id} ratio="1:1" label={`${t} photo`} alt={t} sizes="(max-width:1024px) 50vw, 280px" /></div>
                 <figcaption className="mt-3"><b className="font-semibold">{t}</b><p className="text-sm text-muted">{d}</p></figcaption>
               </figure>
             ))}

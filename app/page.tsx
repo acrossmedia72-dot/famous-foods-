@@ -56,7 +56,7 @@ export default function Home() {
         <Container>
           <div className="grid overflow-hidden rounded-[20px] border border-line bg-beige md:grid-cols-2">
             <div className="relative min-h-[260px]">
-              <MediaSlot id="KIT-BIRYANI" fill alt="The Biryani Kit: biryani masala, birista, ginger garlic paste and desi ghee" sizes="(max-width:768px) 100vw, 600px" />
+              <MediaSlot id="KIT-BIRYANI" fill label="Biryani Kit – contents" alt="The Biryani Kit: biryani masala, birista, ginger garlic paste and desi ghee" sizes="(max-width:768px) 100vw, 600px" />
             </div>
             <div className="p-6 sm:p-10">
               <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Save {savePct(kitPrice.price, kitPrice.mrp)}%</span>
@@ -113,7 +113,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="overflow-hidden rounded-[20px] border border-line">
-            <MediaSlot id="HOME-KITCHEN" ratio="4:3" alt="Masalas being prepared in small batches in the Famous Foods kitchen" sizes="(max-width:768px) 100vw, 560px" />
+            <MediaSlot id="HOME-KITCHEN" ratio="4:3" label="Kitchen / process photo" alt="Masalas being prepared in small batches in the Famous Foods kitchen" sizes="(max-width:768px) 100vw, 560px" />
           </div>
         </Container>
       </section>

@@ -14,8 +14,9 @@ import { useAddToCart } from "@/lib/useAddToCart";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/whatsapp";
 import { siteConfig } from "@/site.config";
-import { Badge, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
+import { Badge, ComboPrice, Stars, TrustBadges, VegDot, savePct } from "@/components/ui/brand";
 import { media } from "@/data/media";
+import { ratingFor } from "@/lib/trust";
 import { ClockIcon, LeafIcon, PinIcon, ShareIcon, TruckIcon, UsersIcon, BoxIcon } from "@/components/ui/icons";
 import { QtyStepper, SizePills, WishButton } from "./ProductCard";
 import { ComboPicker } from "./ComboPicker";
@@ -91,6 +92,7 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
     io.observe(el); return () => io.disconnect();
   }, []);
   const save = price ? savePct(price.price, price.mrp) : 0;
+  const rating = ratingFor(p);
   const share = `${p.name} from Famous Foods — ${p.tagline}. ${siteConfig.url}/product/${p.slug}`;
 
   return (
@@ -106,14 +108,16 @@ export function ProductDetail({ product: p, children }: { product: Product; chil
           </div>
           <h1 className="mt-3 text-[clamp(28px,3.6vw,42px)]">{p.name}</h1>
           <p className="mt-2 text-lg text-muted">{p.tagline}</p>
-          <a href="#reviews" className="mt-3 inline-block"><Stars rating={p.rating} count={p.reviewCount} size={16} /></a>
+          {rating && <a href="#reviews" className="mt-3 inline-block"><Stars rating={rating.rating} count={rating.count} size={16} /></a>}
 
           {!needsPicks && (
             <>
+              {p.combo && price ? <ComboPrice className="mt-5" price={price.price} mrp={price.mrp} separately={price.separately} /> : (
               <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="price text-[2rem] leading-none">{price && formatINR(price.price)}</span>
                 {save > 0 && <><span className="text-lg text-muted line-through">MRP {formatINR(price!.mrp)}</span><span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-white">{save}% off · you save {formatINR(price!.mrp - price!.price)}</span></>}
               </div>
+              )}
               <p className="mt-1 text-sm text-muted">Inclusive of all taxes</p>
               <div className="mt-6"><p className="mb-2.5 text-sm font-semibold">Pack size</p><SizePills product={p} size={size} setSize={(s) => { setSize(s); setQty(1); }} /></div>
               {v.lowStock && v.inStock && <p className="mt-3 text-sm font-semibold text-primary">Only a few left in {v.size} — order soon.</p>}

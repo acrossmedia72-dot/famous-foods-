@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getProduct, productsInCategory } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import { unitPrice } from "@/lib/pricing";
-import { Container, PageHero, Badge, SectionHeading } from "@/components/ui/brand";
+import { ComboPrice, Container, PageHero, Badge, SectionHeading } from "@/components/ui/brand";
 import { ComboPicker } from "@/components/product/ComboPicker";
 import { AddAllButton } from "@/components/product/AddAll";
 import { Reveal } from "@/components/ui/motion";
@@ -36,7 +36,7 @@ export default function CombosPage() {
                     <h2 className={cx("mt-4 leading-[0.95] text-text", i === 0 ? "text-[clamp(30px,3.4vw,48px)]" : "text-2xl")}><Link href={`/product/${c.slug}`} className="hover:text-blue-glow">{c.name}</Link></h2>
                     <p className="mt-2 text-dim">{c.description}</p>
                     {c.combo?.fixed.length ? <ul className="diamond-bullet mt-3 space-y-1 text-sm">{c.combo.fixed.map((f) => <li key={f.id}>{getProduct(f.id)?.name} {f.size}</li>)}{c.combo.pick && <li>+ any {c.combo.pick.count} masalas of your choice</li>}</ul> : null}
-                    <p className="mt-auto pt-5 text-3xl">{c.combo?.pick && <span className="mono-label mr-1 text-[10px] text-dim">from</span>}<span className="price">{formatINR(price.price)}</span> <span className="price text-sm text-dim line-through">{formatINR(price.mrp)}</span></p>
+                    <ComboPrice className="mt-auto pt-5" from={!!c.combo?.pick} price={price.price} mrp={price.mrp} separately={price.separately} />
                     <div className="mt-4">
                       {c.combo?.pick ? <Link href={`/product/${c.slug}`} className="btn btn-red inline-flex h-12 items-center rounded-full px-6 font-semibold">Choose your masalas</Link>
                         : <AddAllButton items={[{ id: c.id, size: c.variants[0].size }]} label={c.gift ? "Add hamper to cart" : "Add kit to cart"} />}

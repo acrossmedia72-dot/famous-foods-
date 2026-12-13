@@ -11,6 +11,7 @@ import { WishlistDrawer } from "@/components/layout/Wishlist";
 import { QuickView } from "@/components/product/QuickView";
 import { ConsentAndAnalytics, StoreHydrator, WelcomePopup } from "@/components/layout/Extras";
 import { JsonLd, localBusinessLd, orgLd } from "@/components/JsonLd";
+import { DevPlaceholderWarning } from "@/components/DevPlaceholderWarning";
 
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-fraunces", display: "swap" });
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans", display: "swap" });
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WelcomePopup />
         <ConsentAndAnalytics />
         <StoreHydrator />
+        <DevPlaceholderWarning />
         <JsonLd data={[orgLd(), localBusinessLd()]} />
       </body>
     </html>

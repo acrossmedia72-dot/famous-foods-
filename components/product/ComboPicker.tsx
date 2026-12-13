@@ -7,7 +7,7 @@ import { products } from "@/lib/catalog";
 import { cx, formatINR } from "@/lib/format";
 import { unitPrice } from "@/lib/pricing";
 import { useAddToCart } from "@/lib/useAddToCart";
-import { VegDot } from "@/components/ui/brand";
+import { ComboPrice, VegDot } from "@/components/ui/brand";
 
 export function ComboPicker({ combo }: { combo: Product }) {
   const pick = combo.combo!.pick!;
@@ -58,7 +58,7 @@ export function ComboPicker({ combo }: { combo: Product }) {
         })}
       </ul>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <p className="text-3xl">{price ? <><span className="price">{formatINR(price.price)}</span> <span className="price text-sm text-dim line-through">{formatINR(price.mrp)}</span></> : <span className="text-base font-semibold text-dim">Choose {pick.count - chosen.length} more</span>}</p>
+        {price ? <ComboPrice price={price.price} mrp={price.mrp} separately={price.separately} /> : <p className="text-base font-semibold text-muted">Choose {pick.count - chosen.length} more</p>}
         <button ref={ref} disabled={!full} onClick={() => { add(combo.id, combo.variants[0].size, 1, { picks: chosen, from: ref.current }); setChosen([]); }} className="btn btn-red h-12 rounded-full px-7 font-semibold disabled:opacity-40">Add box to cart</button>
       </div>
     </div>

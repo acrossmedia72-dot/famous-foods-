@@ -12,6 +12,7 @@ import { Stars, VegDot, savePct } from "@/components/ui/brand";
 import { HeartIcon, MinusIcon, PlusIcon } from "@/components/ui/icons";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { productSlot } from "@/lib/mediaSlots";
+import { ratingFor } from "@/lib/trust";
 
 export function WishButton({ id, className }: { id: string; className?: string }) {
   const hydrated = useHydrated();
@@ -68,6 +69,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
   const href = `/product/${product.slug}`;
   const save = price ? savePct(price.price, price.mrp) : 0;
   const badge = product.badges.find((b) => !b.startsWith("Save"));
+  const rating = ratingFor(product);
 
   return (
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
@@ -86,7 +88,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           {product.category !== "combos" && <VegDot veg={product.isVeg} size={13} className="mt-[3px]" />}
           <h3 className="font-sans text-[15px] font-semibold leading-snug tracking-normal text-ink sm:text-base"><Link href={href} className="hover:text-primary">{product.name}</Link></h3>
         </div>
-        <Stars rating={product.rating} count={product.reviewCount} size={12} className="text-[13px]" />
+        {rating && <Stars rating={rating.rating} count={rating.count} size={12} className="text-[13px]" />}
         {!needsPicks && <SizePills product={product} size={size} setSize={setSize} />}
         {variant.lowStock && variant.inStock && <p className="text-xs font-medium text-primary">Only a few left in {variant.size}</p>}
         <p className="mt-auto pt-1 leading-tight">

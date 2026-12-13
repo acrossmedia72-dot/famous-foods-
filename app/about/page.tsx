@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
+import { fssaiNumber } from "@/lib/trust";
 import { Container, SectionHeading } from "@/components/ui/brand";
 import { Button } from "@/components/ui/motion";
 import { MediaSlot } from "@/components/ui/MediaSlot";
@@ -113,7 +114,7 @@ export default function AboutPage() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap gap-3">
-            {[["FSSAI Licence", siteConfig.fssai], ["GSTIN", siteConfig.gstin]].map(([l, v]) => <div key={l} className="card rounded-2xl px-5 py-4"><p className="text-xs font-semibold text-muted">{l}</p><p className="mt-1 font-semibold">{v}</p></div>)}
+            {[...(fssaiNumber() ? [["FSSAI Licence", fssaiNumber()!]] : []), ["GSTIN", siteConfig.gstin]].map(([l, v]) => <div key={l} className="card rounded-2xl px-5 py-4"><p className="text-xs font-semibold text-muted">{l}</p><p className="mt-1 font-semibold">{v}</p></div>)}
           </div>
         </Container>
       </section>

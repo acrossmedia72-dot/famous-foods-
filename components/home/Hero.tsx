@@ -1,4 +1,5 @@
 import { siteConfig } from "@/site.config";
+import { storeRating } from "@/lib/trust";
 import { Button } from "@/components/ui/motion";
 import { Container } from "@/components/ui/brand";
 import { MediaSlot } from "@/components/ui/MediaSlot";
@@ -21,7 +22,7 @@ export function Hero() {
             <Button href="/wholesale" size="lg" variant="outline">Wholesale Enquiry</Button>
           </div>
           <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted" aria-label="Why customers trust us">
-            <li className="inline-flex items-center gap-1.5"><span className="text-primary">★</span><b className="font-semibold text-ink">{siteConfig.aggregateRating.value}</b> rating</li>
+            {storeRating() && <li className="inline-flex items-center gap-1.5"><span className="text-primary">★</span><b className="font-semibold text-ink">{storeRating()!.value}</b> rating</li>}
             <li className="inline-flex items-center gap-1.5"><ShieldIcon size={17} className="text-second-text" />FSSAI certified</li>
             <li className="inline-flex items-center gap-1.5"><TruckIcon size={17} className="text-second-text" />Pan-India delivery</li>
           </ul>

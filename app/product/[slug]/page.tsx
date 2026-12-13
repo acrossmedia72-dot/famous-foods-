@@ -7,6 +7,7 @@ import { unitPrice } from "@/lib/pricing";
 import reviews from "@/data/reviews.json";
 import { siteConfig } from "@/site.config";
 import { Container, Stars } from "@/components/ui/brand";
+import { ratingFor } from "@/lib/trust";
 import { Accordion } from "@/components/ui/motion";
 import { ProductDetail, PerfectPair, RecentlyViewed } from "@/components/product/ProductDetail";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -38,12 +39,14 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const related = products.filter((x) => x.id !== p.id && (x.category === p.category || p.pairsWith.includes(x.id))).sort((a, b) => b.popularity - a.popularity).slice(0, 4);
   const recipe = recipesUsing(p.id)[0];
   const prodReviews = reviews.filter((r) => r.productId === p.id && !r.sample); // real reviews only
-  const dist = [5, 4, 3, 2, 1].map((s) => { const w = s === 5 ? (p.rating - 4) * 0.9 + 0.05 : s === 4 ? 1 - ((p.rating - 4) * 0.9 + 0.05) - 0.06 : s === 3 ? 0.04 : 0.01; return { s, pct: Math.max(0, Math.round(w * 100)) }; });
+  const rating = ratingFor(p);
+  // Rating bars only from REAL reviews (never calculated from sample numbers).
+  const dist = prodReviews.length ? [5, 4, 3, 2, 1].map((st) => ({ s: st, pct: Math.round((prodReviews.filter((r) => r.rating === st).length / prodReviews.length) * 100) })) : [];
   const crumbs = [{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: cat.short, path: `/shop/${cat.id}` }, { name: p.name, path: `/product/${p.slug}` }];
 
   const productLd = {
     "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, image: [1, 2, 3].map((n) => media[productSlot(p.slug, n as 1 | 2 | 3)]).filter((v): v is string => typeof v === "string" && !!v).map(abs).concat(abs("/images/logo-mark.svg")).slice(0, 3), sku: p.variants[0].sku, brand: { "@type": "Brand", name: "Famous Foods" }, category: cat.name,
-    aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviewCount },
+    ...(rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.rating, reviewCount: rating.count } } : {}),
     offers: p.variants.map((v) => ({ "@type": "Offer", sku: v.sku, name: `${p.name} ${v.size}`, price: unitPrice(p, v.size)?.price, priceCurrency: "INR", availability: v.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: abs(`/product/${p.slug}`), seller: { "@type": "Organization", name: "Famous Foods" } })),
   };
 
@@ -80,16 +83,20 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
       )}
 
       <section id="reviews" className="mt-16 scroll-mt-28">
-        <h2 className="h-section mb-8">Ratings &amp; reviews</h2>
-        <div className="grid gap-8 md:grid-cols-[280px_1fr]">
-          <div className="card rounded-2xl p-6">
-            <p className="font-display text-5xl text-primary">{p.rating.toFixed(1)}</p>
-            <Stars rating={p.rating} size={18} />
-            <p className="mt-1 text-sm text-dim">{p.reviewCount} ratings</p>
-            <ul className="mt-4 space-y-1.5">
-              {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-7 text-muted">{d.s}★</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-beige"><span className="block h-full rounded-full bg-primary" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-dim">{d.pct}%</span></li>)}
-            </ul>
-          </div>
+        <h2 className="h-section mb-8">{rating ? "Ratings & reviews" : "Reviews"}</h2>
+        <div className={rating ? "grid gap-8 md:grid-cols-[280px_1fr]" : ""}>
+          {rating && (
+            <div className="card rounded-2xl p-6">
+              <p className="font-display text-5xl text-primary">{rating.rating.toFixed(1)}</p>
+              <Stars rating={rating.rating} size={18} />
+              <p className="mt-1 text-sm text-muted">{rating.count} rating{rating.count === 1 ? "" : "s"}</p>
+              {dist.length > 0 && (
+                <ul className="mt-4 space-y-1.5">
+                  {dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-sm"><span className="w-7 text-muted">{d.s}★</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-beige"><span className="block h-full rounded-full bg-primary" style={{ width: `${d.pct}%` }} /></span><span className="w-9 text-right text-muted">{d.pct}%</span></li>)}
+                </ul>
+              )}
+            </div>
+          )}
           <div className="space-y-4">
             {prodReviews.length ? prodReviews.map((r, i) => (
               <figure key={i} className="card rounded-2xl p-5">

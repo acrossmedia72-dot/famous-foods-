@@ -24,6 +24,11 @@ async function makeRunner(): Promise<Runner> {
   if (dbKind() === "neon") {
     const { neon } = await import("@neondatabase/serverless");
     const sql = neon(process.env.DATABASE_URL!);
+    // Create tables on first connection (every statement is idempotent), so a freshly
+    // provisioned Neon database works without running `npm run db:migrate` by hand.
+    for (const stmt of SCHEMA.split(";").map((s) => s.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean)) {
+      await sql.query(stmt);
+    }
     return async (text, params = []) => (await sql.query(text, params)) as Row[];
   }
   const { PGlite } = await import("@electric-sql/pglite");

@@ -1,8 +1,8 @@
 [
-  { "name": "Sample Reviewer A", "city": "Pune", "rating": 5, "product": "Golden Birista", "productId": "golden-birista", "quote": "SAMPLE REVIEW — Crisp, evenly golden, zero bitterness. My biryani finally smells like the ones we order.", "sample": true },
+  { "name": "Sample Reviewer A", "city": "Pune", "rating": 5, "product": "Fried Onion (Birista)", "productId": "golden-birista", "quote": "SAMPLE REVIEW — Crisp, evenly golden, zero bitterness. My biryani finally smells like the ones we order.", "sample": true },
   { "name": "Sample Reviewer B", "city": "Bengaluru", "rating": 5, "product": "Pure Desi Cow Ghee", "productId": "pure-desi-cow-ghee", "quote": "SAMPLE REVIEW — Danedar and fragrant. Reminds me of the ghee my nani made.", "sample": true },
-  { "name": "Sample Reviewer C", "city": "Hyderabad", "rating": 5, "product": "Chicken Dum Biryani Masala", "productId": "chicken-dum-biryani-masala", "quote": "SAMPLE REVIEW — Measured perfectly. One pack, 1kg chicken, a proper dum biryani.", "sample": true },
-  { "name": "Sample Reviewer D", "city": "Mumbai", "rating": 4, "product": "Classic Ginger Garlic Paste", "productId": "ginger-garlic-paste", "quote": "SAMPLE REVIEW — Tastes freshly ground. Saves me twenty minutes every evening.", "sample": true },
-  { "name": "Sample Reviewer E", "city": "Delhi", "rating": 5, "product": "Strong CTC Chai Patti", "productId": "strong-ctc-chai-patti", "quote": "SAMPLE REVIEW — Kadak colour in two boils. Office chai sorted.", "sample": true },
+  { "name": "Sample Reviewer C", "city": "Hyderabad", "rating": 5, "product": "Mutton / Chicken Biryani Masala", "productId": "mutton-chicken-biryani-masala", "quote": "SAMPLE REVIEW — Measured perfectly. One pack, 1kg chicken, a proper dum biryani.", "sample": true },
+  { "name": "Sample Reviewer D", "city": "Mumbai", "rating": 4, "product": "Ginger Garlic Paste", "productId": "ginger-garlic-paste", "quote": "SAMPLE REVIEW — Tastes freshly ground. Saves me twenty minutes every evening.", "sample": true },
+  { "name": "Sample Reviewer E", "city": "Delhi", "rating": 5, "product": "Chai Patti", "productId": "strong-ctc-chai-patti", "quote": "SAMPLE REVIEW — Kadak colour in two boils. Office chai sorted.", "sample": true },
   { "name": "Sample Reviewer F", "city": "Surat", "rating": 5, "product": "Mango Pickle", "productId": "mango-pickle", "quote": "SAMPLE REVIEW — Just the right amount of oil and heat. Ghar ka swaad.", "sample": true }
 ]

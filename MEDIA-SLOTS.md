@@ -11,7 +11,7 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `HERO-IMAGE` | Home — hero | image | 4:5 | Bestsellers styled together (ghee jar, ginger garlic paste, masala packs) on a beige surface, soft daylight |
 | `HOME-KITCHEN` | Home — why Famous Foods | image | 4:5 | Real kitchen / process photo: masala being roasted or packed in the shop |
 | `CAT-GGP` | Home — shop by category · shop menu | image | 3:4 | Ginger Garlic Paste: moody top-down shot on stone/brass |
-| `CAT-BIRISTA` | Home — shop by category · shop menu | image | 3:4 | Fresh Fried Onions (Birista): moody top-down shot on stone/brass |
+| `CAT-BIRISTA` | Home — shop by category · shop menu | image | 3:4 | Fried Onion (Birista): moody top-down shot on stone/brass |
 | `CAT-VEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
 | `CAT-NONVEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Non-Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
 | `CAT-PICKLES` | Home — shop by category · shop menu | image | 3:4 | Pickles: moody top-down shot on stone/brass |
@@ -49,14 +49,86 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `RECIPE-PUNJABI-CHOLE` | Recipes — Punjabi Chole | image | 4:3 | Punjabi Chole, plated top-down with steam |
 | `RECIPE-BUTTER-CHICKEN` | Recipes — Butter Chicken | image | 4:3 | Butter Chicken, plated top-down with steam |
 | `RECIPE-VEG-DUM-BIRYANI` | Recipes — Veg Dum Biryani | image | 4:3 | Veg Dum Biryani, plated top-down with steam |
-| `PRODUCT-GINGER-GARLIC-PASTE-1` | Product — Classic Ginger Garlic Paste | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-GINGER-GARLIC-PASTE-2` | Product — Classic Ginger Garlic Paste | image | 4:5 | Product in use / plated |
-| `PRODUCT-GINGER-GARLIC-PASTE-3` | Product — Classic Ginger Garlic Paste | image | 4:5 | Close-up texture |
-| `PRODUCT-GINGER-GARLIC-PASTE-4` | Product — Classic Ginger Garlic Paste | video | 4:5 | Optional 10s video |
-| `PRODUCT-GOLDEN-BIRISTA-1` | Product — Golden Birista (Fresh Fried Onions) | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-GOLDEN-BIRISTA-2` | Product — Golden Birista (Fresh Fried Onions) | image | 4:5 | Product in use / plated |
-| `PRODUCT-GOLDEN-BIRISTA-3` | Product — Golden Birista (Fresh Fried Onions) | image | 4:5 | Close-up texture |
-| `PRODUCT-GOLDEN-BIRISTA-4` | Product — Golden Birista (Fresh Fried Onions) | video | 4:5 | Optional 10s video |
+| `PRODUCT-GINGER-GARLIC-PASTE-1` | Product — Ginger Garlic Paste | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-GINGER-GARLIC-PASTE-2` | Product — Ginger Garlic Paste | image | 4:5 | Product in use / plated |
+| `PRODUCT-GINGER-GARLIC-PASTE-3` | Product — Ginger Garlic Paste | image | 4:5 | Close-up texture |
+| `PRODUCT-GINGER-GARLIC-PASTE-4` | Product — Ginger Garlic Paste | video | 4:5 | Optional 10s video |
+| `PRODUCT-GOLDEN-BIRISTA-1` | Product — Fried Onion (Birista) | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-GOLDEN-BIRISTA-2` | Product — Fried Onion (Birista) | image | 4:5 | Product in use / plated |
+| `PRODUCT-GOLDEN-BIRISTA-3` | Product — Fried Onion (Birista) | image | 4:5 | Close-up texture |
+| `PRODUCT-GOLDEN-BIRISTA-4` | Product — Fried Onion (Birista) | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHICKEN-ANGARA-MASALA-1` | Product — Chicken Angara Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHICKEN-ANGARA-MASALA-2` | Product — Chicken Angara Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHICKEN-ANGARA-MASALA-3` | Product — Chicken Angara Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHICKEN-ANGARA-MASALA-4` | Product — Chicken Angara Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-BUTTER-CHICKEN-MASALA-1` | Product — Butter Chicken Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-BUTTER-CHICKEN-MASALA-2` | Product — Butter Chicken Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-BUTTER-CHICKEN-MASALA-3` | Product — Butter Chicken Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-BUTTER-CHICKEN-MASALA-4` | Product — Butter Chicken Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-ACHARI-CHICKEN-MASALA-1` | Product — Achari Chicken Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-ACHARI-CHICKEN-MASALA-2` | Product — Achari Chicken Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-ACHARI-CHICKEN-MASALA-3` | Product — Achari Chicken Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-ACHARI-CHICKEN-MASALA-4` | Product — Achari Chicken Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-AFGHANI-CHICKEN-MASALA-1` | Product — Afghani Chicken Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-AFGHANI-CHICKEN-MASALA-2` | Product — Afghani Chicken Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-AFGHANI-CHICKEN-MASALA-3` | Product — Afghani Chicken Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-AFGHANI-CHICKEN-MASALA-4` | Product — Afghani Chicken Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-1` | Product — Mutton / Chicken Biryani Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-2` | Product — Mutton / Chicken Biryani Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-3` | Product — Mutton / Chicken Biryani Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-4` | Product — Mutton / Chicken Biryani Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHICKEN-CHANGEZI-MASALA-1` | Product — Chicken Changezi Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHICKEN-CHANGEZI-MASALA-2` | Product — Chicken Changezi Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHICKEN-CHANGEZI-MASALA-3` | Product — Chicken Changezi Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHICKEN-CHANGEZI-MASALA-4` | Product — Chicken Changezi Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHICKEN-FRY-MASALA-1` | Product — Chicken Fry Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHICKEN-FRY-MASALA-2` | Product — Chicken Fry Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHICKEN-FRY-MASALA-3` | Product — Chicken Fry Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHICKEN-FRY-MASALA-4` | Product — Chicken Fry Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHICKEN-KOLHAPURI-MASALA-1` | Product — Chicken Kolhapuri Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHICKEN-KOLHAPURI-MASALA-2` | Product — Chicken Kolhapuri Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHICKEN-KOLHAPURI-MASALA-3` | Product — Chicken Kolhapuri Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHICKEN-KOLHAPURI-MASALA-4` | Product — Chicken Kolhapuri Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-DAL-GOSHT-MASALA-1` | Product — Dal Gosht Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-DAL-GOSHT-MASALA-2` | Product — Dal Gosht Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-DAL-GOSHT-MASALA-3` | Product — Dal Gosht Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-DAL-GOSHT-MASALA-4` | Product — Dal Gosht Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-FISH-PRAWN-CURRY-MASALA-1` | Product — Fish / Prawn Curry Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-FISH-PRAWN-CURRY-MASALA-2` | Product — Fish / Prawn Curry Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-FISH-PRAWN-CURRY-MASALA-3` | Product — Fish / Prawn Curry Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-FISH-PRAWN-CURRY-MASALA-4` | Product — Fish / Prawn Curry Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-1` | Product — Goan Fish / Prawn Fry Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-2` | Product — Goan Fish / Prawn Fry Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-3` | Product — Goan Fish / Prawn Fry Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-4` | Product — Goan Fish / Prawn Fry Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-GREEN-KHEEMA-MASALA-1` | Product — Green Kheema Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-GREEN-KHEEMA-MASALA-2` | Product — Green Kheema Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-GREEN-KHEEMA-MASALA-3` | Product — Green Kheema Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-GREEN-KHEEMA-MASALA-4` | Product — Green Kheema Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-1` | Product — Hyderabadi Green Chicken Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-2` | Product — Hyderabadi Green Chicken Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-3` | Product — Hyderabadi Green Chicken Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-4` | Product — Hyderabadi Green Chicken Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-KABAB-MASALA-1` | Product — Kabab Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-KABAB-MASALA-2` | Product — Kabab Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-KABAB-MASALA-3` | Product — Kabab Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-KABAB-MASALA-4` | Product — Kabab Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHICKEN-LOLLIPOP-MASALA-1` | Product — Chicken Lollipop Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHICKEN-LOLLIPOP-MASALA-2` | Product — Chicken Lollipop Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHICKEN-LOLLIPOP-MASALA-3` | Product — Chicken Lollipop Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHICKEN-LOLLIPOP-MASALA-4` | Product — Chicken Lollipop Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-1` | Product — Mutton / Chicken Gravy Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-2` | Product — Mutton / Chicken Gravy Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-3` | Product — Mutton / Chicken Gravy Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-4` | Product — Mutton / Chicken Gravy Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-1` | Product — White Mutton / Chicken Gravy Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-2` | Product — White Mutton / Chicken Gravy Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-3` | Product — White Mutton / Chicken Gravy Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-4` | Product — White Mutton / Chicken Gravy Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-YAKHNI-PULAV-MASALA-1` | Product — Yakhni Pulav Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-YAKHNI-PULAV-MASALA-2` | Product — Yakhni Pulav Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-YAKHNI-PULAV-MASALA-3` | Product — Yakhni Pulav Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-YAKHNI-PULAV-MASALA-4` | Product — Yakhni Pulav Masala | video | 4:5 | Optional 10s video |
 | `PRODUCT-PANEER-BUTTER-MASALA-1` | Product — Paneer Butter Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
 | `PRODUCT-PANEER-BUTTER-MASALA-2` | Product — Paneer Butter Masala | image | 4:5 | Product in use / plated |
 | `PRODUCT-PANEER-BUTTER-MASALA-3` | Product — Paneer Butter Masala | image | 4:5 | Close-up texture |
@@ -89,70 +161,34 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `PRODUCT-SAMBHAR-MASALA-2` | Product — Sambhar Masala | image | 4:5 | Product in use / plated |
 | `PRODUCT-SAMBHAR-MASALA-3` | Product — Sambhar Masala | image | 4:5 | Close-up texture |
 | `PRODUCT-SAMBHAR-MASALA-4` | Product — Sambhar Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-1` | Product — Chicken Dum Biryani Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-2` | Product — Chicken Dum Biryani Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-3` | Product — Chicken Dum Biryani Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-4` | Product — Chicken Dum Biryani Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-MUTTON-BIRYANI-MASALA-1` | Product — Mutton Biryani Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-MUTTON-BIRYANI-MASALA-2` | Product — Mutton Biryani Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-MUTTON-BIRYANI-MASALA-3` | Product — Mutton Biryani Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-MUTTON-BIRYANI-MASALA-4` | Product — Mutton Biryani Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-BUTTER-CHICKEN-MASALA-1` | Product — Butter Chicken Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-BUTTER-CHICKEN-MASALA-2` | Product — Butter Chicken Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-BUTTER-CHICKEN-MASALA-3` | Product — Butter Chicken Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-BUTTER-CHICKEN-MASALA-4` | Product — Butter Chicken Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-CHICKEN-CURRY-MASALA-1` | Product — Chicken Curry Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-CHICKEN-CURRY-MASALA-2` | Product — Chicken Curry Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-CHICKEN-CURRY-MASALA-3` | Product — Chicken Curry Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-CHICKEN-CURRY-MASALA-4` | Product — Chicken Curry Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-MUTTON-KORMA-MASALA-1` | Product — Mutton Korma Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-MUTTON-KORMA-MASALA-2` | Product — Mutton Korma Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-MUTTON-KORMA-MASALA-3` | Product — Mutton Korma Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-MUTTON-KORMA-MASALA-4` | Product — Mutton Korma Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-CHICKEN-65-MASALA-1` | Product — Chicken 65 Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-CHICKEN-65-MASALA-2` | Product — Chicken 65 Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-CHICKEN-65-MASALA-3` | Product — Chicken 65 Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-CHICKEN-65-MASALA-4` | Product — Chicken 65 Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-FISH-CURRY-MASALA-1` | Product — Fish Curry Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-FISH-CURRY-MASALA-2` | Product — Fish Curry Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-FISH-CURRY-MASALA-3` | Product — Fish Curry Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-FISH-CURRY-MASALA-4` | Product — Fish Curry Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-TIKKA-KEBAB-MASALA-1` | Product — Tikka / Kebab Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-TIKKA-KEBAB-MASALA-2` | Product — Tikka / Kebab Masala | image | 4:5 | Product in use / plated |
-| `PRODUCT-TIKKA-KEBAB-MASALA-3` | Product — Tikka / Kebab Masala | image | 4:5 | Close-up texture |
-| `PRODUCT-TIKKA-KEBAB-MASALA-4` | Product — Tikka / Kebab Masala | video | 4:5 | Optional 10s video |
-| `PRODUCT-MANGO-PICKLE-1` | Product — Mango Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-MANGO-PICKLE-2` | Product — Mango Pickle | image | 4:5 | Product in use / plated |
-| `PRODUCT-MANGO-PICKLE-3` | Product — Mango Pickle | image | 4:5 | Close-up texture |
-| `PRODUCT-MANGO-PICKLE-4` | Product — Mango Pickle | video | 4:5 | Optional 10s video |
-| `PRODUCT-LEMON-PICKLE-1` | Product — Lemon Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-LEMON-PICKLE-2` | Product — Lemon Pickle | image | 4:5 | Product in use / plated |
-| `PRODUCT-LEMON-PICKLE-3` | Product — Lemon Pickle | image | 4:5 | Close-up texture |
-| `PRODUCT-LEMON-PICKLE-4` | Product — Lemon Pickle | video | 4:5 | Optional 10s video |
-| `PRODUCT-MIXED-VEG-PICKLE-1` | Product — Mixed Veg Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-MIXED-VEG-PICKLE-2` | Product — Mixed Veg Pickle | image | 4:5 | Product in use / plated |
-| `PRODUCT-MIXED-VEG-PICKLE-3` | Product — Mixed Veg Pickle | image | 4:5 | Close-up texture |
-| `PRODUCT-MIXED-VEG-PICKLE-4` | Product — Mixed Veg Pickle | video | 4:5 | Optional 10s video |
-| `PRODUCT-GREEN-CHILLI-PICKLE-1` | Product — Green Chilli Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-GREEN-CHILLI-PICKLE-2` | Product — Green Chilli Pickle | image | 4:5 | Product in use / plated |
-| `PRODUCT-GREEN-CHILLI-PICKLE-3` | Product — Green Chilli Pickle | image | 4:5 | Close-up texture |
-| `PRODUCT-GREEN-CHILLI-PICKLE-4` | Product — Green Chilli Pickle | video | 4:5 | Optional 10s video |
-| `PRODUCT-GARLIC-PICKLE-1` | Product — Garlic Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-GARLIC-PICKLE-2` | Product — Garlic Pickle | image | 4:5 | Product in use / plated |
-| `PRODUCT-GARLIC-PICKLE-3` | Product — Garlic Pickle | image | 4:5 | Close-up texture |
-| `PRODUCT-GARLIC-PICKLE-4` | Product — Garlic Pickle | video | 4:5 | Optional 10s video |
 | `PRODUCT-PURE-DESI-COW-GHEE-1` | Product — Pure Desi Cow Ghee | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
 | `PRODUCT-PURE-DESI-COW-GHEE-2` | Product — Pure Desi Cow Ghee | image | 4:5 | Product in use / plated |
 | `PRODUCT-PURE-DESI-COW-GHEE-3` | Product — Pure Desi Cow Ghee | image | 4:5 | Close-up texture |
 | `PRODUCT-PURE-DESI-COW-GHEE-4` | Product — Pure Desi Cow Ghee | video | 4:5 | Optional 10s video |
-| `PRODUCT-STRONG-CTC-CHAI-PATTI-1` | Product — Strong CTC Chai Patti | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-STRONG-CTC-CHAI-PATTI-2` | Product — Strong CTC Chai Patti | image | 4:5 | Product in use / plated |
-| `PRODUCT-STRONG-CTC-CHAI-PATTI-3` | Product — Strong CTC Chai Patti | image | 4:5 | Close-up texture |
-| `PRODUCT-STRONG-CTC-CHAI-PATTI-4` | Product — Strong CTC Chai Patti | video | 4:5 | Optional 10s video |
-| `PRODUCT-MASALA-CHAI-BLEND-1` | Product — Masala Chai Blend | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
-| `PRODUCT-MASALA-CHAI-BLEND-2` | Product — Masala Chai Blend | image | 4:5 | Product in use / plated |
-| `PRODUCT-MASALA-CHAI-BLEND-3` | Product — Masala Chai Blend | image | 4:5 | Close-up texture |
-| `PRODUCT-MASALA-CHAI-BLEND-4` | Product — Masala Chai Blend | video | 4:5 | Optional 10s video |
+| `PRODUCT-STRONG-CTC-CHAI-PATTI-1` | Product — Chai Patti | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-STRONG-CTC-CHAI-PATTI-2` | Product — Chai Patti | image | 4:5 | Product in use / plated |
+| `PRODUCT-STRONG-CTC-CHAI-PATTI-3` | Product — Chai Patti | image | 4:5 | Close-up texture |
+| `PRODUCT-STRONG-CTC-CHAI-PATTI-4` | Product — Chai Patti | video | 4:5 | Optional 10s video |
+| `PRODUCT-MANGO-PICKLE-1` | Product — Mango Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-MANGO-PICKLE-2` | Product — Mango Pickle | image | 4:5 | Product in use / plated |
+| `PRODUCT-MANGO-PICKLE-3` | Product — Mango Pickle | image | 4:5 | Close-up texture |
+| `PRODUCT-MANGO-PICKLE-4` | Product — Mango Pickle | video | 4:5 | Optional 10s video |
+| `PRODUCT-RAW-MANGO-PICKLE-1` | Product — Raw Mango Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-RAW-MANGO-PICKLE-2` | Product — Raw Mango Pickle | image | 4:5 | Product in use / plated |
+| `PRODUCT-RAW-MANGO-PICKLE-3` | Product — Raw Mango Pickle | image | 4:5 | Close-up texture |
+| `PRODUCT-RAW-MANGO-PICKLE-4` | Product — Raw Mango Pickle | video | 4:5 | Optional 10s video |
+| `PRODUCT-VEGETABLE-PICKLE-1` | Product — Vegetable Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-VEGETABLE-PICKLE-2` | Product — Vegetable Pickle | image | 4:5 | Product in use / plated |
+| `PRODUCT-VEGETABLE-PICKLE-3` | Product — Vegetable Pickle | image | 4:5 | Close-up texture |
+| `PRODUCT-VEGETABLE-PICKLE-4` | Product — Vegetable Pickle | video | 4:5 | Optional 10s video |
+| `PRODUCT-FRESH-LEMON-PICKLE-1` | Product — Fresh Lemon Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-FRESH-LEMON-PICKLE-2` | Product — Fresh Lemon Pickle | image | 4:5 | Product in use / plated |
+| `PRODUCT-FRESH-LEMON-PICKLE-3` | Product — Fresh Lemon Pickle | image | 4:5 | Close-up texture |
+| `PRODUCT-FRESH-LEMON-PICKLE-4` | Product — Fresh Lemon Pickle | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHILLI-PICKLE-1` | Product — Chilli Pickle | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHILLI-PICKLE-2` | Product — Chilli Pickle | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHILLI-PICKLE-3` | Product — Chilli Pickle | image | 4:5 | Close-up texture |
+| `PRODUCT-CHILLI-PICKLE-4` | Product — Chilli Pickle | video | 4:5 | Optional 10s video |
 | `PRODUCT-THE-BIRYANI-KIT-1` | Product — The Biryani Kit | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
 | `PRODUCT-THE-BIRYANI-KIT-2` | Product — The Biryani Kit | image | 4:5 | Product in use / plated |
 | `PRODUCT-THE-BIRYANI-KIT-3` | Product — The Biryani Kit | image | 4:5 | Close-up texture |

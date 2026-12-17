@@ -48,14 +48,86 @@ export const media: Record<string, MediaValue> = {
   "RECIPE-PUNJABI-CHOLE": "", // Recipes — Punjabi Chole
   "RECIPE-BUTTER-CHICKEN": "", // Recipes — Butter Chicken
   "RECIPE-VEG-DUM-BIRYANI": "", // Recipes — Veg Dum Biryani
-  "PRODUCT-GINGER-GARLIC-PASTE-1": "", // Product — Classic Ginger Garlic Paste
-  "PRODUCT-GINGER-GARLIC-PASTE-2": "", // Product — Classic Ginger Garlic Paste
-  "PRODUCT-GINGER-GARLIC-PASTE-3": "", // Product — Classic Ginger Garlic Paste
-  "PRODUCT-GINGER-GARLIC-PASTE-4": "", // Product — Classic Ginger Garlic Paste
-  "PRODUCT-GOLDEN-BIRISTA-1": "", // Product — Golden Birista (Fresh Fried Onions)
-  "PRODUCT-GOLDEN-BIRISTA-2": "", // Product — Golden Birista (Fresh Fried Onions)
-  "PRODUCT-GOLDEN-BIRISTA-3": "", // Product — Golden Birista (Fresh Fried Onions)
-  "PRODUCT-GOLDEN-BIRISTA-4": "", // Product — Golden Birista (Fresh Fried Onions)
+  "PRODUCT-GINGER-GARLIC-PASTE-1": "", // Product — Ginger Garlic Paste
+  "PRODUCT-GINGER-GARLIC-PASTE-2": "", // Product — Ginger Garlic Paste
+  "PRODUCT-GINGER-GARLIC-PASTE-3": "", // Product — Ginger Garlic Paste
+  "PRODUCT-GINGER-GARLIC-PASTE-4": "", // Product — Ginger Garlic Paste
+  "PRODUCT-GOLDEN-BIRISTA-1": "", // Product — Fried Onion (Birista)
+  "PRODUCT-GOLDEN-BIRISTA-2": "", // Product — Fried Onion (Birista)
+  "PRODUCT-GOLDEN-BIRISTA-3": "", // Product — Fried Onion (Birista)
+  "PRODUCT-GOLDEN-BIRISTA-4": "", // Product — Fried Onion (Birista)
+  "PRODUCT-CHICKEN-ANGARA-MASALA-1": "", // Product — Chicken Angara Masala
+  "PRODUCT-CHICKEN-ANGARA-MASALA-2": "", // Product — Chicken Angara Masala
+  "PRODUCT-CHICKEN-ANGARA-MASALA-3": "", // Product — Chicken Angara Masala
+  "PRODUCT-CHICKEN-ANGARA-MASALA-4": "", // Product — Chicken Angara Masala
+  "PRODUCT-BUTTER-CHICKEN-MASALA-1": "", // Product — Butter Chicken Masala
+  "PRODUCT-BUTTER-CHICKEN-MASALA-2": "", // Product — Butter Chicken Masala
+  "PRODUCT-BUTTER-CHICKEN-MASALA-3": "", // Product — Butter Chicken Masala
+  "PRODUCT-BUTTER-CHICKEN-MASALA-4": "", // Product — Butter Chicken Masala
+  "PRODUCT-ACHARI-CHICKEN-MASALA-1": "", // Product — Achari Chicken Masala
+  "PRODUCT-ACHARI-CHICKEN-MASALA-2": "", // Product — Achari Chicken Masala
+  "PRODUCT-ACHARI-CHICKEN-MASALA-3": "", // Product — Achari Chicken Masala
+  "PRODUCT-ACHARI-CHICKEN-MASALA-4": "", // Product — Achari Chicken Masala
+  "PRODUCT-AFGHANI-CHICKEN-MASALA-1": "", // Product — Afghani Chicken Masala
+  "PRODUCT-AFGHANI-CHICKEN-MASALA-2": "", // Product — Afghani Chicken Masala
+  "PRODUCT-AFGHANI-CHICKEN-MASALA-3": "", // Product — Afghani Chicken Masala
+  "PRODUCT-AFGHANI-CHICKEN-MASALA-4": "", // Product — Afghani Chicken Masala
+  "PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-1": "", // Product — Mutton / Chicken Biryani Masala
+  "PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-2": "", // Product — Mutton / Chicken Biryani Masala
+  "PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-3": "", // Product — Mutton / Chicken Biryani Masala
+  "PRODUCT-MUTTON-CHICKEN-BIRYANI-MASALA-4": "", // Product — Mutton / Chicken Biryani Masala
+  "PRODUCT-CHICKEN-CHANGEZI-MASALA-1": "", // Product — Chicken Changezi Masala
+  "PRODUCT-CHICKEN-CHANGEZI-MASALA-2": "", // Product — Chicken Changezi Masala
+  "PRODUCT-CHICKEN-CHANGEZI-MASALA-3": "", // Product — Chicken Changezi Masala
+  "PRODUCT-CHICKEN-CHANGEZI-MASALA-4": "", // Product — Chicken Changezi Masala
+  "PRODUCT-CHICKEN-FRY-MASALA-1": "", // Product — Chicken Fry Masala
+  "PRODUCT-CHICKEN-FRY-MASALA-2": "", // Product — Chicken Fry Masala
+  "PRODUCT-CHICKEN-FRY-MASALA-3": "", // Product — Chicken Fry Masala
+  "PRODUCT-CHICKEN-FRY-MASALA-4": "", // Product — Chicken Fry Masala
+  "PRODUCT-CHICKEN-KOLHAPURI-MASALA-1": "", // Product — Chicken Kolhapuri Masala
+  "PRODUCT-CHICKEN-KOLHAPURI-MASALA-2": "", // Product — Chicken Kolhapuri Masala
+  "PRODUCT-CHICKEN-KOLHAPURI-MASALA-3": "", // Product — Chicken Kolhapuri Masala
+  "PRODUCT-CHICKEN-KOLHAPURI-MASALA-4": "", // Product — Chicken Kolhapuri Masala
+  "PRODUCT-DAL-GOSHT-MASALA-1": "", // Product — Dal Gosht Masala
+  "PRODUCT-DAL-GOSHT-MASALA-2": "", // Product — Dal Gosht Masala
+  "PRODUCT-DAL-GOSHT-MASALA-3": "", // Product — Dal Gosht Masala
+  "PRODUCT-DAL-GOSHT-MASALA-4": "", // Product — Dal Gosht Masala
+  "PRODUCT-FISH-PRAWN-CURRY-MASALA-1": "", // Product — Fish / Prawn Curry Masala
+  "PRODUCT-FISH-PRAWN-CURRY-MASALA-2": "", // Product — Fish / Prawn Curry Masala
+  "PRODUCT-FISH-PRAWN-CURRY-MASALA-3": "", // Product — Fish / Prawn Curry Masala
+  "PRODUCT-FISH-PRAWN-CURRY-MASALA-4": "", // Product — Fish / Prawn Curry Masala
+  "PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-1": "", // Product — Goan Fish / Prawn Fry Masala
+  "PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-2": "", // Product — Goan Fish / Prawn Fry Masala
+  "PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-3": "", // Product — Goan Fish / Prawn Fry Masala
+  "PRODUCT-GOAN-FISH-PRAWN-FRY-MASALA-4": "", // Product — Goan Fish / Prawn Fry Masala
+  "PRODUCT-GREEN-KHEEMA-MASALA-1": "", // Product — Green Kheema Masala
+  "PRODUCT-GREEN-KHEEMA-MASALA-2": "", // Product — Green Kheema Masala
+  "PRODUCT-GREEN-KHEEMA-MASALA-3": "", // Product — Green Kheema Masala
+  "PRODUCT-GREEN-KHEEMA-MASALA-4": "", // Product — Green Kheema Masala
+  "PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-1": "", // Product — Hyderabadi Green Chicken Masala
+  "PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-2": "", // Product — Hyderabadi Green Chicken Masala
+  "PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-3": "", // Product — Hyderabadi Green Chicken Masala
+  "PRODUCT-HYDERABADI-GREEN-CHICKEN-MASALA-4": "", // Product — Hyderabadi Green Chicken Masala
+  "PRODUCT-KABAB-MASALA-1": "", // Product — Kabab Masala
+  "PRODUCT-KABAB-MASALA-2": "", // Product — Kabab Masala
+  "PRODUCT-KABAB-MASALA-3": "", // Product — Kabab Masala
+  "PRODUCT-KABAB-MASALA-4": "", // Product — Kabab Masala
+  "PRODUCT-CHICKEN-LOLLIPOP-MASALA-1": "", // Product — Chicken Lollipop Masala
+  "PRODUCT-CHICKEN-LOLLIPOP-MASALA-2": "", // Product — Chicken Lollipop Masala
+  "PRODUCT-CHICKEN-LOLLIPOP-MASALA-3": "", // Product — Chicken Lollipop Masala
+  "PRODUCT-CHICKEN-LOLLIPOP-MASALA-4": "", // Product — Chicken Lollipop Masala
+  "PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-1": "", // Product — Mutton / Chicken Gravy Masala
+  "PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-2": "", // Product — Mutton / Chicken Gravy Masala
+  "PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-3": "", // Product — Mutton / Chicken Gravy Masala
+  "PRODUCT-MUTTON-CHICKEN-GRAVY-MASALA-4": "", // Product — Mutton / Chicken Gravy Masala
+  "PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-1": "", // Product — White Mutton / Chicken Gravy Masala
+  "PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-2": "", // Product — White Mutton / Chicken Gravy Masala
+  "PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-3": "", // Product — White Mutton / Chicken Gravy Masala
+  "PRODUCT-WHITE-MUTTON-CHICKEN-GRAVY-MASALA-4": "", // Product — White Mutton / Chicken Gravy Masala
+  "PRODUCT-YAKHNI-PULAV-MASALA-1": "", // Product — Yakhni Pulav Masala
+  "PRODUCT-YAKHNI-PULAV-MASALA-2": "", // Product — Yakhni Pulav Masala
+  "PRODUCT-YAKHNI-PULAV-MASALA-3": "", // Product — Yakhni Pulav Masala
+  "PRODUCT-YAKHNI-PULAV-MASALA-4": "", // Product — Yakhni Pulav Masala
   "PRODUCT-PANEER-BUTTER-MASALA-1": "", // Product — Paneer Butter Masala
   "PRODUCT-PANEER-BUTTER-MASALA-2": "", // Product — Paneer Butter Masala
   "PRODUCT-PANEER-BUTTER-MASALA-3": "", // Product — Paneer Butter Masala
@@ -88,70 +160,34 @@ export const media: Record<string, MediaValue> = {
   "PRODUCT-SAMBHAR-MASALA-2": "", // Product — Sambhar Masala
   "PRODUCT-SAMBHAR-MASALA-3": "", // Product — Sambhar Masala
   "PRODUCT-SAMBHAR-MASALA-4": "", // Product — Sambhar Masala
-  "PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-1": "", // Product — Chicken Dum Biryani Masala
-  "PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-2": "", // Product — Chicken Dum Biryani Masala
-  "PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-3": "", // Product — Chicken Dum Biryani Masala
-  "PRODUCT-CHICKEN-DUM-BIRYANI-MASALA-4": "", // Product — Chicken Dum Biryani Masala
-  "PRODUCT-MUTTON-BIRYANI-MASALA-1": "", // Product — Mutton Biryani Masala
-  "PRODUCT-MUTTON-BIRYANI-MASALA-2": "", // Product — Mutton Biryani Masala
-  "PRODUCT-MUTTON-BIRYANI-MASALA-3": "", // Product — Mutton Biryani Masala
-  "PRODUCT-MUTTON-BIRYANI-MASALA-4": "", // Product — Mutton Biryani Masala
-  "PRODUCT-BUTTER-CHICKEN-MASALA-1": "", // Product — Butter Chicken Masala
-  "PRODUCT-BUTTER-CHICKEN-MASALA-2": "", // Product — Butter Chicken Masala
-  "PRODUCT-BUTTER-CHICKEN-MASALA-3": "", // Product — Butter Chicken Masala
-  "PRODUCT-BUTTER-CHICKEN-MASALA-4": "", // Product — Butter Chicken Masala
-  "PRODUCT-CHICKEN-CURRY-MASALA-1": "", // Product — Chicken Curry Masala
-  "PRODUCT-CHICKEN-CURRY-MASALA-2": "", // Product — Chicken Curry Masala
-  "PRODUCT-CHICKEN-CURRY-MASALA-3": "", // Product — Chicken Curry Masala
-  "PRODUCT-CHICKEN-CURRY-MASALA-4": "", // Product — Chicken Curry Masala
-  "PRODUCT-MUTTON-KORMA-MASALA-1": "", // Product — Mutton Korma Masala
-  "PRODUCT-MUTTON-KORMA-MASALA-2": "", // Product — Mutton Korma Masala
-  "PRODUCT-MUTTON-KORMA-MASALA-3": "", // Product — Mutton Korma Masala
-  "PRODUCT-MUTTON-KORMA-MASALA-4": "", // Product — Mutton Korma Masala
-  "PRODUCT-CHICKEN-65-MASALA-1": "", // Product — Chicken 65 Masala
-  "PRODUCT-CHICKEN-65-MASALA-2": "", // Product — Chicken 65 Masala
-  "PRODUCT-CHICKEN-65-MASALA-3": "", // Product — Chicken 65 Masala
-  "PRODUCT-CHICKEN-65-MASALA-4": "", // Product — Chicken 65 Masala
-  "PRODUCT-FISH-CURRY-MASALA-1": "", // Product — Fish Curry Masala
-  "PRODUCT-FISH-CURRY-MASALA-2": "", // Product — Fish Curry Masala
-  "PRODUCT-FISH-CURRY-MASALA-3": "", // Product — Fish Curry Masala
-  "PRODUCT-FISH-CURRY-MASALA-4": "", // Product — Fish Curry Masala
-  "PRODUCT-TIKKA-KEBAB-MASALA-1": "", // Product — Tikka / Kebab Masala
-  "PRODUCT-TIKKA-KEBAB-MASALA-2": "", // Product — Tikka / Kebab Masala
-  "PRODUCT-TIKKA-KEBAB-MASALA-3": "", // Product — Tikka / Kebab Masala
-  "PRODUCT-TIKKA-KEBAB-MASALA-4": "", // Product — Tikka / Kebab Masala
-  "PRODUCT-MANGO-PICKLE-1": "", // Product — Mango Pickle
-  "PRODUCT-MANGO-PICKLE-2": "", // Product — Mango Pickle
-  "PRODUCT-MANGO-PICKLE-3": "", // Product — Mango Pickle
-  "PRODUCT-MANGO-PICKLE-4": "", // Product — Mango Pickle
-  "PRODUCT-LEMON-PICKLE-1": "", // Product — Lemon Pickle
-  "PRODUCT-LEMON-PICKLE-2": "", // Product — Lemon Pickle
-  "PRODUCT-LEMON-PICKLE-3": "", // Product — Lemon Pickle
-  "PRODUCT-LEMON-PICKLE-4": "", // Product — Lemon Pickle
-  "PRODUCT-MIXED-VEG-PICKLE-1": "", // Product — Mixed Veg Pickle
-  "PRODUCT-MIXED-VEG-PICKLE-2": "", // Product — Mixed Veg Pickle
-  "PRODUCT-MIXED-VEG-PICKLE-3": "", // Product — Mixed Veg Pickle
-  "PRODUCT-MIXED-VEG-PICKLE-4": "", // Product — Mixed Veg Pickle
-  "PRODUCT-GREEN-CHILLI-PICKLE-1": "", // Product — Green Chilli Pickle
-  "PRODUCT-GREEN-CHILLI-PICKLE-2": "", // Product — Green Chilli Pickle
-  "PRODUCT-GREEN-CHILLI-PICKLE-3": "", // Product — Green Chilli Pickle
-  "PRODUCT-GREEN-CHILLI-PICKLE-4": "", // Product — Green Chilli Pickle
-  "PRODUCT-GARLIC-PICKLE-1": "", // Product — Garlic Pickle
-  "PRODUCT-GARLIC-PICKLE-2": "", // Product — Garlic Pickle
-  "PRODUCT-GARLIC-PICKLE-3": "", // Product — Garlic Pickle
-  "PRODUCT-GARLIC-PICKLE-4": "", // Product — Garlic Pickle
   "PRODUCT-PURE-DESI-COW-GHEE-1": "", // Product — Pure Desi Cow Ghee
   "PRODUCT-PURE-DESI-COW-GHEE-2": "", // Product — Pure Desi Cow Ghee
   "PRODUCT-PURE-DESI-COW-GHEE-3": "", // Product — Pure Desi Cow Ghee
   "PRODUCT-PURE-DESI-COW-GHEE-4": "", // Product — Pure Desi Cow Ghee
-  "PRODUCT-STRONG-CTC-CHAI-PATTI-1": "", // Product — Strong CTC Chai Patti
-  "PRODUCT-STRONG-CTC-CHAI-PATTI-2": "", // Product — Strong CTC Chai Patti
-  "PRODUCT-STRONG-CTC-CHAI-PATTI-3": "", // Product — Strong CTC Chai Patti
-  "PRODUCT-STRONG-CTC-CHAI-PATTI-4": "", // Product — Strong CTC Chai Patti
-  "PRODUCT-MASALA-CHAI-BLEND-1": "", // Product — Masala Chai Blend
-  "PRODUCT-MASALA-CHAI-BLEND-2": "", // Product — Masala Chai Blend
-  "PRODUCT-MASALA-CHAI-BLEND-3": "", // Product — Masala Chai Blend
-  "PRODUCT-MASALA-CHAI-BLEND-4": "", // Product — Masala Chai Blend
+  "PRODUCT-STRONG-CTC-CHAI-PATTI-1": "", // Product — Chai Patti
+  "PRODUCT-STRONG-CTC-CHAI-PATTI-2": "", // Product — Chai Patti
+  "PRODUCT-STRONG-CTC-CHAI-PATTI-3": "", // Product — Chai Patti
+  "PRODUCT-STRONG-CTC-CHAI-PATTI-4": "", // Product — Chai Patti
+  "PRODUCT-MANGO-PICKLE-1": "", // Product — Mango Pickle
+  "PRODUCT-MANGO-PICKLE-2": "", // Product — Mango Pickle
+  "PRODUCT-MANGO-PICKLE-3": "", // Product — Mango Pickle
+  "PRODUCT-MANGO-PICKLE-4": "", // Product — Mango Pickle
+  "PRODUCT-RAW-MANGO-PICKLE-1": "", // Product — Raw Mango Pickle
+  "PRODUCT-RAW-MANGO-PICKLE-2": "", // Product — Raw Mango Pickle
+  "PRODUCT-RAW-MANGO-PICKLE-3": "", // Product — Raw Mango Pickle
+  "PRODUCT-RAW-MANGO-PICKLE-4": "", // Product — Raw Mango Pickle
+  "PRODUCT-VEGETABLE-PICKLE-1": "", // Product — Vegetable Pickle
+  "PRODUCT-VEGETABLE-PICKLE-2": "", // Product — Vegetable Pickle
+  "PRODUCT-VEGETABLE-PICKLE-3": "", // Product — Vegetable Pickle
+  "PRODUCT-VEGETABLE-PICKLE-4": "", // Product — Vegetable Pickle
+  "PRODUCT-FRESH-LEMON-PICKLE-1": "", // Product — Fresh Lemon Pickle
+  "PRODUCT-FRESH-LEMON-PICKLE-2": "", // Product — Fresh Lemon Pickle
+  "PRODUCT-FRESH-LEMON-PICKLE-3": "", // Product — Fresh Lemon Pickle
+  "PRODUCT-FRESH-LEMON-PICKLE-4": "", // Product — Fresh Lemon Pickle
+  "PRODUCT-CHILLI-PICKLE-1": "", // Product — Chilli Pickle
+  "PRODUCT-CHILLI-PICKLE-2": "", // Product — Chilli Pickle
+  "PRODUCT-CHILLI-PICKLE-3": "", // Product — Chilli Pickle
+  "PRODUCT-CHILLI-PICKLE-4": "", // Product — Chilli Pickle
   "PRODUCT-THE-BIRYANI-KIT-1": "", // Product — The Biryani Kit
   "PRODUCT-THE-BIRYANI-KIT-2": "", // Product — The Biryani Kit
   "PRODUCT-THE-BIRYANI-KIT-3": "", // Product — The Biryani Kit

@@ -2,6 +2,10 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { CartItem } from "./types";
+import { getProduct, products } from "./catalog";
+
+/** Drop saved cart/wishlist entries whose product or size is no longer sold (e.g. after a catalogue change). */
+const sold = (id: string, size?: string) => { const p = getProduct(id); return !!p && products.includes(p) && (size === undefined || p.variants.some((v) => v.size === size)); };
 
 const keyOf = (id: string, size: string, picks?: string[]) => [id, size, ...(picks ? [...picks].sort() : [])].join("|");
 
@@ -36,7 +40,18 @@ export const useShop = create<ShopState>()(
       toggleWish: (id) => { const has = get().wishlist.includes(id); set({ wishlist: has ? get().wishlist.filter((w) => w !== id) : [...get().wishlist, id] }); return !has; },
       viewed: (id) => set((s) => ({ recent: [id, ...s.recent.filter((r) => r !== id)].slice(0, 10) })),
     }),
-    { name: "ff-shop", storage: createJSONStorage(() => localStorage), skipHydration: true, version: 1 },
+    {
+      name: "ff-shop", storage: createJSONStorage(() => localStorage), skipHydration: true, version: 1,
+      merge: (persisted, current) => {
+        const p = (persisted || {}) as Partial<ShopState>;
+        return {
+          ...current, ...p,
+          cart: (p.cart || []).filter((c) => sold(c.id, c.size)),
+          wishlist: (p.wishlist || []).filter((id) => sold(id)),
+          recent: (p.recent || []).filter((id) => sold(id)),
+        };
+      },
+    },
   ),
 );
 

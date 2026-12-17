@@ -71,7 +71,7 @@ export const siteConfig = {
   festive: {
     name: "Diwali",
     headline: "Light up the kitchen this Diwali.",
-    sub: "Festive Hamper is back — ghee, masala chai, garlic pickle and paneer butter masala in a gift box.",
+    sub: "Festive Hamper is back — desi ghee, chai patti, raw mango pickle and paneer butter masala in a gift box.",
     coupon: "FESTIVE12",
   },
   socialProofToast: false, // only turn on when wired to REAL recent orders — never fake

@@ -85,7 +85,7 @@ export default function Home() {
       {/* 7. Ready-to-cook masalas */}
       <section className={`${section} bg-beige`} aria-labelledby="masala-h">
         <Container>
-          <SectionHeading hindi="मसाले" title="Ready-to-cook masalas" sub={`Eight blends in each range, ${formatINR(90)} a pack. One pack, one pan, four to five happy plates.`} />
+          <SectionHeading hindi="मसाले" title="Ready-to-cook masalas" sub={`${productsInCategory("veg-masalas").length} veg and ${productsInCategory("non-veg-masalas").length} non-veg blends, 150g a pack, from ${formatINR(Math.min(...productsInCategory("non-veg-masalas").map((m) => m.variants[0].price)))}. One pack, one pan, four to five happy plates.`} />
           <VegSwitcher veg={productsInCategory("veg-masalas")} nonVeg={productsInCategory("non-veg-masalas")} />
         </Container>
       </section>

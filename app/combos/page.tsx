@@ -23,13 +23,13 @@ export default function CombosPage() {
     <>
       <PageHero title="Combos & Gift Hampers" outline="Combos" eyebrow="Save more" hindi="तोहफ़ा" intro="Kits that make dinner easy and hampers that make people smile." />
       <Container className="pb-12">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {combos.filter((c) => c.id !== byo.id).map((c, i) => {
             const price = unitPrice(c, c.variants[0].size)!;
             return (
-              <Reveal key={c.id} delay={(i % 3) * 0.08} className={cx(i === 0 && "md:col-span-2 lg:row-span-2")}>
-                <article className={cx("spotlight glass group flex h-full flex-col overflow-hidden rounded-2xl p-2.5", i === 0 && "lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-2")}>
-                  <Link href={`/product/${c.slug}`} data-cursor="view" className="relative block overflow-hidden rounded-2xl"><MediaSlot id={productSlot(c.slug)} idAt="bottom" ratio={i === 0 ? "4:5" : "4:3"} label={`${c.name} – box`} alt={`${c.name} box`} sizes="(max-width:768px) 100vw, 40vw" className="transition-transform duration-700 group-hover:scale-[1.04]" /></Link>
+              <Reveal key={c.id} delay={(i % 3) * 0.08} className={cx(i === 0 && "md:col-span-2")}>
+                <article className={cx("spotlight glass group flex h-full flex-col overflow-hidden rounded-2xl p-2.5", i === 0 && "md:grid md:grid-cols-2 md:gap-2")}>
+                  <Link href={`/product/${c.slug}`} data-cursor="view" className={cx("relative block overflow-hidden rounded-2xl", i === 0 && "md:h-full")}><MediaSlot id={productSlot(c.slug)} idAt="bottom" ratio={i === 0 ? "4:5" : "4:3"} label={`${c.name} – box`} alt={`${c.name} box`} sizes="(max-width:768px) 100vw, 40vw" className={cx("transition-transform duration-700 group-hover:scale-[1.04]", i === 0 && "md:h-full md:min-h-[420px] md:aspect-auto!")} /></Link>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <div className="flex flex-wrap gap-1.5">{c.badges.map((b) => <Badge key={b} tone={b.startsWith("Save") ? "red" : "turmeric"}>{b}</Badge>)}</div>
                     <h2 className={cx("mt-4 leading-[0.95] text-text", i === 0 ? "text-[clamp(30px,3.4vw,48px)]" : "text-2xl")}><Link href={`/product/${c.slug}`} className="hover:text-blue-glow">{c.name}</Link></h2>

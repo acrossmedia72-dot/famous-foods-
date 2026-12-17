@@ -1,10 +1,8 @@
 [
   { "id": "ginger-garlic-paste", "name": "Ginger Garlic Paste", "short": "Ginger Garlic Paste", "blurb": "Ground fresh, every morning", "image": "/images/categories/ginger-garlic-paste.svg", "h1": "Buy Ginger Garlic Paste Online" },
-  { "id": "birista", "name": "Fresh Fried Onions (Birista)", "short": "Birista", "blurb": "Golden, crisp, ready to layer", "image": "/images/categories/birista.svg", "h1": "Buy Fresh Fried Onions (Birista) Online" },
-  { "id": "veg-masalas", "name": "Veg Ready-to-Cook Masalas", "short": "Veg Masalas", "blurb": "8 veg favourites, one pack each", "image": "/images/categories/veg-masalas.svg", "isVeg": true, "h1": "Buy Veg Ready-to-Cook Masalas Online" },
-  { "id": "non-veg-masalas", "name": "Non-Veg Ready-to-Cook Masalas", "short": "Non-Veg Masalas", "blurb": "Biryani, korma, curry & more", "image": "/images/categories/non-veg-masalas.svg", "isVeg": false, "h1": "Buy Non-Veg Ready-to-Cook Masalas Online" },
+  { "id": "birista", "name": "Fried Onion (Birista)", "short": "Birista", "blurb": "Golden, crisp, ready to layer", "image": "/images/categories/birista.svg", "h1": "Buy Fried Onion (Birista) Online" },
+  { "id": "non-veg-masalas", "name": "Non-Veg Ready-to-Cook Masalas", "short": "Non-Veg Masalas", "blurb": "18 blends, 150g each", "image": "/images/categories/non-veg-masalas.svg", "isVeg": false, "h1": "Buy Non-Veg Ready-to-Cook Masalas Online" },
   { "id": "pickles", "name": "Pickles", "short": "Pickles", "blurb": "Ghar ka achaar, sun-cured", "image": "/images/categories/pickles.svg", "h1": "Buy Homestyle Pickles Online" },
-  { "id": "ghee", "name": "Desi Cow Ghee", "short": "Desi Cow Ghee", "blurb": "Danedar, in glass jars", "image": "/images/categories/ghee.svg", "h1": "Buy Pure Desi Cow Ghee Online" },
-  { "id": "chai-patti", "name": "Chai Patti", "short": "Chai Patti", "blurb": "Kadak CTC & masala chai", "image": "/images/categories/chai-patti.svg", "h1": "Buy Strong CTC Chai Patti Online" },
-  { "id": "combos", "name": "Combos & Gift Hampers", "short": "Combos", "blurb": "Kits, boxes and hampers", "image": "/images/categories/combos.svg", "h1": "Spice Combos & Gift Hampers" }
+  { "id": "ghee", "name": "Desi Cow Ghee", "short": "Desi Cow Ghee", "blurb": "Danedar and slow-cooked", "image": "/images/categories/ghee.svg", "h1": "Buy Pure Desi Cow Ghee Online" },
+  { "id": "chai-patti", "name": "Chai Patti", "short": "Chai Patti", "blurb": "Kadak CTC chai", "image": "/images/categories/chai-patti.svg", "h1": "Buy Chai Patti Online" }
 ]

@@ -1,27 +1,23 @@
 import Link from "next/link";
-import { getProduct, productsInCategory, products } from "@/lib/catalog";
+import { productsInCategory, products } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
-import { unitPrice } from "@/lib/pricing";
 import { siteConfig } from "@/site.config";
 import { waLink } from "@/lib/whatsapp";
 import { storeRating } from "@/lib/trust";
-import { ComboPrice, Container, SectionHeading, TrustBadges } from "@/components/ui/brand";
+import { Container, SectionHeading } from "@/components/ui/brand";
 import { Button } from "@/components/ui/motion";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { BoxIcon, ChefIcon, LeafIcon, SparkIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Hero } from "@/components/home/Hero";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { ProductCard } from "@/components/product/ProductCard";
-import { VegSwitcher } from "@/components/home/VegSwitcher";
 import { Reviews, realReviews } from "@/components/home/Reviews";
-import { AddAllButton } from "@/components/product/AddAll";
 
 const section = "py-12 sm:py-20";
 
 export default function Home() {
-  const kit = getProduct("the-biryani-kit")!;
-  const kitPrice = unitPrice(kit, kit.variants[0].size)!;
-  const bestsellers = products.filter((p) => p.category !== "combos").sort((a, b) => b.popularity - a.popularity).slice(0, 8);
+  const bestsellers = [...products].sort((a, b) => b.popularity - a.popularity).slice(0, 8);
+  const masalas = productsInCategory("non-veg-masalas").sort((a, b) => b.popularity - a.popularity);
   return (
     <>
       {/* 3. Hero */}
@@ -52,45 +48,21 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 6. Combo spotlight */}
-      <section className={section} aria-labelledby="kit-h">
+      {/* 6. Ready-to-cook masalas */}
+      <section className={`${section} bg-beige`} aria-labelledby="masala-h">
         <Container>
-          <div className="grid overflow-hidden rounded-[20px] border border-line bg-beige md:grid-cols-2">
-            <div className="relative min-h-[260px]">
-              <MediaSlot id="KIT-BIRYANI" fill label="Biryani Kit – contents" alt="The Biryani Kit: biryani masala, birista, ginger garlic paste and desi ghee" sizes="(max-width:768px) 100vw, 600px" />
-            </div>
-            <div className="p-6 sm:p-10">
-              <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Save {formatINR(kitPrice.separately - kitPrice.price)}</span>
-              <h2 id="kit-h" className="h-section mt-3">The Biryani Kit</h2>
-              <p className="mt-2 text-muted">Everything for a perfect dum biryani in one box.</p>
-              <ul className="mt-5 space-y-2.5">
-                {kit.combo!.fixed.map((f) => (
-                  <li key={f.id} className="flex items-center justify-between gap-3 border-b border-line-2/70 pb-2.5 text-[15px]">
-                    <span className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-primary" />{getProduct(f.id)?.name}</span>
-                    <span className="text-muted">{f.size}</span>
-                  </li>
-                ))}
-              </ul>
-              <ComboPrice className="mt-6" price={kitPrice.price} mrp={kitPrice.mrp} separately={kitPrice.separately} />
-              <div className="mt-5 flex flex-wrap gap-3">
-                <AddAllButton items={[{ id: kit.id, size: kit.variants[0].size }]} label="Add Kit to Cart" />
-                <Button href={`/product/${kit.slug}`} variant="ghost">What&apos;s inside</Button>
-              </div>
-              <TrustBadges compact className="mt-5" />
-            </div>
+          <SectionHeading hindi="मसाले" title="Ready-to-cook masalas" sub={`${masalas.length} non-veg blends, 150g a pack, from ${formatINR(Math.min(...masalas.map((m) => m.variants[0].price)))}. One pack, one pan, four to five happy plates.`} />
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+            {masalas.slice(0, 8).map((p) => <ProductCard key={p.id} product={p} list="home_nonveg_masalas" />)}
+          </div>
+          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+            <Button href="/shop/non-veg-masalas" variant="outline" size="lg">See all {masalas.length} masalas</Button>
+            <p className="max-w-md text-[15px] text-muted">Looking for veg masalas? We make 8–10 of them too. <a href={waLink("Hi Famous Foods, which veg masalas do you have?")} target="_blank" rel="noopener noreferrer" className="font-semibold text-second-text hover:underline">Ask us on WhatsApp</a>.</p>
           </div>
         </Container>
       </section>
 
-      {/* 7. Ready-to-cook masalas */}
-      <section className={`${section} bg-beige`} aria-labelledby="masala-h">
-        <Container>
-          <SectionHeading hindi="मसाले" title="Ready-to-cook masalas" sub={`Eight blends in each range, ${formatINR(90)} a pack. One pack, one pan, four to five happy plates.`} />
-          <VegSwitcher veg={productsInCategory("veg-masalas")} nonVeg={productsInCategory("non-veg-masalas")} />
-        </Container>
-      </section>
-
-      {/* 8. Why Famous Foods */}
+      {/* 7. Why Famous Foods */}
       <section className={section} aria-labelledby="why-h">
         <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
           <div>
@@ -119,7 +91,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 9. Customer reviews — real reviews only (hidden until data/reviews.json has non-sample entries) */}
+      {/* 8. Customer reviews — real reviews only (hidden until data/reviews.json has non-sample entries) */}
       {realReviews.length > 0 && (
         <section className={`${section} bg-beige`} aria-labelledby="rev-h">
           <Container>
@@ -132,7 +104,7 @@ export default function Home() {
         </section>
       )}
 
-      {/* 10. Wholesale strip */}
+      {/* 9. Wholesale strip */}
       <section className="bg-primary py-10 text-white sm:py-12" aria-labelledby="ws-h">
         <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>

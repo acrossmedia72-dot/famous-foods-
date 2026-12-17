@@ -3,7 +3,7 @@ import { recipes } from "@/lib/catalog";
 import { Container, PageHero } from "@/components/ui/brand";
 import { RecipeHub } from "@/components/recipes/RecipeHub";
 
-export const metadata: Metadata = { title: "Recipes — Biryani, Curries & Chai with Famous Foods", description: "Easy recipes for Hyderabadi chicken dum biryani, paneer butter masala, masala chai and more — with one-click 'add all products' to cart.", alternates: { canonical: "/recipes" } };
+export const metadata: Metadata = { title: "Recipes — Biryani, Curries & Chai with Famous Foods", description: "Easy recipes for Hyderabadi chicken dum biryani, butter chicken, masala chai and more — with one-click 'add all products' to cart.", alternates: { canonical: "/recipes" } };
 
 export default function RecipesPage() {
   return (

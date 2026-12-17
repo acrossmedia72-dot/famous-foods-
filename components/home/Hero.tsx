@@ -18,7 +18,7 @@ export function Hero() {
             {fest ? siteConfig.festive.sub : "Fresh, small-batch masalas, ginger garlic paste, birista and desi ghee — made in Mira Road, Mumbai and delivered across India."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={fest ? "/combos" : "/#bestsellers"} size="lg">{fest ? "Shop festive hampers" : "Shop Bestsellers"}</Button>
+            <Button href="/#bestsellers" size="lg">Shop Bestsellers</Button>
             <Button href="/wholesale" size="lg" variant="outline">Wholesale Enquiry</Button>
           </div>
           <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted" aria-label="Why customers trust us">

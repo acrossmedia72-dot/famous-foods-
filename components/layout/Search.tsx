@@ -13,7 +13,7 @@ import { VegDot } from "@/components/ui/brand";
 import { CloseIcon, SearchIcon } from "@/components/ui/icons";
 import { Dialog } from "./Dialog";
 
-const popular = ["Biryani", "Ghee", "Birista", "Chai", "Pickle", "Paneer"];
+const popular = ["Biryani", "Ghee", "Birista", "Chai", "Pickle", "Kabab"];
 
 export function SearchOverlay() {
   const open = useUI((s) => s.searchOpen);

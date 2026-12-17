@@ -14,7 +14,6 @@ import { Dialog } from "./Dialog";
 
 const nav = [
   { href: "/shop", label: en.nav.shop },
-  { href: "/combos", label: en.nav.combos },
   { href: "/wholesale", label: en.nav.wholesale },
   { href: "/recipes", label: en.nav.recipes },
   { href: "/about", label: en.nav.about },

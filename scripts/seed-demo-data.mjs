@@ -58,7 +58,7 @@ for (let d = 0; d < 90; d++) {
     const base = { visitor_id: vid, session_id: sid, referrer: src.ref || null, utm_source: src.utm?.[0] || null, utm_medium: src.utm?.[1] || null, utm_campaign: src.utm?.[2] || null, device, browser, os, country: "IN", region: reg, city };
     const step = (name, path, extra = {}) => { t += (5 + rnd() * 60) * 1000; ev({ ...base, ts: new Date(t), name, path, product_id: extra.product_id || null, value: extra.value ?? null, props: extra.props || {} }); };
     const view = (path) => { step("page_view", path); step("page_leave", path, { props: { time_on_page_ms: Math.round(8000 + rnd() * 90000), scroll_depth: Math.round(20 + rnd() * 80) } }); };
-    const landing = wpick([["/", 45], ["/shop", 20], [`/product/${wpick(pop).slug}`, 25], ["/shop/non-veg-masalas", 5], ["/recipes", 5]]);
+    const landing = wpick([["/", 45], ["/shop", 20], [`/product/${wpick(pop).slug}`, 25], ["/combos", 5], ["/recipes", 5]]);
     view(landing);
     if (rnd() < 0.18) { const [term] = [wpick(SEARCHES)]; step("search", "/shop", { props: { search_term: term, result_count: term === "hing" || term === "kasuri methi" ? 0 : 1 + Math.floor(rnd() * 6), location: "shop" } }); }
     if (rnd() < 0.08) step("whatsapp_click", landing, { props: { location: wpick([["float", 6], ["card_notify", 1], ["checkout_error", 1], ["order_success_track", 2]]) } });

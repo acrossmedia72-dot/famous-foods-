@@ -48,6 +48,44 @@
     ]
   },
   {
+    "slug": "paneer-butter-masala",
+    "title": "Paneer Butter Masala",
+    "isVeg": true,
+    "time": 35,
+    "difficulty": "Easy",
+    "serves": 4,
+    "image": "/images/recipes/paneer-butter-masala.svg",
+    "intro": "Silky, buttery, restaurant-red — in the time it takes to make rotis.",
+    "products": [
+      {
+        "id": "paneer-butter-masala",
+        "size": "150g"
+      },
+      {
+        "id": "ginger-garlic-paste",
+        "size": "500g"
+      }
+    ],
+    "ingredients": [
+      "400 g paneer, cubed",
+      "3 tomatoes, puréed",
+      "1 onion, finely chopped",
+      "1 pack Paneer Butter Masala",
+      "1 tbsp Ginger Garlic Paste",
+      "2 tbsp butter",
+      "¼ cup fresh cream",
+      "1 tsp kasuri methi",
+      "Salt to taste"
+    ],
+    "steps": [
+      "Melt butter, sauté onion until soft.",
+      "Add ginger garlic paste for 1 minute, then the tomato purée. Cook 6–8 minutes.",
+      "Add the full masala pack with ½ cup water. Simmer 5 minutes.",
+      "Stir in cream and kasuri methi, then fold in paneer.",
+      "Simmer 3 minutes. Serve with naan or jeera rice."
+    ]
+  },
+  {
     "slug": "masala-chai",
     "title": "Masala Chai",
     "isVeg": true,
@@ -74,6 +112,46 @@
       "Add milk and sugar.",
       "Bring to a boil, let it rise, lower the flame; repeat once more.",
       "Strain into cups and serve with khari or biscuits."
+    ]
+  },
+  {
+    "slug": "punjabi-chole",
+    "title": "Punjabi Chole",
+    "isVeg": true,
+    "time": 45,
+    "difficulty": "Easy",
+    "serves": 4,
+    "image": "/images/recipes/punjabi-chole.svg",
+    "intro": "Dark, tangy, dhaba-style chole for bhature, kulche or plain rice.",
+    "products": [
+      {
+        "id": "chole-masala",
+        "size": "150g"
+      },
+      {
+        "id": "ginger-garlic-paste",
+        "size": "500g"
+      },
+      {
+        "id": "pure-desi-cow-ghee",
+        "size": "500g"
+      }
+    ],
+    "ingredients": [
+      "2 cups kabuli chana, soaked overnight and boiled",
+      "2 onions, chopped",
+      "2 tomatoes, chopped",
+      "1 pack Chole Masala",
+      "1 tbsp Ginger Garlic Paste",
+      "2 tbsp Desi Cow Ghee",
+      "Salt to taste"
+    ],
+    "steps": [
+      "Heat ghee, fry onions until deep brown.",
+      "Add ginger garlic paste, then tomatoes; cook until oil separates.",
+      "Add the masala pack and a splash of water; cook 2 minutes.",
+      "Add chana with 1 cup cooking water. Mash a few chana to thicken.",
+      "Simmer 15 minutes. Finish with onion rings and lemon."
     ]
   },
   {
@@ -112,6 +190,47 @@
       "Melt butter, add tomato purée and the remaining masala. Cook 10 minutes.",
       "Add cream, kasuri methi and the chicken. Simmer 5 minutes.",
       "Finish with a knob of butter. Serve with naan."
+    ]
+  },
+  {
+    "slug": "veg-dum-biryani",
+    "title": "Veg Dum Biryani",
+    "isVeg": true,
+    "time": 60,
+    "difficulty": "Medium",
+    "serves": 5,
+    "image": "/images/recipes/veg-dum-biryani.svg",
+    "intro": "Layers of vegetables, saffron rice and birista — a biryani that holds its own.",
+    "products": [
+      {
+        "id": "veg-biryani-masala",
+        "size": "150g"
+      },
+      {
+        "id": "golden-birista",
+        "size": "500g"
+      },
+      {
+        "id": "pure-desi-cow-ghee",
+        "size": "500g"
+      }
+    ],
+    "ingredients": [
+      "500 g mixed vegetables",
+      "400 g basmati rice, soaked",
+      "1 pack Veg Biryani Masala",
+      "¾ cup Fried Onion (Birista)",
+      "1 cup curd",
+      "3 tbsp Desi Cow Ghee",
+      "Mint, coriander, saffron milk",
+      "Salt to taste"
+    ],
+    "steps": [
+      "Mix vegetables with curd, masala, half the birista, herbs and salt. Rest 20 minutes.",
+      "Par-boil rice until 70% done.",
+      "Layer vegetables, then rice, then birista, saffron milk and ghee.",
+      "Seal and cook on dum for 25 minutes on low flame.",
+      "Rest 5 minutes and serve with raita."
     ]
   }
 ]

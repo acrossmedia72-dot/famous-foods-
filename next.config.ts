@@ -31,15 +31,9 @@ const nextConfig: NextConfig = {
       "mixed-veg-pickle": "/product/vegetable-pickle",
       "garlic-pickle": "/shop/pickles",
       "masala-chai-blend": "/product/strong-ctc-chai-patti",
-      ...Object.fromEntries(["paneer-butter-masala", "kadai-paneer-masala", "chole-masala", "rajma-masala", "pav-bhaji-masala", "veg-biryani-masala", "dal-tadka-masala", "sambhar-masala",
-        "the-biryani-kit", "curry-night-box", "build-your-own-masala-box", "chai-and-achaar-gift-hamper", "festive-hamper"].map((s) => [s, "/shop"])),
     };
     return [
       ...Object.entries(moved).map(([s, destination]) => ({ source: `/product/${s}`, destination, permanent: true })),
-      { source: "/combos", destination: "/shop", permanent: true },
-      { source: "/shop/veg-masalas", destination: "/shop/non-veg-masalas", permanent: false },
-      { source: "/shop/combos", destination: "/shop", permanent: true },
-      ...["paneer-butter-masala", "punjabi-chole", "veg-dum-biryani"].map((s) => ({ source: `/recipes/${s}`, destination: "/recipes", permanent: true })),
     ];
   },
 };

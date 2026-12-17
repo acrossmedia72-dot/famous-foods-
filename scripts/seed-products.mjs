@@ -75,6 +75,33 @@ const masala = (name, tagline, pop, meat) => {
 };
 nonVegMasalas.forEach(([n, t, p, m]) => products.push(masala(n, t, p, m)));
 
+// Veg ready-to-cook masalas — SAMPLE names kept until the owner shares the real 8–10 (same 150g pack and price as non-veg).
+const vegMasalas = [
+  ["Paneer Butter Masala", "Silky, buttery, restaurant-red", 82],
+  ["Kadai Paneer", "Smoky kadai heat, capsicum-ready", 70],
+  ["Chole", "Dark, tangy Punjabi chole", 80],
+  ["Rajma", "Sunday rajma-chawal, sorted", 72],
+  ["Pav Bhaji", "Mumbai street-cart swaad", 85],
+  ["Veg Biryani", "Fragrant dum for veg biryani", 74],
+  ["Dal Tadka", "Dhaba-style tadka in a spoon", 68],
+  ["Sambhar", "Tangy, roasted South Indian blend", 60],
+];
+vegMasalas.forEach(([name, tagline, pop]) => {
+  const full = /masala$/i.test(name) ? name : `${name} Masala`;
+  const id = slugify(full);
+  const code = name.replace(/[^A-Za-z]/g, "").slice(0, 5).toUpperCase();
+  products.push({
+    id, name: full, category: "veg-masalas", isVeg: true, tagline,
+    description: `A ready-to-cook ${name.toLowerCase()} masala, roasted and ground in small batches from whole spices. Measured so you don't have to — one pack, one pan, restaurant-style ${name.toLowerCase()} at home.`,
+    ingredients: "Whole spices roasted and ground in small batches (exact blend: owner to confirm)",
+    howToUse: ["Sauté onions (and tomatoes if using) until soft.", "Add 1 tbsp ginger garlic paste, cook 1 minute.", `Add ${full} with a splash of water; cook 2–3 minutes.`, "Add vegetables, paneer or pulses and simmer until done."],
+    shelfLife: "9 months", storage: "Store in a cool, dry place. Close tightly after use.", serves: "Makes 4–5 servings",
+    nutrition: "Per 100g (approx.): Energy 320 kcal · Carbs 45g · Protein 12g · Fat 10g",
+    variants: [v(`FF-VM-${code}-150`, "150g", 120, 135)], // PLACEHOLDER price
+    badges: [], rating: 0, reviewCount: 0, pairsWith: ["ginger-garlic-paste", "pure-desi-cow-ghee"], popularity: pop,
+  });
+});
+
 products.push({
   id: "pure-desi-cow-ghee", name: "Pure Desi Cow Ghee", category: "ghee", isVeg: true,
   tagline: "Danedar, golden, slow-cooked",
@@ -120,6 +147,56 @@ pickles.forEach(([n, t, p]) => {
     badges: [], rating: 0, reviewCount: 0, pairsWith: ["strong-ctc-chai-patti", "pure-desi-cow-ghee"], popularity: p,
   });
 });
+
+
+// Combos & hampers — priced on the server from their contents (see lib/pricing.ts)
+const MASALAS = ["veg-masalas", "non-veg-masalas"];
+const combo = (o) => ({ ingredients: "See individual products", shelfLife: "See individual products", storage: "See individual products", nutrition: "See individual products", rating: 0, reviewCount: 0, ...o });
+products.push(combo({
+  id: "the-biryani-kit", name: "The Biryani Kit", category: "combos", isVeg: false,
+  tagline: "Everything for a perfect dum biryani",
+  description: "Everything for a perfect dum biryani in one box: Mutton / Chicken Biryani Masala + Fried Onion (Birista) 500g + Ginger Garlic Paste 500g + Desi Cow Ghee 500g. Save 15% versus buying separately.",
+  howToUse: ["Follow our Hyderabadi Chicken Dum Biryani recipe on the Recipes page."], serves: "Biryani for 5–6 people, with spare paste, birista and ghee",
+  combo: { discount: 0.15, fixed: [{ id: "mutton-chicken-biryani-masala", size: "150g" }, { id: "golden-birista", size: "500g" }, { id: "ginger-garlic-paste", size: "500g" }, { id: "pure-desi-cow-ghee", size: "500g" }] },
+  variants: [{ size: "1 kit", price: 0, mrp: 0, sku: "FF-KIT-BIR", inStock: true }],
+  badges: ["Save 15%"], pairsWith: ["mango-pickle"], popularity: 99,
+}));
+products.push(combo({
+  id: "curry-night-box", name: "Curry Night Box", category: "combos", isVeg: true,
+  tagline: "Any 4 masalas + Ginger Garlic Paste",
+  description: "Pick any 4 ready-to-cook masalas and we add a 500g Ginger Garlic Paste. Four dinners, zero guesswork. 10% off the box.",
+  howToUse: ["Pick your 4 masalas below and add the box to cart."], serves: "4 meals for 4–5 people",
+  combo: { discount: 0.1, fixed: [{ id: "ginger-garlic-paste", size: "500g" }], pick: { count: 4, categories: MASALAS, size: "150g" } },
+  variants: [{ size: "1 box", price: 0, mrp: 0, sku: "FF-BOX-CUR", inStock: true }],
+  badges: ["Save 10%"], pairsWith: ["golden-birista"], popularity: 85,
+}));
+products.push(combo({
+  id: "build-your-own-masala-box", name: "Build Your Own Masala Box", category: "combos", isVeg: true,
+  tagline: "Pick any 5 masalas, get 15% off",
+  description: "Your kitchen, your rules. Choose any 5 ready-to-cook masalas — veg, non-veg or both — and 15% comes off automatically.",
+  howToUse: ["Pick 5 masalas below — the discount applies automatically."], serves: "5 meals for 4–5 people",
+  combo: { discount: 0.15, fixed: [], pick: { count: 5, categories: MASALAS, size: "150g" } },
+  variants: [{ size: "5 × 150g", price: 0, mrp: 0, sku: "FF-BOX-BYO", inStock: true }],
+  badges: ["Save 15%"], pairsWith: ["ginger-garlic-paste"], popularity: 90,
+}));
+products.push(combo({
+  id: "chai-and-achaar-gift-hamper", name: "Chai & Achaar Gift Hamper", category: "combos", isVeg: true,
+  tagline: "A premium box for people you love",
+  description: "Chai Patti 250g, Mango Pickle 250g, Fresh Lemon Pickle 250g and Desi Cow Ghee 500g in a gift box. Add a gift message at checkout.",
+  howToUse: ["Gift it. Watch them smile."], serves: "1 hamper", gift: true,
+  combo: { discount: 0.1, fixed: [{ id: "strong-ctc-chai-patti", size: "250g" }, { id: "mango-pickle", size: "250g" }, { id: "fresh-lemon-pickle", size: "250g" }, { id: "pure-desi-cow-ghee", size: "500g" }] },
+  variants: [{ size: "1 hamper", price: 0, mrp: 0, sku: "FF-HMP-CHA", inStock: true }],
+  badges: ["Gift"], pairsWith: [], popularity: 82,
+}));
+products.push(combo({
+  id: "festive-hamper", name: "Festive Hamper", category: "combos", isVeg: true, festiveOnly: true,
+  tagline: "Seasonal box for Diwali, Eid & Rakhi",
+  description: "Our seasonal hamper: Desi Cow Ghee 500g, Chai Patti 250g, Raw Mango Pickle 250g and Paneer Butter Masala, in a festive box. Shown only when festive mode is on.",
+  howToUse: ["Gift it, share it, celebrate."], serves: "1 hamper", gift: true,
+  combo: { discount: 0.12, fixed: [{ id: "pure-desi-cow-ghee", size: "500g" }, { id: "strong-ctc-chai-patti", size: "250g" }, { id: "raw-mango-pickle", size: "250g" }, { id: "paneer-butter-masala", size: "150g" }] },
+  variants: [{ size: "1 hamper", price: 0, mrp: 0, sku: "FF-HMP-FES", inStock: true }],
+  badges: ["Festive"], pairsWith: [], popularity: 70,
+}));
 
 const out = products.map((p) => ({ slug: p.id, images: img(p.id), ...p, slug: p.id, images: img(p.id) }));
 // fix ordering: id, slug first

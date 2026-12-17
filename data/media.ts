@@ -11,10 +11,12 @@ export const media: Record<string, MediaValue> = {
   "HOME-KITCHEN": "", // Home — why Famous Foods
   "CAT-GGP": "", // Home — shop by category · shop menu
   "CAT-BIRISTA": "", // Home — shop by category · shop menu
+  "CAT-VEG-MASALA": "", // Home — shop by category · shop menu
   "CAT-NONVEG-MASALA": "", // Home — shop by category · shop menu
   "CAT-PICKLES": "", // Home — shop by category · shop menu
   "CAT-GHEE": "", // Home — shop by category · shop menu
   "CAT-CHAI": "", // Home — shop by category · shop menu
+  "CAT-COMBOS": "", // Home — shop by category · shop menu
   "KIT-BIRYANI": "", // Home — combo spotlight
   "STORY-01": "", // About — from our kitchen to yours (step 1)
   "STORY-02": "", // About — from our kitchen to yours (step 2)
@@ -41,8 +43,11 @@ export const media: Record<string, MediaValue> = {
   "CONTACT-SHOP-03": "", // Contact — visit our shop
   "CONTACT-SHOP-04": "", // Contact — visit our shop
   "RECIPE-HYDERABADI-CHICKEN-DUM-BIRYANI": "", // Recipes — Hyderabadi Chicken Dum Biryani
+  "RECIPE-PANEER-BUTTER-MASALA": "", // Recipes — Paneer Butter Masala
   "RECIPE-MASALA-CHAI": "", // Recipes — Masala Chai
+  "RECIPE-PUNJABI-CHOLE": "", // Recipes — Punjabi Chole
   "RECIPE-BUTTER-CHICKEN": "", // Recipes — Butter Chicken
+  "RECIPE-VEG-DUM-BIRYANI": "", // Recipes — Veg Dum Biryani
   "PRODUCT-GINGER-GARLIC-PASTE-1": "", // Product — Ginger Garlic Paste
   "PRODUCT-GINGER-GARLIC-PASTE-2": "", // Product — Ginger Garlic Paste
   "PRODUCT-GINGER-GARLIC-PASTE-3": "", // Product — Ginger Garlic Paste
@@ -123,6 +128,38 @@ export const media: Record<string, MediaValue> = {
   "PRODUCT-YAKHNI-PULAV-MASALA-2": "", // Product — Yakhni Pulav Masala
   "PRODUCT-YAKHNI-PULAV-MASALA-3": "", // Product — Yakhni Pulav Masala
   "PRODUCT-YAKHNI-PULAV-MASALA-4": "", // Product — Yakhni Pulav Masala
+  "PRODUCT-PANEER-BUTTER-MASALA-1": "", // Product — Paneer Butter Masala
+  "PRODUCT-PANEER-BUTTER-MASALA-2": "", // Product — Paneer Butter Masala
+  "PRODUCT-PANEER-BUTTER-MASALA-3": "", // Product — Paneer Butter Masala
+  "PRODUCT-PANEER-BUTTER-MASALA-4": "", // Product — Paneer Butter Masala
+  "PRODUCT-KADAI-PANEER-MASALA-1": "", // Product — Kadai Paneer Masala
+  "PRODUCT-KADAI-PANEER-MASALA-2": "", // Product — Kadai Paneer Masala
+  "PRODUCT-KADAI-PANEER-MASALA-3": "", // Product — Kadai Paneer Masala
+  "PRODUCT-KADAI-PANEER-MASALA-4": "", // Product — Kadai Paneer Masala
+  "PRODUCT-CHOLE-MASALA-1": "", // Product — Chole Masala
+  "PRODUCT-CHOLE-MASALA-2": "", // Product — Chole Masala
+  "PRODUCT-CHOLE-MASALA-3": "", // Product — Chole Masala
+  "PRODUCT-CHOLE-MASALA-4": "", // Product — Chole Masala
+  "PRODUCT-RAJMA-MASALA-1": "", // Product — Rajma Masala
+  "PRODUCT-RAJMA-MASALA-2": "", // Product — Rajma Masala
+  "PRODUCT-RAJMA-MASALA-3": "", // Product — Rajma Masala
+  "PRODUCT-RAJMA-MASALA-4": "", // Product — Rajma Masala
+  "PRODUCT-PAV-BHAJI-MASALA-1": "", // Product — Pav Bhaji Masala
+  "PRODUCT-PAV-BHAJI-MASALA-2": "", // Product — Pav Bhaji Masala
+  "PRODUCT-PAV-BHAJI-MASALA-3": "", // Product — Pav Bhaji Masala
+  "PRODUCT-PAV-BHAJI-MASALA-4": "", // Product — Pav Bhaji Masala
+  "PRODUCT-VEG-BIRYANI-MASALA-1": "", // Product — Veg Biryani Masala
+  "PRODUCT-VEG-BIRYANI-MASALA-2": "", // Product — Veg Biryani Masala
+  "PRODUCT-VEG-BIRYANI-MASALA-3": "", // Product — Veg Biryani Masala
+  "PRODUCT-VEG-BIRYANI-MASALA-4": "", // Product — Veg Biryani Masala
+  "PRODUCT-DAL-TADKA-MASALA-1": "", // Product — Dal Tadka Masala
+  "PRODUCT-DAL-TADKA-MASALA-2": "", // Product — Dal Tadka Masala
+  "PRODUCT-DAL-TADKA-MASALA-3": "", // Product — Dal Tadka Masala
+  "PRODUCT-DAL-TADKA-MASALA-4": "", // Product — Dal Tadka Masala
+  "PRODUCT-SAMBHAR-MASALA-1": "", // Product — Sambhar Masala
+  "PRODUCT-SAMBHAR-MASALA-2": "", // Product — Sambhar Masala
+  "PRODUCT-SAMBHAR-MASALA-3": "", // Product — Sambhar Masala
+  "PRODUCT-SAMBHAR-MASALA-4": "", // Product — Sambhar Masala
   "PRODUCT-PURE-DESI-COW-GHEE-1": "", // Product — Pure Desi Cow Ghee
   "PRODUCT-PURE-DESI-COW-GHEE-2": "", // Product — Pure Desi Cow Ghee
   "PRODUCT-PURE-DESI-COW-GHEE-3": "", // Product — Pure Desi Cow Ghee
@@ -151,4 +188,24 @@ export const media: Record<string, MediaValue> = {
   "PRODUCT-CHILLI-PICKLE-2": "", // Product — Chilli Pickle
   "PRODUCT-CHILLI-PICKLE-3": "", // Product — Chilli Pickle
   "PRODUCT-CHILLI-PICKLE-4": "", // Product — Chilli Pickle
+  "PRODUCT-THE-BIRYANI-KIT-1": "", // Product — The Biryani Kit
+  "PRODUCT-THE-BIRYANI-KIT-2": "", // Product — The Biryani Kit
+  "PRODUCT-THE-BIRYANI-KIT-3": "", // Product — The Biryani Kit
+  "PRODUCT-THE-BIRYANI-KIT-4": "", // Product — The Biryani Kit
+  "PRODUCT-CURRY-NIGHT-BOX-1": "", // Product — Curry Night Box
+  "PRODUCT-CURRY-NIGHT-BOX-2": "", // Product — Curry Night Box
+  "PRODUCT-CURRY-NIGHT-BOX-3": "", // Product — Curry Night Box
+  "PRODUCT-CURRY-NIGHT-BOX-4": "", // Product — Curry Night Box
+  "PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-1": "", // Product — Build Your Own Masala Box
+  "PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-2": "", // Product — Build Your Own Masala Box
+  "PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-3": "", // Product — Build Your Own Masala Box
+  "PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-4": "", // Product — Build Your Own Masala Box
+  "PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-1": "", // Product — Chai & Achaar Gift Hamper
+  "PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-2": "", // Product — Chai & Achaar Gift Hamper
+  "PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-3": "", // Product — Chai & Achaar Gift Hamper
+  "PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-4": "", // Product — Chai & Achaar Gift Hamper
+  "PRODUCT-FESTIVE-HAMPER-1": "", // Product — Festive Hamper
+  "PRODUCT-FESTIVE-HAMPER-2": "", // Product — Festive Hamper
+  "PRODUCT-FESTIVE-HAMPER-3": "", // Product — Festive Hamper
+  "PRODUCT-FESTIVE-HAMPER-4": "", // Product — Festive Hamper
 };

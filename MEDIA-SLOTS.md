@@ -12,10 +12,12 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `HOME-KITCHEN` | Home — why Famous Foods | image | 4:5 | Real kitchen / process photo: masala being roasted or packed in the shop |
 | `CAT-GGP` | Home — shop by category · shop menu | image | 3:4 | Ginger Garlic Paste: moody top-down shot on stone/brass |
 | `CAT-BIRISTA` | Home — shop by category · shop menu | image | 3:4 | Fried Onion (Birista): moody top-down shot on stone/brass |
+| `CAT-VEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
 | `CAT-NONVEG-MASALA` | Home — shop by category · shop menu | image | 3:4 | Non-Veg Ready-to-Cook Masalas: moody top-down shot on stone/brass |
 | `CAT-PICKLES` | Home — shop by category · shop menu | image | 3:4 | Pickles: moody top-down shot on stone/brass |
 | `CAT-GHEE` | Home — shop by category · shop menu | image | 3:4 | Desi Cow Ghee: moody top-down shot on stone/brass |
 | `CAT-CHAI` | Home — shop by category · shop menu | image | 3:4 | Chai Patti: moody top-down shot on stone/brass |
+| `CAT-COMBOS` | Home — shop by category · shop menu | image | 3:4 | Combos & Gift Hampers: moody top-down shot on stone/brass |
 | `KIT-BIRYANI` | Home — combo spotlight | image | 21:9 | Dum biryani pot opened with steam, birista, ghee and masala pack around it |
 | `STORY-01` | About — from our kitchen to yours (step 1) | video | 1:1 | Fresh garlic and ginger being ground into paste |
 | `STORY-02` | About — from our kitchen to yours (step 2) | video | 1:1 | Sliced onions frying into golden birista |
@@ -42,8 +44,11 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `CONTACT-SHOP-03` | Contact — visit our shop | image | 1:1 | Inside the shop |
 | `CONTACT-SHOP-04` | Contact — visit our shop | image | 1:1 | Inside the shop |
 | `RECIPE-HYDERABADI-CHICKEN-DUM-BIRYANI` | Recipes — Hyderabadi Chicken Dum Biryani | image | 4:3 | Hyderabadi Chicken Dum Biryani, plated top-down with steam |
+| `RECIPE-PANEER-BUTTER-MASALA` | Recipes — Paneer Butter Masala | image | 4:3 | Paneer Butter Masala, plated top-down with steam |
 | `RECIPE-MASALA-CHAI` | Recipes — Masala Chai | image | 4:3 | Masala Chai, plated top-down with steam |
+| `RECIPE-PUNJABI-CHOLE` | Recipes — Punjabi Chole | image | 4:3 | Punjabi Chole, plated top-down with steam |
 | `RECIPE-BUTTER-CHICKEN` | Recipes — Butter Chicken | image | 4:3 | Butter Chicken, plated top-down with steam |
+| `RECIPE-VEG-DUM-BIRYANI` | Recipes — Veg Dum Biryani | image | 4:3 | Veg Dum Biryani, plated top-down with steam |
 | `PRODUCT-GINGER-GARLIC-PASTE-1` | Product — Ginger Garlic Paste | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
 | `PRODUCT-GINGER-GARLIC-PASTE-2` | Product — Ginger Garlic Paste | image | 4:5 | Product in use / plated |
 | `PRODUCT-GINGER-GARLIC-PASTE-3` | Product — Ginger Garlic Paste | image | 4:5 | Close-up texture |
@@ -124,6 +129,38 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `PRODUCT-YAKHNI-PULAV-MASALA-2` | Product — Yakhni Pulav Masala | image | 4:5 | Product in use / plated |
 | `PRODUCT-YAKHNI-PULAV-MASALA-3` | Product — Yakhni Pulav Masala | image | 4:5 | Close-up texture |
 | `PRODUCT-YAKHNI-PULAV-MASALA-4` | Product — Yakhni Pulav Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-PANEER-BUTTER-MASALA-1` | Product — Paneer Butter Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-PANEER-BUTTER-MASALA-2` | Product — Paneer Butter Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-PANEER-BUTTER-MASALA-3` | Product — Paneer Butter Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-PANEER-BUTTER-MASALA-4` | Product — Paneer Butter Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-KADAI-PANEER-MASALA-1` | Product — Kadai Paneer Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-KADAI-PANEER-MASALA-2` | Product — Kadai Paneer Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-KADAI-PANEER-MASALA-3` | Product — Kadai Paneer Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-KADAI-PANEER-MASALA-4` | Product — Kadai Paneer Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHOLE-MASALA-1` | Product — Chole Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHOLE-MASALA-2` | Product — Chole Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHOLE-MASALA-3` | Product — Chole Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-CHOLE-MASALA-4` | Product — Chole Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-RAJMA-MASALA-1` | Product — Rajma Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-RAJMA-MASALA-2` | Product — Rajma Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-RAJMA-MASALA-3` | Product — Rajma Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-RAJMA-MASALA-4` | Product — Rajma Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-PAV-BHAJI-MASALA-1` | Product — Pav Bhaji Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-PAV-BHAJI-MASALA-2` | Product — Pav Bhaji Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-PAV-BHAJI-MASALA-3` | Product — Pav Bhaji Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-PAV-BHAJI-MASALA-4` | Product — Pav Bhaji Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-VEG-BIRYANI-MASALA-1` | Product — Veg Biryani Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-VEG-BIRYANI-MASALA-2` | Product — Veg Biryani Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-VEG-BIRYANI-MASALA-3` | Product — Veg Biryani Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-VEG-BIRYANI-MASALA-4` | Product — Veg Biryani Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-DAL-TADKA-MASALA-1` | Product — Dal Tadka Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-DAL-TADKA-MASALA-2` | Product — Dal Tadka Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-DAL-TADKA-MASALA-3` | Product — Dal Tadka Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-DAL-TADKA-MASALA-4` | Product — Dal Tadka Masala | video | 4:5 | Optional 10s video |
+| `PRODUCT-SAMBHAR-MASALA-1` | Product — Sambhar Masala | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-SAMBHAR-MASALA-2` | Product — Sambhar Masala | image | 4:5 | Product in use / plated |
+| `PRODUCT-SAMBHAR-MASALA-3` | Product — Sambhar Masala | image | 4:5 | Close-up texture |
+| `PRODUCT-SAMBHAR-MASALA-4` | Product — Sambhar Masala | video | 4:5 | Optional 10s video |
 | `PRODUCT-PURE-DESI-COW-GHEE-1` | Product — Pure Desi Cow Ghee | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
 | `PRODUCT-PURE-DESI-COW-GHEE-2` | Product — Pure Desi Cow Ghee | image | 4:5 | Product in use / plated |
 | `PRODUCT-PURE-DESI-COW-GHEE-3` | Product — Pure Desi Cow Ghee | image | 4:5 | Close-up texture |
@@ -152,5 +189,25 @@ Every photo and video on the site is a **media slot**. Empty slots show a styled
 | `PRODUCT-CHILLI-PICKLE-2` | Product — Chilli Pickle | image | 4:5 | Product in use / plated |
 | `PRODUCT-CHILLI-PICKLE-3` | Product — Chilli Pickle | image | 4:5 | Close-up texture |
 | `PRODUCT-CHILLI-PICKLE-4` | Product — Chilli Pickle | video | 4:5 | Optional 10s video |
+| `PRODUCT-THE-BIRYANI-KIT-1` | Product — The Biryani Kit | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-THE-BIRYANI-KIT-2` | Product — The Biryani Kit | image | 4:5 | Product in use / plated |
+| `PRODUCT-THE-BIRYANI-KIT-3` | Product — The Biryani Kit | image | 4:5 | Close-up texture |
+| `PRODUCT-THE-BIRYANI-KIT-4` | Product — The Biryani Kit | video | 4:5 | Optional 10s video |
+| `PRODUCT-CURRY-NIGHT-BOX-1` | Product — Curry Night Box | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CURRY-NIGHT-BOX-2` | Product — Curry Night Box | image | 4:5 | Product in use / plated |
+| `PRODUCT-CURRY-NIGHT-BOX-3` | Product — Curry Night Box | image | 4:5 | Close-up texture |
+| `PRODUCT-CURRY-NIGHT-BOX-4` | Product — Curry Night Box | video | 4:5 | Optional 10s video |
+| `PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-1` | Product — Build Your Own Masala Box | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-2` | Product — Build Your Own Masala Box | image | 4:5 | Product in use / plated |
+| `PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-3` | Product — Build Your Own Masala Box | image | 4:5 | Close-up texture |
+| `PRODUCT-BUILD-YOUR-OWN-MASALA-BOX-4` | Product — Build Your Own Masala Box | video | 4:5 | Optional 10s video |
+| `PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-1` | Product — Chai & Achaar Gift Hamper | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-2` | Product — Chai & Achaar Gift Hamper | image | 4:5 | Product in use / plated |
+| `PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-3` | Product — Chai & Achaar Gift Hamper | image | 4:5 | Close-up texture |
+| `PRODUCT-CHAI-AND-ACHAAR-GIFT-HAMPER-4` | Product — Chai & Achaar Gift Hamper | video | 4:5 | Optional 10s video |
+| `PRODUCT-FESTIVE-HAMPER-1` | Product — Festive Hamper | image | 4:5 | Pack shot on a clean backdrop (also used on cards) |
+| `PRODUCT-FESTIVE-HAMPER-2` | Product — Festive Hamper | image | 4:5 | Product in use / plated |
+| `PRODUCT-FESTIVE-HAMPER-3` | Product — Festive Hamper | image | 4:5 | Close-up texture |
+| `PRODUCT-FESTIVE-HAMPER-4` | Product — Festive Hamper | video | 4:5 | Optional 10s video |
 
 Re-generate this list after adding products, recipes or clients: `node scripts/generate-media-slots.mjs` (keeps paths you already filled).
